@@ -25,12 +25,16 @@
     if (my === token && booted) { scrollTo(0, 0); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } } booted = true;
   }; let booted = false;
 
+  // A box that scrolls must be reachable with the keyboard. Which boxes scroll depends on the screen and on results that arrive later.
+  let queued = 0; const reach = () => { queued = 0; $$("pre,table,ol,.scroll,.tw,.phone,.example-box,.example-box code,.stage,.pc,.log,.js-app", view).forEach((e) => { const s = getComputedStyle(e), on = (/auto|scroll/.test(s.overflowX) && e.scrollWidth > e.clientWidth + 1) || (/auto|scroll/.test(s.overflowY) && e.scrollHeight > e.clientHeight + 1); if (on && !e.hasAttribute("tabindex")) { e.tabIndex = 0; e.dataset.reach = 1; } else if (!on && e.dataset.reach) { e.removeAttribute("tabindex"); delete e.dataset.reach; } }); };
+  const later = () => { if (!queued) queued = requestAnimationFrame(reach); }; new MutationObserver(later).observe(view, { childList: true, subtree: true }); addEventListener("resize", later);
+
   /* search */
   const dlg = $("#search"), inp = $("#sq"), res = $("#sr");
   const open = () => { inp.placeholder = T("Lesson, topic or lab", "درس أو موضوع أو مختبر"); inp.value = ""; list(); dlg.showModal(); inp.focus(); };
   const list = () => { const r = QA.search(inp.value); res.innerHTML = r.length ? r.map((x) => `<li><a href="#${x[1]}"><b>${esc(x[2])}</b><small>${esc(x[3])}</small></a></li>`).join("") : `<li class="note">${inp.value.trim() ? T("Nothing matches. Try one word.", "ما في نتائج. جرّب كلمة وحدة.") : T("Try boundary, SQL, flaky or token.", "جرّب boundary أو SQL أو token.")}</li>`; };
   $("#find").onclick = open; inp.oninput = list; res.onclick = (e) => { if (e.target.closest("a")) dlg.close(); }; dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); }; $("#sx").onclick = () => dlg.close();
-  dlg.onkeydown = (e) => { const a = $$("a", res); if (!a.length || !/Arrow|Enter/.test(e.key)) return; const i = a.indexOf(document.activeElement); if (e.key === "ArrowDown") { e.preventDefault(); (a[i + 1] || a[0]).focus(); } if (e.key === "ArrowUp") { e.preventDefault(); i > 0 ? a[i - 1].focus() : inp.focus(); } if (e.key === "Enter" && i < 0) { e.preventDefault(); a[0].click(); } };
+  dlg.onkeydown = (e) => { if (e.key === "Escape") { e.preventDefault(); dlg.close(); return; } const a = $$("a", res); if (!a.length || !/Arrow|Enter/.test(e.key)) return; const i = a.indexOf(document.activeElement); if (e.key === "ArrowDown") { e.preventDefault(); (a[i + 1] || a[0]).focus(); } if (e.key === "ArrowUp") { e.preventDefault(); i > 0 ? a[i - 1].focus() : inp.focus(); } if (e.key === "Enter" && i < 0) { e.preventDefault(); a[0].click(); } };
   addEventListener("keydown", (e) => { if ((e.key === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) { e.preventDefault(); if (!dlg.open) open(); } });
   $("#lang").onclick = () => { S.lang = QA.lang() === "ar" ? "en" : "ar"; QA.save(); QA.go(); };
   $("#theme").onclick = () => { S.theme = { auto: "light", light: "dark", dark: "auto" }[S.theme]; QA.save(); theme(); chrome($("#nav [aria-current]") ? $("#nav [aria-current]").hash.slice(1) : "map"); };

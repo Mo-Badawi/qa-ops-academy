@@ -16,3 +16,17 @@ for (const lang of ["en", "ar"]) test.describe(lang, () => {
     expect(problems).toEqual([]);
   });
 });
+
+test("the 'You are here' tag never covers a name on the map", async ({ page }) => {
+  test.skip(test.info().project.name === "phone", "Phones show the list of lines instead of the map");
+  await page.goto("/"); await expect(page.locator(".map .st").first()).toBeVisible(); await page.evaluate(() => document.fonts.ready);
+  const hits = await page.evaluate(async () => {
+    const out = [];
+    for (const lang of ["en", "ar"]) for (const id of QA.order) {
+      QA.S.lang = lang; QA.S.last = QA.lessons(id)[0].id; await QA.go(); const tag = document.querySelector(".here rect").getBoundingClientRect(), word = document.querySelector(".here text").getBoundingClientRect(), svg = document.querySelector(".map svg").getBoundingClientRect();
+      const box = { l: tag.left, r: tag.right, t: tag.top, b: tag.bottom }; if (word.width > tag.width) out.push(`${lang} ${id}: the words are wider than the tag`); if (box.t < svg.top || box.l < svg.left) out.push(`${lang} ${id}: the tag is cut off`);
+      document.querySelectorAll(".map .st text, .map .ln, .map .st circle.sb").forEach((e) => { const r = e.getBoundingClientRect(); if (e.closest(".st") && e.tagName === "circle" && e.closest(".st").getAttribute("href") === "#" + id) return; if (r.left < box.r && r.right > box.l && r.top < box.b && r.bottom > box.t) out.push(`${lang} ${id}: covers ${e.textContent || "a stop"}`); });
+    } return out;
+  });
+  expect(hits).toEqual([]);
+});

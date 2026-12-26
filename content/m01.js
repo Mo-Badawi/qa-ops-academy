@@ -144,11 +144,11 @@ const CHAPTERS = [
     example:"An 'off-by-one' mistake — a common type of bug — can cause a list to silently drop its very last item, even though the code 'looks' correct at a glance.",
     activity:{
       type:"bugspot",
-      uiHTML:`<div style="font-weight:700;font-size:16px">NimbusCart checkout</div><span class="mu-badge">NEW</span>
+      uiHTML:`<div class="mu-t">NimbusCart checkout</div><span class="mu-badge">NEW</span>
         <div class="mu-row"><span>Wireless Headphones</span><span>$49.00</span></div><div class="mu-row"><span>Phone Case</span><span>$12.00</span></div>
         <div class="mu-row mu-total"><span>Total</span><span>$71.00</span></div><span class="mu-btn">Sbumit Order</span>`,
-      hotspots:[{top:108,left:12,right:12,height:34},{top:152,left:14,width:140,height:42},{top:4,right:4,width:62,height:28}],
-      done:"Three of three: $49 + $12 is $61, the button is misspelled, and the badge sits on top of the layout.",
+      hotspots:[{sel:".mu-total"},{sel:".mu-btn"},{sel:".mu-badge"}],
+      done:"Three of three: $49 + $12 is $61, the button is misspelled, and the NEW badge covers part of the price.",
       instructions:"This is a mock checkout screen for the fictional store <b>NimbusCart</b>. Click on anything that looks wrong."
     },
     quiz:[

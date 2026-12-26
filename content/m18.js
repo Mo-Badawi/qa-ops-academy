@@ -384,7 +384,7 @@ const CHAPTERS = [
     example:"This lab's real section reuses Case File 14's exact honest pattern: genuine data where available, clearly labeled zeros for anything not actually completed in this browser.",
     activity:{ type:"dashboard", instructions:"Review your real career record and the NimbusCart release dataset, then decide on release readiness.",
       task:"Review both dashboard sections, then answer the release-readiness decision below.",
-      scenarioMetrics:{ passRate:87, criticalDefects:1, escapedBugsLastRelease:0, automationCoverage:64, securityStatus:"1 non-critical finding tracked", releaseReadinessScore:78 }
+      scenarioMetrics:{ passRate:87, criticalDefects:0, escapedBugsLastRelease:0, automationCoverage:64, securityStatus:"1 non-critical finding tracked", releaseReadinessScore:78 }
     },
     quiz:[
       {q:"This lab's career record section shows...", opts:["A fictional example dataset","Your own real data read live from this browser's actual localStorage across completed Case Files","A random number generator's output","Nothing related to your actual progress"], correct:1, exp:"This reuses Case File 14's honest, real cross-module data pattern."},

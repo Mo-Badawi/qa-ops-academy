@@ -134,7 +134,7 @@ const expect=(v)=>{const m=(n)=>{const c=(ok,t)=>{globalThis.__n++;if(ok===n)thr
       const list = (q) => { const m = GOODS.filter((g) => v === "search" || g[1].toLowerCase().includes(q.trim().toLowerCase())); $(".pl-list", root).innerHTML = m.length ? m.map((g) => `<article id="${id(g[0])}" class="${cls("card", "tile")}"><h4>${g[1]}</h4><span>$${g[2].toFixed(2)}</span><button class="${cls("btn-add", "cta")}" data-g="${g[0]}">Add to cart</button></article>`).join("") : "<p>No products found</p>"; }; list("");
       $("[type=search]", root).oninput = (e) => { const q = e.target.value; later(() => list(q)); };
       root.onclick = (e) => { const b = e.target.closest("[data-g]"); if (!b) return; cart[b.dataset.g] = (cart[b.dataset.g] || 0) + 1; later(() => { const n = Object.values(cart).reduce((a, x) => a + x, 0), t = GOODS.reduce((a, g) => a + (cart[g[0]] ? g[2] * (v === "total" ? 1 : cart[g[0]]) : 0), 0); if (v !== "badge") $("[role=status]", root).textContent = `Cart: ${n} item${n === 1 ? "" : "s"}`; $("[data-testid=total]", root).textContent = "$" + t.toFixed(2); $(".js-out", root).disabled = false; }); };
-      $(".js-out", root).onclick = () => later(() => { root.onclick = null; root.innerHTML = "<h3>Order confirmed</h3><p>Thank you.</p>"; });
+      $(".js-out", root).onclick = () => later(() => { root.onclick = null; root.innerHTML = "<h2>Order confirmed</h2><p>Thank you.</p>"; });
     };
     return { goto(u) { root.onclick = null; /product/.test(u) ? products() : login(); }, kill() { dead = true; timers.forEach(clearTimeout); root.onclick = null; } };
   }

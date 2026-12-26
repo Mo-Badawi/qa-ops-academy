@@ -8,22 +8,23 @@
 
   /* ---------- the map ---------- */
   // Geometry: the trunk splits into six parallel diagonals, each line runs flat, then all six rejoin before the capstone.
-  const MID = 268, ROW = { 2: 58, 3: 142, 4: 226, 5: 310, 6: 394, 7: 478 };
+  // Rows are 90 apart so that the "You are here" tag fits between a stop and the label of the row above.
+  const MID = 285, ROW = { 2: 60, 3: 150, 4: 240, 5: 330, 6: 420, 7: 510 };
   function mapSVG(here) {
     const at = {}, R = 11; let lines = "", stops = "";
     const stop = (id, x, y, up) => {
       const m = QA.M[id], s = QA.modStat(id), full = s.done === s.total && (s.final || !s.hasFinal), part = s.done / s.total, c = `var(--l${m.line.id})`; at[id] = [x, y, up];
-      stops += `<a href="#${id}" class="st" aria-label="${esc(QA.mTitle(id))}, ${s.done} ${T("of", "من")} ${s.total}"><rect x="${x - 50}" y="${y - (up ? 40 : 18)}" width="100" height="58" fill="transparent"/><circle cx="${x}" cy="${y}" r="${R}" class="sb"/>${full ? `<circle cx="${x}" cy="${y}" r="7" style="fill:${c}"/>` : part ? `<circle cx="${x}" cy="${y}" r="6" class="sp" style="stroke:${c};stroke-dasharray:${part * 37.7} 99" transform="rotate(-90 ${x} ${y})"/>` : ""}<text x="${x}" y="${up ? y - 22 : y + 31}">${esc(m.short)}</text></a>`;
+      stops += `<a href="#${id}" class="st" aria-label="${esc(m.short)}: ${esc(QA.mTitle(id))}, ${s.done} ${T("of", "من")} ${s.total}"><rect x="${x - 50}" y="${y - (up ? 40 : 18)}" width="100" height="58" fill="transparent"/><circle cx="${x}" cy="${y}" r="${R}" class="sb"/>${full ? `<circle cx="${x}" cy="${y}" r="7" style="fill:${c}"/>` : part ? `<circle cx="${x}" cy="${y}" r="6" class="sp" style="stroke:${c};stroke-dasharray:${part * 37.7} 99" transform="rotate(-90 ${x} ${y})"/>` : ""}<text x="${x}" y="${up ? y - 22 : y + 31}">${esc(m.short)}</text></a>`;
     };
     QA.LINES.slice(1, 7).forEach((l) => {
-      const y = ROW[l.id], d = Math.abs(y - MID), off = (210 - d) / 6, a = 372 + off, b = a + d / 2, z = 1110 - off, w = z - d / 2, n = l.mods.length, gap = n > 4 ? 112 : 106, x0 = n > 4 ? 512 : 634;
+      const y = ROW[l.id], d = Math.abs(y - MID), off = (225 - d) / 6, a = 378 + off, b = a + d / 2, z = 1110 - off, w = z - d / 2, n = l.mods.length, gap = n > 4 ? 112 : 106, x0 = n > 4 ? 512 : 634;
       lines += `<path d="M${a} ${MID}L${b} ${y}H${w}L${z} ${MID}" style="stroke:var(--l${l.id})"/><text class="ln" x="${b + 14}" y="${y - 14}" style="fill:var(--l${l.id})">${esc(l.en)}</text>`;
       l.mods.forEach((id, i) => stop(id, x0 + i * gap, y, 0));
     });
-    lines += `<path d="M40 ${MID}H400M1082 ${MID}H1262" style="stroke:var(--l1)"/>`;
-    QA.LINES[0].mods.forEach((id, i) => stop(id, [54, 156, 246, 326][i], MID, i % 2)); stop("m14", 1164, MID, 0); stop("m19", 1244, MID, 1);
+    lines += `<path d="M36 ${MID}H400M1082 ${MID}H1262" style="stroke:var(--l1)"/>`;
+    QA.LINES[0].mods.forEach((id, i) => stop(id, [50, 146, 242, 336][i], MID, i % 2)); stop("m14", 1164, MID, 0); stop("m19", 1244, MID, 1);
     const h = at[here];
-    return `<svg viewBox="0 0 1300 524" role="group" aria-label="${T("Course map", "خريطة الكورس")}"><g class="lines">${lines}</g>${stops}${h ? `<g class="here" transform="translate(${h[0]} ${h[1]})" aria-hidden="true"><circle r="17"/><path d="M0 ${h[2] ? 20 : -20}l-7 ${h[2] ? 9 : -9}h14z"/><rect x="-46" y="${h[2] ? 29 : -53}" width="92" height="24" rx="3"/><text y="${h[2] ? 46 : -36}">${T("You are here", "إنت هون")}</text></g>` : ""}</svg>`;
+    return `<svg viewBox="0 0 1300 556" role="group" aria-label="${T("Course map", "خريطة الكورس")}"><g class="lines">${lines}</g>${stops}${h ? `<g class="here" transform="translate(${h[0]} ${h[1]})" aria-hidden="true"><circle r="17"/><path d="M0 ${h[2] ? 20 : -20}l-7 ${h[2] ? 7 : -7}h14z"/><rect x="-46" y="${h[2] ? 27 : -49}" width="92" height="22" rx="3"/><text y="${h[2] ? 43 : -33}">${T("You are here", "إنت هون")}</text></g>` : ""}</svg>`;
   }
   const lineList = () => QA.LINES.map((l) => `<section class="ll" style="--lc:var(--l${l.id})"><h3>${esc(T(l.en, l.ar))}</h3><ul>${l.mods.map((id) => { const s = QA.modStat(id), m = QA.M[id]; return `<li class="${s.done === s.total && (s.final || !s.hasFinal) ? "d" : s.done ? "p" : ""}"><a href="#${id}"><b>${esc(QA.mTitle(id))}</b><span>${esc(m.promise)}</span><small>${s.done ? `${s.done} ${T("of", "من")} ${s.total}` : `${s.total} ${T("lessons", "درس")}`}</small></a></li>`; }).join("")}</ul></section>`).join("");
   V.map = (host) => {

@@ -5,7 +5,7 @@
 const {$,$$}=QA;
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const C=(code)=>'<pre class="code" dir="ltr"><code>'+esc(code.replace(/^\n/,'').replace(/\s+$/,''))+'</code></pre>';
-const T=(head,rows)=>'<div class="tw"><table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const T=(head,rows)=>'<div class="tw"><table><thead><tr>'+head.map(h=>(h?'<th scope="col">'+h+'</th>':'<td></td>')).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 const noop=()=>{};
 
 /* ================= Shared drawing helpers ================= */
@@ -470,7 +470,7 @@ union:{label:'Union(a, b)',args:[['a',0],['b',1]],big:'O(α(n)) amortized',code:
 VIZ.dp={title:'Dynamic programming: watch the table fill',
 init:()=>({t:[],rows:[],cols:[],ttl:''}),
 draw(s,h){if(!s.t.length)return '<div class="out">Run an operation to fill a DP table.</div>';const cl=h.cls||{};
- return '<table class="dp"><tr><th></th>'+s.cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+s.t.map((row,i)=>'<tr><th>'+esc(s.rows[i])+'</th>'+row.map((v,j)=>'<td class="'+(cl[i+','+j]||'')+'">'+(v===null?'':v)+'</td>').join('')+'</tr>').join('')+'</table>'},
+ return '<table class="dp"><tr><td></td>'+s.cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+s.t.map((row,i)=>'<tr><th>'+esc(s.rows[i])+'</th>'+row.map((v,j)=>'<td class="'+(cl[i+','+j]||'')+'">'+(v===null?'':v)+'</td>').join('')+'</tr>').join('')+'</table>'},
 status:s=>({table:s.ttl||'—',cells:s.t.length?s.t.length*s.t[0].length:0}),
 ops:{
 lcs:{label:'Longest common subsequence',args:[['string A','ABCBD'],['string B','BDCB']],big:'O(m·n) time and space',code:['for i = 1..m, j = 1..n:','  if A[i] == B[j]:','    dp[i][j] = dp[i-1][j-1] + 1','  else:','    dp[i][j] = max(dp[i-1][j], dp[i][j-1])'],

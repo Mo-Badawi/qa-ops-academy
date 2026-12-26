@@ -414,16 +414,13 @@ const BOSS_STAGES = [
     intro:"NimbusCart's Edit Profile page is live for testing. Explore it and click on anything that looks wrong.",
     cfg:{
       uiHTML: `
-        <div style="font-weight:700; font-size:16px;">NimbusCart — Edit Profile</div>
+        <div class="mu-t">NimbusCart — Edit Profile</div>
         <div class="mu-field"><label>Display Name</label><input class="mu-input" value="Alexandra Whitmore-Sinclair"></div>
         <div class="mu-field"><label>Email</label><input class="mu-input" value="not-an-email"></div>
         <button class="mu-btn" id="bug-btn">Save Changes</button>
-        <div style="margin-top:8px; font-size:13px; color:#6b6552;">Hint: check whether the email format is actually being validated, and whether long names are handled safely.</div>
+        <div class="mu-hint">Hint: check whether the email format is actually being validated, and whether long names are handled safely.</div>
       `,
-      hotspots:[
-        {id:"hs-email", top:112, left:0, right:0, height:26},
-        {id:"hs-name", top:64, left:0, right:0, height:26}
-      ]
+      hotspots:[{sel:".mu-field",nth:1},{sel:".mu-field",nth:0}]
     }},
   { key:"decision-evidence", label:"Stage 2 — Record Evidence",
     intro:"Choose the strongest evidence to attach to your report on the email validation issue.",

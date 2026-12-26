@@ -6,8 +6,8 @@
 .pack-api .console *{font-family:var(--mono);}
 .pack-api .stage-sub{font-size:15px; color:var(--text-dim); margin-bottom:8px; line-height:1.6;}
 .pack-api .section-block{margin:26px 0;}
-.pack-api .section-block h3{font-size:18px; margin-bottom:12px; display:flex; align-items:center; gap:8px;}
-.pack-api .section-block h3 .tag{font-size:13px; font-family:var(--mono); color:var(--bg-deep); background:var(--cyan); padding:2px 7px; border-radius:4px; font-weight:700;}
+.pack-api .section-block h2{font-size:18px; margin-bottom:12px; display:flex; align-items:center; gap:8px;}
+.pack-api .section-block h2 .tag{font-size:13px; font-family:var(--mono); color:var(--bg-deep); background:var(--cyan); padding:2px 7px; border-radius:4px; font-weight:700;}
 .pack-api .section-block p{color:var(--text-dim); line-height:1.75; font-size:14.5px; margin:0 0 12px;}
 .pack-api .section-block ul,.pack-api .section-block ol{color:var(--text-dim); line-height:1.85; font-size:14.5px; padding-left:20px;}
 .pack-api .section-block li{margin-bottom:4px;}
@@ -15,7 +15,7 @@
 .pack-api .card{background:var(--bg-panel); border:1px solid var(--line-soft); border-radius:var(--radius); padding:18px 20px; margin-bottom:14px;}
 .pack-api .card-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:16px 0;}
 .pack-api .mini-card{background:var(--bg-panel); border:1px solid var(--line-soft); border-radius:var(--radius); padding:16px; position:relative; overflow:hidden;}
-.pack-api .mini-card h4{font-size:14.5px; margin-bottom:6px; color:var(--text);}
+.pack-api .mini-card h2{font-size:14.5px; margin-bottom:6px; color:var(--text);}
 .pack-api .mini-card p{font-size:13px; color:var(--text-dim); line-height:1.6; margin:0;}
 .pack-api .mini-card .k{font-family:var(--mono); font-size:13px; color:var(--accent,var(--cyan));  margin-bottom:6px; display:block;}
 .pack-api table.cmp{width:100%; border-collapse:collapse; font-size:13px; margin:14px 0;}
@@ -82,7 +82,7 @@
 .pack-api .qfeedback{font-size:13px; margin-top:6px; color:var(--text-dim); display:none;}
 .pack-api .qfeedback.show{display:block;}
 .pack-api .match-wrap{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:16px 0;}
-.pack-api .match-col h4{font-size:13px; text-transform:uppercase; color:var(--text-dimmer); letter-spacing:.06em; margin-bottom:10px;}
+.pack-api .match-col h3{font-size:13px; text-transform:uppercase; color:var(--text-dimmer); letter-spacing:.06em; margin-bottom:10px;}
 .pack-api .match-item{width:100%; text-align:left; background:var(--bg-panel); border:1px solid var(--line-soft); color:var(--text); border-radius:8px; padding:10px 12px; margin-bottom:8px; font-size:13px; font-family:var(--mono); transition:.15s;}
 .pack-api .match-item.selected{border-color:var(--cyan); background:var(--bg-raised);}
 .pack-api .match-item.matched{opacity:.35; border-color:var(--green); pointer-events:none;}
@@ -274,5 +274,9 @@
 /* minimum text size inside the packs */
 .pack-dsa code,.pack-api code{font-size:max(13px,.92em)}.pack-dsa text,.pack-mem text{font-size:max(13px,1em)}
 .pack-api table.cmp{display:block;overflow-x:auto}.pack-api table.cmp th{text-transform:none;letter-spacing:0;text-align:start}
-.pack-api p,.pack-api li,.pack-api .stage-sub{font-size:1rem}.pack-api .mini-card p{font-size:.97rem;line-height:1.5}.pack-api .mini-card h4{font-size:1.05rem}.pack-api .btn{background:var(--brand);color:var(--on-brand);min-height:44px}
+.pack-api p,.pack-api li,.pack-api .stage-sub{font-size:1rem}.pack-api .mini-card p{font-size:.97rem;line-height:1.5}.pack-api .mini-card h2{font-size:1.05rem}.pack-api .btn{background:var(--brand);color:var(--on-brand);min-height:44px}
 .pack-api .env-note{display:block;font-family:var(--font);line-height:1.7}.pack-api input[data-role=url],.pack-api [data-role=headers],.pack-api .code-block,.pack-api pre{direction:ltr;text-align:left}
+
+/* Code scrolls inside its own box. Without this a long line stretches the whole page on a narrow phone. */
+.pack-dsa .tabs>div,.pack-dsa .split>*{min-width:0;max-width:100%}.pack-dsa .split{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+@media(max-width:700px){.pack-dsa .split{grid-template-columns:minmax(0,1fr)}}

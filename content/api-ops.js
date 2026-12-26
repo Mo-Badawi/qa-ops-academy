@@ -419,8 +419,8 @@ function renderMatchGame(){
   matchDoneCount = 0;
   return `
   <div class="match-wrap">
-    <div class="match-col"><h4>${T('Status code','كود الحالة')}</h4>${left.map((it)=>`<button class="match-item" dir="ltr" data-side="L" data-code="${it.code}" onclick="matchClick(this)">${it.code}</button>`).join('')}</div>
-    <div class="match-col"><h4>${T('Meaning','المعنى')}</h4>${right.map((it)=>`<button class="match-item" data-side="R" data-code="${it.code}" onclick="matchClick(this)">${T(it.en,it.ar)}</button>`).join('')}</div>
+    <div class="match-col"><h3>${T('Status code','كود الحالة')}</h3>${left.map((it)=>`<button class="match-item" dir="ltr" data-side="L" data-code="${it.code}" onclick="matchClick(this)">${it.code}</button>`).join('')}</div>
+    <div class="match-col"><h3>${T('Meaning','المعنى')}</h3>${right.map((it)=>`<button class="match-item" data-side="R" data-code="${it.code}" onclick="matchClick(this)">${T(it.en,it.ar)}</button>`).join('')}</div>
   </div>
   <div class="match-status" id="matchStatus">${T('Matched','تطابق')} 0 / ${left.length}</div>`;
 }
@@ -517,19 +517,19 @@ const LEVELS = [
   title:{en:'Welcome to API OPS', ar:'أهلاً فيك بـ API OPS'},
   sub:{en:'A hands-on course in game form', ar:'كورس تفاعلي عملي بشكل لعبة'},
   render: () => `
-  <p class="stage-sub">${T('You\'re about to learn API testing from zero to "I can test a real API on my own machine." Every lab in this course sends <strong>real HTTP requests</strong> from your browser to real public APIs — nothing here is faked.',
-  'رح تتعلم API Testing من الصفر لحتى توصل تقدر تختبر API حقيقي عالجهاز يلي قدامك. كل مختبر (lab) بهاد الكورس بيبعت <strong>طلبات HTTP حقيقية</strong> من المتصفح تبعك لـ APIs عامة وحقيقية — ولا شي هون مزيّف.')}</p>
+  <p class="stage-sub">${T('You\'re about to learn API testing from zero to "I can test a real API on my own machine." Every lab in this course sends <strong>real HTTP requests</strong> from your browser to real public APIs. If an API cannot be reached, a built-in copy answers instead and tells you so.',
+  'رح تتعلم API Testing من الصفر لحتى توصل تقدر تختبر API حقيقي عالجهاز يلي قدامك. كل مختبر (lab) بهاد الكورس بيبعت <strong>طلبات HTTP حقيقية</strong> من المتصفح تبعك لـ APIs عامة وحقيقية — ولا شي هون مزيّف. وإذا ما قدرنا نوصل للـ API، بترد عليك نسخة مدمجة وبتحكيلك إنها نسخة.')}</p>
   <div class="card" style="border-color:rgba(245,166,35,.35); background:linear-gradient(135deg, var(--bg-panel), rgba(245,166,35,.05));">
     <p style="margin:0;"><strong style="color:var(--amber);">${T('STORY','القصة')}:</strong> ${T('You have just been recruited by <strong>API OPS</strong>, an international QA agency. HQ moves you from city to city — Nablus, Amman, Cairo, Istanbul, Berlin, Tokyo, then San Francisco — and every promotion unlocks harder missions. You start today as an <strong>Intern QA</strong> in Nablus. Earn XP, collect achievements, and climb to <strong>QA Architect</strong>.',
     'لسا هلق انضميت لـ <strong>API OPS</strong>، وكالة QA عالمية. المقر الرئيسي بينقلك من مدينة لمدينة — نابلس، عمّان، القاهرة، إسطنبول، برلين، طوكيو، وبعدين سان فرانسيسكو — وكل ترقية بتفتح مهمات أصعب. بتبلّش اليوم كـ <strong>متدرّب QA</strong> بنابلس. اجمع XP، حقّق إنجازات، واطلع لرتبة <strong>مهندس معماري QA</strong>.')}</p>
   </div>
   <div class="section-block">
-    <h3>${T('What you\'ll walk away with','شو رح تطلع فيه من هاد الكورس')}</h3>
+    <h2>${T('What you\'ll walk away with','شو رح تطلع فيه من هاد الكورس')}</h2>
     <div class="card-grid">
-      <div class="mini-card" style="--accent:var(--cyan)"><span class="k">${T('Concepts','مفاهيم')}</span><h4>${T('APIs & how they talk','الـ APIs وكيف بتحكي مع بعض')}</h4><p>${T('REST vs SOAP vs GraphQL, HTTP methods, requests & responses, status codes.','REST مقابل SOAP و GraphQL، الـ HTTP methods، الـ requests والـ responses، وأكواد الحالة.')}</p></div>
-      <div class="mini-card" style="--accent:var(--violet)"><span class="k">${T('Testing','الاختبار')}</span><h4>${T('What "API testing" means', 'شو يعني "API Testing"')}</h4><p>${T('Manual vs automated, functional vs performance vs security testing.','يدوي مقابل أوتوماتيكي، اختبار وظيفي مقابل أداء مقابل أمان.')}</p></div>
-      <div class="mini-card" style="--accent:var(--amber)"><span class="k">${T('Tools','الأدوات')}</span><h4>Postman, Swagger, cURL, Newman</h4><p>${T('What each tool is for, and when to reach for which one.','شو دور كل أداة، وامتى تستخدم أي وحدة فيهم.')}</p></div>
-      <div class="mini-card" style="--accent:var(--green)"><span class="k">${T('Hands-on','عملي')}</span><h4>${T('Write real test scripts','اكتب سكربتات اختبار حقيقية')}</h4><p>${T('A working in-browser Postman-style sandbox:','مختبر شغّال جوا المتصفح على طراز Postman:')} <code>pm.test()</code>, <code>pm.expect()</code>, ${T('live responses.','ردود حية.')}</p></div>
+      <div class="mini-card" style="--accent:var(--cyan)"><span class="k">${T('Concepts','مفاهيم')}</span><h2>${T('APIs & how they talk','الـ APIs وكيف بتحكي مع بعض')}</h2><p>${T('REST vs SOAP vs GraphQL, HTTP methods, requests & responses, status codes.','REST مقابل SOAP و GraphQL، الـ HTTP methods، الـ requests والـ responses، وأكواد الحالة.')}</p></div>
+      <div class="mini-card" style="--accent:var(--violet)"><span class="k">${T('Testing','الاختبار')}</span><h2>${T('What "API testing" means', 'شو يعني "API Testing"')}</h2><p>${T('Manual vs automated, functional vs performance vs security testing.','يدوي مقابل أوتوماتيكي، اختبار وظيفي مقابل أداء مقابل أمان.')}</p></div>
+      <div class="mini-card" style="--accent:var(--amber)"><span class="k">${T('Tools','الأدوات')}</span><h2>Postman, Swagger, cURL, Newman</h2><p>${T('What each tool is for, and when to reach for which one.','شو دور كل أداة، وامتى تستخدم أي وحدة فيهم.')}</p></div>
+      <div class="mini-card" style="--accent:var(--green)"><span class="k">${T('Hands-on','عملي')}</span><h2>${T('Write real test scripts','اكتب سكربتات اختبار حقيقية')}</h2><p>${T('A working in-browser Postman-style sandbox:','مختبر شغّال جوا المتصفح على طراز Postman:')} <code>pm.test()</code>, <code>pm.expect()</code>, ${T('live responses.','ردود حية.')}</p></div>
     </div>
   </div>
   <div class="info-note"><strong>${T('How to use this:','كيف تستخدم هاد الكورس:')}</strong> ${T('work through the stops in order — each one builds on the last. Anything in a dark terminal box is a live lab: change values and press <strong>Send ▸</strong>.','اشتغل عالمحطات بالترتيب — كل وحدة مبنية عاللي قبلها. أي صندوق داكن شكله Terminal هو مختبر حي: غيّر القيم ودوس <strong>إرسال ▸</strong>.')}</div>
@@ -542,12 +542,12 @@ const LEVELS = [
   render: () => `
   <p class="stage-sub">${T('Before APIs, let\'s ground the basics. Every app you use is really just two computers talking over a network.','قبل ما نحكي عن الـ API، خلينا نثبّت الأساسيات. أي تطبيق بتستخدمه هو أصلاً حاسوبين عم يحكوا مع بعض عبر شبكة.')}</p>
   <div class="card-grid">
-    <div class="mini-card" style="--accent:var(--cyan)"><span class="k">${T('The Internet','الإنترنت')}</span><h4>${T('A network of networks','شبكة من الشبكات')}</h4><p>${T('Millions of computers connected together, all able to send data to each other using agreed-upon rules (protocols) like HTTP.','ملايين الحواسيب متوصلة مع بعض، كل واحد فيها فيه يبعت بيانات للتاني حسب قواعد متفق عليها (بروتوكولات) متل HTTP.')}</p></div>
-    <div class="mini-card" style="--accent:var(--violet)"><span class="k">${T('Client','العميل')}</span><h4>${T('The one who asks','يلي بيطلب')}</h4><p>${T('Your browser, phone app, or Postman — anything that initiates a request.','المتصفح، تطبيق الموبايل، أو Postman — أي شي بيبلّش الطلب.')}</p></div>
-    <div class="mini-card" style="--accent:var(--amber)"><span class="k">${T('Server','السيرفر')}</span><h4>${T('The one who answers','يلي بيرد')}</h4><p>${T('A computer (usually always-on, in a data center) that listens for requests and responds.','حاسوب (عادةً شغّال دايماً، بمركز بيانات) عم يستنى الطلبات ويرد عليها.')}</p></div>
+    <div class="mini-card" style="--accent:var(--cyan)"><span class="k">${T('The Internet','الإنترنت')}</span><h2>${T('A network of networks','شبكة من الشبكات')}</h2><p>${T('Millions of computers connected together, all able to send data to each other using agreed-upon rules (protocols) like HTTP.','ملايين الحواسيب متوصلة مع بعض، كل واحد فيها فيه يبعت بيانات للتاني حسب قواعد متفق عليها (بروتوكولات) متل HTTP.')}</p></div>
+    <div class="mini-card" style="--accent:var(--violet)"><span class="k">${T('Client','العميل')}</span><h2>${T('The one who asks','يلي بيطلب')}</h2><p>${T('Your browser, phone app, or Postman — anything that initiates a request.','المتصفح، تطبيق الموبايل، أو Postman — أي شي بيبلّش الطلب.')}</p></div>
+    <div class="mini-card" style="--accent:var(--amber)"><span class="k">${T('Server','السيرفر')}</span><h2>${T('The one who answers','يلي بيرد')}</h2><p>${T('A computer (usually always-on, in a data center) that listens for requests and responds.','حاسوب (عادةً شغّال دايماً، بمركز بيانات) عم يستنى الطلبات ويرد عليها.')}</p></div>
   </div>
   <div class="section-block">
-    <h3>${T('Step by step: what happens when you press "Login"','خطوة بخطوة: شو بيصير لما تدوس "تسجيل دخول"')}</h3>
+    <h2>${T('Step by step: what happens when you press "Login"','خطوة بخطوة: شو بيصير لما تدوس "تسجيل دخول"')}</h2>
     <ol>
       <li>${T('Your app (client) collects the username and password you typed.','التطبيق (العميل) بيلمّ اسم المستخدم وكلمة السر يلي كتبتها.')}</li>
       <li>${T('It sends them over the internet as an HTTP request to the server\'s login endpoint.','بيبعتهم عبر الإنترنت كطلب HTTP لـ endpoint تسجيل الدخول بالسيرفر.')}</li>
@@ -568,7 +568,7 @@ const LEVELS = [
   '<strong>API</strong> اختصار لـ <strong>Application Programming Interface</strong>. هو "اتفاق" بيخلي برنامجين يحكوا مع بعض — وحد بيطلب شي، والتاني بيرد عليه، بدون ما أي وحد فيهم يعرف كيف الطرف التاني شغّال من جوا.')}</p>
 
   <div class="section-block">
-    <h3><span class="tag">${T('Analogy','تشبيه')}</span> ${T('The restaurant waiter','الجرسون بالمطعم')}</h3>
+    <h2><span class="tag">${T('Analogy','تشبيه')}</span> ${T('The restaurant waiter','الجرسون بالمطعم')}</h2>
     <div class="card">
       <p style="margin:0;">${T('You (the <strong>client</strong>) don\'t walk into the kitchen to cook your own food. You tell the waiter (the <strong>API</strong>) what you want from the menu. The waiter takes your order to the kitchen (the <strong>server</strong>), the kitchen prepares it, and the waiter brings back your plate (the <strong>response</strong>). You never see the kitchen — you just need the menu (the <strong>API documentation</strong>) and the waiter.',
       'انت (الـ <strong>Client</strong>) مش رايح عالمطبخ تطبخ حالك. انت بتقول للجرسون (الـ <strong>API</strong>) شو بدك من المنيو. الجرسون بياخد طلبك عالمطبخ (الـ <strong>Server</strong>)، المطبخ بيحضّره، والجرسون بيرجعلك الصحن (الـ <strong>Response</strong>). انت أصلاً ما بتشوف المطبخ — كل يلي محتاجه هو المنيو (توثيق الـ API) والجرسون.')}</p>
@@ -576,7 +576,7 @@ const LEVELS = [
   </div>
 
   <div class="section-block">
-    <h3><span class="tag">${T('Real world','بالواقع')}</span> ${T('APIs you already use','APIs انت أصلاً بتستخدمها')}</h3>
+    <h2><span class="tag">${T('Real world','بالواقع')}</span> ${T('APIs you already use','APIs انت أصلاً بتستخدمها')}</h2>
     <ul>
       <li>${T('Weather app on your phone → calls a weather API to get today\'s forecast.','تطبيق الطقس عالموبايل → بينادي API طقس حتى يجيب حالة الجو اليوم.')}</li>
       <li>${T('"Log in with Google" button → calls Google\'s authentication API.','زر "سجّل دخول بجوجل" → بينادي API تسجيل الدخول تبع جوجل.')}</li>
@@ -586,7 +586,7 @@ const LEVELS = [
   </div>
 
   <div class="section-block">
-    <h3><span class="tag">${T('Vocabulary','مصطلحات')}</span> ${T('Terms you\'ll see everywhere','مصطلحات رح تشوفها بكل مكان')}</h3>
+    <h2><span class="tag">${T('Vocabulary','مصطلحات')}</span> ${T('Terms you\'ll see everywhere','مصطلحات رح تشوفها بكل مكان')}</h2>
     <table class="cmp"><tbody>
       <tr><td class="hl" style="width:160px;">Client</td><td>${T('The thing making the request — a browser, mobile app, Postman, or another server.','الطرف يلي عم يبعت الطلب — متصفح، تطبيق موبايل، Postman، أو سيرفر تاني.')}</td></tr>
       <tr><td class="hl">Server</td><td>${T('Where the API lives and processes the request.','المكان يلي فيه الـ API وبيعالج الطلب.')}</td></tr>
@@ -619,7 +619,7 @@ const LEVELS = [
   'الـ REST API بتختبره طلب-طلب بأدوات متل Postman. الـ SOAP محتاج XML envelope وغالباً أداة بتفهم WSDL متل SoapUI. الـ GraphQL عادةً بتختبره بـ endpoint واحد POST مع query string. هاد الكورس مركّز على REST لأنه يلي رح تشوفه ~90% من الوقت، بس طريقة التفكير بالاختبار بتنطبق على الباقي.')}</div>
 
   <div class="section-block">
-    <h3>${T('Quick check','فحص سريع')}</h3>
+    <h2>${T('Quick check','فحص سريع')}</h2>
     ${quizWidget([
       {correct:2, en:{q:'Which API style typically lets the client request exactly the fields it needs, no more, no less?', opts:['REST','SOAP','GraphQL','WebSocket']}, ar:{q:'أي نوع API بيخلي العميل يطلب بالضبط الحقول يلي محتاجها، لا أكتر ولا أقل؟', opts:['REST','SOAP','GraphQL','WebSocket']}},
       {correct:1, en:{q:'Which style exclusively uses XML and a formal contract (WSDL)?', opts:['REST','SOAP','gRPC','GraphQL']}, ar:{q:'أي طراز بيستخدم XML بس ومعه عقد رسمي (WSDL)؟', opts:['REST','SOAP','gRPC','GraphQL']}},
@@ -635,19 +635,19 @@ const LEVELS = [
   render: () => `
   <p class="stage-sub">${T('APIs need to send structured data. Here are the three formats you\'ll run into, all describing the exact same thing.','الـ APIs محتاجة تبعت بيانات منظّمة. هاي الثلاث صيغ يلي رح تصادفهم، وكلهم عم يوصفوا نفس الشي بالضبط.')}</p>
   <div class="card-grid">
-    <div class="mini-card" style="--accent:var(--cyan)"><span class="k">JSON</span><h4>${T('The REST default','الافتراضي مع REST')}</h4>
+    <div class="mini-card" style="--accent:var(--cyan)"><span class="k">JSON</span><h2>${T('The REST default','الافتراضي مع REST')}</h2>
       <div class="code-block" dir="ltr" style="margin-top:8px;">{
   "name": "Badawi",
   "role": "QA Engineer",
   "active": true
 }</div></div>
-    <div class="mini-card" style="--accent:var(--violet)"><span class="k">XML</span><h4>${T('The SOAP default','الافتراضي مع SOAP')}</h4>
+    <div class="mini-card" style="--accent:var(--violet)"><span class="k">XML</span><h2>${T('The SOAP default','الافتراضي مع SOAP')}</h2>
       <div class="code-block" dir="ltr" style="margin-top:8px;">&lt;user&gt;
   &lt;name&gt;Badawi&lt;/name&gt;
   &lt;role&gt;QA Engineer&lt;/role&gt;
   &lt;active&gt;true&lt;/active&gt;
 &lt;/user&gt;</div></div>
-    <div class="mini-card" style="--accent:var(--amber)"><span class="k">YAML</span><h4>${T('Common for config & OpenAPI specs','شائع بملفات الإعداد وOpenAPI')}</h4>
+    <div class="mini-card" style="--accent:var(--amber)"><span class="k">YAML</span><h2>${T('Common for config & OpenAPI specs','شائع بملفات الإعداد وOpenAPI')}</h2>
       <div class="code-block" dir="ltr" style="margin-top:8px;">name: Badawi
 role: QA Engineer
 active: true</div></div>
@@ -662,21 +662,21 @@ active: true</div></div>
   render: () => `
   <p class="stage-sub">${T('Every HTTP call has the same shape. Learn these five pieces and you can read <em>any</em> API call.','كل نداء HTTP إله نفس الشكل. تعلّم هاي الخمس قطع وبتقدر تقرا <em>أي</em> نداء API.')}</p>
   <div class="card-grid">
-    <div class="mini-card" style="--accent:var(--cyan)"><span class="k">Method</span><h4>${T('The verb','الفعل')}</h4><p>${T('GET, POST, PUT, PATCH, DELETE — what you want to do.','GET, POST, PUT, PATCH, DELETE — شو بدك تعمل.')}</p></div>
-    <div class="mini-card" style="--accent:var(--violet)"><span class="k">URL</span><h4>${T('The address','العنوان')}</h4><p>${T('e.g.','متل')} <code>https://api.site.com/users/5</code> — ${T('which resource.','أي مورد.')}</p></div>
-    <div class="mini-card" style="--accent:var(--amber)"><span class="k">Headers</span><h4>${T('Metadata','بيانات وصفية')}</h4><p>${T('e.g.','متل')} <code>Content-Type</code>, <code>Authorization</code> — ${T('info about the request.','معلومات عن الطلب.')}</p></div>
-    <div class="mini-card" style="--accent:var(--green)"><span class="k">Body</span><h4>${T('The payload','المحتوى')}</h4><p>${T('Data you\'re sending — mainly used with POST/PUT/PATCH.','البيانات يلي عم تبعتها — بيُستخدم أساساً مع POST/PUT/PATCH.')}</p></div>
+    <div class="mini-card" style="--accent:var(--cyan)"><span class="k">Method</span><h2>${T('The verb','الفعل')}</h2><p>${T('GET, POST, PUT, PATCH, DELETE — what you want to do.','GET, POST, PUT, PATCH, DELETE — شو بدك تعمل.')}</p></div>
+    <div class="mini-card" style="--accent:var(--violet)"><span class="k">URL</span><h2>${T('The address','العنوان')}</h2><p>${T('e.g.','متل')} <code>https://api.site.com/users/5</code> — ${T('which resource.','أي مورد.')}</p></div>
+    <div class="mini-card" style="--accent:var(--amber)"><span class="k">Headers</span><h2>${T('Metadata','بيانات وصفية')}</h2><p>${T('e.g.','متل')} <code>Content-Type</code>, <code>Authorization</code> — ${T('info about the request.','معلومات عن الطلب.')}</p></div>
+    <div class="mini-card" style="--accent:var(--green)"><span class="k">Body</span><h2>${T('The payload','المحتوى')}</h2><p>${T('Data you\'re sending — mainly used with POST/PUT/PATCH.','البيانات يلي عم تبعتها — بيُستخدم أساساً مع POST/PUT/PATCH.')}</p></div>
   </div>
 
   <div class="section-block">
-    <h3>${T('Try it — live request','جرّبها — طلب حي')}</h3>
+    <h2>${T('Try it — live request','جرّبها — طلب حي')}</h2>
     <p>${T('This box calls','هاد الصندوق بينادي')} <code>jsonplaceholder.typicode.com</code>${T(', a free public sandbox API made for testing/practice. Press <strong>Send ▸</strong> and read the real response below it.',
     '، وهو API عام ومجاني مصمم للتجربة والممارسة. دوس <strong>إرسال ▸</strong> واقرا الـ Response الحقيقي تحته.')}</p>
     ${consoleWidget({label:T('lab-01 · your first live request','مختبر-01 · أول طلب حي إلك'), method:'GET', url:'https://jsonplaceholder.typicode.com/posts/1'})}
   </div>
 
   <div class="section-block">
-    <h3>${T('Reading the response back','كيف تقرا الـ Response')}</h3>
+    <h2>${T('Reading the response back','كيف تقرا الـ Response')}</h2>
     <ul>
       <li><strong>${T('Status code','كود الحالة')}</strong> — ${T('a 3-digit number telling you what happened (200 = OK, 404 = not found...). Full breakdown in the next stop.','رقم من 3 خانات بيقلك شو صار (200 = تمام، 404 = مش موجود...). تفصيل كامل بالمحطة الجاية.')}</li>
       <li><strong>Headers</strong> — ${T('metadata about the response, like','بيانات وصفية عن الـ Response، متل')} <code>Content-Type: application/json</code>.</li>
@@ -694,28 +694,28 @@ active: true</div></div>
 
   <div class="section-block">
     <div class="card-grid">
-      <div class="mini-card" style="--accent:var(--green)"><span class="k"><span class="pill get">GET</span></span><h4>${T('Read data','قراءة البيانات')}</h4><p>${T('Fetch a resource. No body. Safe — never changes anything.','بتجيب مورد. بدون body. آمن — أبداً ما بيغيّر شي.')}</p></div>
-      <div class="mini-card" style="--accent:var(--violet)"><span class="k"><span class="pill post">POST</span></span><h4>${T('Create data','إنشاء بيانات')}</h4><p>${T('Send a body to create a new resource. Usually returns 201.','بتبعت body حتى تنشئ مورد جديد. عادةً بيرجّع 201.')}</p></div>
-      <div class="mini-card" style="--accent:var(--amber)"><span class="k"><span class="pill put">PUT</span></span><h4>${T('Replace data','استبدال البيانات')}</h4><p>${T('Send a full body to fully replace an existing resource.','بتبعت body كامل حتى تستبدل مورد موجود بالكامل.')}</p></div>
-      <div class="mini-card" style="--accent:var(--blue)"><span class="k"><span class="pill patch">PATCH</span></span><h4>${T('Update data','تحديث جزئي')}</h4><p>${T('Send a partial body to update just some fields.','بتبعت جزء بس من الـ body حتى تحدّث بعض الحقول.')}</p></div>
-      <div class="mini-card" style="--accent:var(--coral)"><span class="k"><span class="pill delete">DELETE</span></span><h4>${T('Remove data','حذف البيانات')}</h4><p>${T('Delete a resource. Usually returns 200 or 204, no body.','بتحذف مورد. عادةً بيرجّع 200 أو 204، بدون body.')}</p></div>
-      <div class="mini-card" style="--accent:var(--blue)"><span class="k"><span class="pill get">HEAD</span></span><h4>${T('Like GET, no body back','متل GET، بدون body راجع')}</h4><p>${T('Fetches only the headers — useful to check if a resource exists or its size without downloading it.','بيجيب الـ headers بس — مفيد لتتأكد إذا مورد موجود أو حجمه بدون ما تحمّله كامل.')}</p></div>
-      <div class="mini-card" style="--accent:var(--green)"><span class="k"><span class="pill get">OPTIONS</span></span><h4>${T('What\'s allowed here?','شو المسموح هون؟')}</h4><p>${T('Asks the server which methods/headers are allowed on an endpoint — this is also what browsers send automatically as a CORS "preflight" check.','بيسأل السيرفر أي methods/headers مسموحة عالـ endpoint — وهاد كمان يلي المتصفح بيبعته أوتوماتيكياً كفحص CORS "preflight".')}</p></div>
+      <div class="mini-card" style="--accent:var(--green)"><span class="k"><span class="pill get">GET</span></span><h2>${T('Read data','قراءة البيانات')}</h2><p>${T('Fetch a resource. No body. Safe — never changes anything.','بتجيب مورد. بدون body. آمن — أبداً ما بيغيّر شي.')}</p></div>
+      <div class="mini-card" style="--accent:var(--violet)"><span class="k"><span class="pill post">POST</span></span><h2>${T('Create data','إنشاء بيانات')}</h2><p>${T('Send a body to create a new resource. Usually returns 201.','بتبعت body حتى تنشئ مورد جديد. عادةً بيرجّع 201.')}</p></div>
+      <div class="mini-card" style="--accent:var(--amber)"><span class="k"><span class="pill put">PUT</span></span><h2>${T('Replace data','استبدال البيانات')}</h2><p>${T('Send a full body to fully replace an existing resource.','بتبعت body كامل حتى تستبدل مورد موجود بالكامل.')}</p></div>
+      <div class="mini-card" style="--accent:var(--blue)"><span class="k"><span class="pill patch">PATCH</span></span><h2>${T('Update data','تحديث جزئي')}</h2><p>${T('Send a partial body to update just some fields.','بتبعت جزء بس من الـ body حتى تحدّث بعض الحقول.')}</p></div>
+      <div class="mini-card" style="--accent:var(--coral)"><span class="k"><span class="pill delete">DELETE</span></span><h2>${T('Remove data','حذف البيانات')}</h2><p>${T('Delete a resource. Usually returns 200 or 204, no body.','بتحذف مورد. عادةً بيرجّع 200 أو 204، بدون body.')}</p></div>
+      <div class="mini-card" style="--accent:var(--blue)"><span class="k"><span class="pill get">HEAD</span></span><h2>${T('Like GET, no body back','متل GET، بدون body راجع')}</h2><p>${T('Fetches only the headers — useful to check if a resource exists or its size without downloading it.','بيجيب الـ headers بس — مفيد لتتأكد إذا مورد موجود أو حجمه بدون ما تحمّله كامل.')}</p></div>
+      <div class="mini-card" style="--accent:var(--green)"><span class="k"><span class="pill get">OPTIONS</span></span><h2>${T('What\'s allowed here?','شو المسموح هون؟')}</h2><p>${T('Asks the server which methods/headers are allowed on an endpoint — this is also what browsers send automatically as a CORS "preflight" check.','بيسأل السيرفر أي methods/headers مسموحة عالـ endpoint — وهاد كمان يلي المتصفح بيبعته أوتوماتيكياً كفحص CORS "preflight".')}</p></div>
     </div>
   </div>
 
   <div class="section-block">
-    <h3>${T('Try it — GET a list','جرّبها — GET لقايمة')}</h3>
+    <h2>${T('Try it — GET a list','جرّبها — GET لقايمة')}</h2>
     ${consoleWidget({label:T('lab-02 · GET','مختبر-02 · GET'), method:'GET', url:'https://jsonplaceholder.typicode.com/users/1/posts'})}
   </div>
 
   <div class="section-block">
-    <h3>${T('Try it — POST to create','جرّبها — POST للإنشاء')}</h3>
+    <h2>${T('Try it — POST to create','جرّبها — POST للإنشاء')}</h2>
     ${consoleWidget({label:T('lab-03 · POST','مختبر-03 · POST'), method:'POST', url:'https://jsonplaceholder.typicode.com/posts', body:'{\n  "title": "Testing from Nablus",\n  "body": "My first API OPS request",\n  "userId": 1\n}'})}
   </div>
 
   <div class="section-block">
-    <h3>${T('Try it — PUT / PATCH / DELETE','جرّبها — PUT / PATCH / DELETE')}</h3>
+    <h2>${T('Try it — PUT / PATCH / DELETE','جرّبها — PUT / PATCH / DELETE')}</h2>
     <p>${T('Change the method dropdown in the console below and hit Send — the same endpoint accepts all three.','غيّر الـ method من القايمة تحت ودوس إرسال — نفس الـ endpoint بيقبل الثلاثة.')}</p>
     ${consoleWidget({label:T('lab-04 · PUT / PATCH / DELETE','مختبر-04 · PUT / PATCH / DELETE'), method:'PATCH', url:'https://jsonplaceholder.typicode.com/posts/1', body:'{\n  "title": "Updated title"\n}'})}
   </div>
@@ -743,13 +743,13 @@ active: true</div></div>
   </table>
 
   <div class="section-block">
-    <h3>${T('What is CORS, really?','شو هو CORS فعلياً؟')}</h3>
+    <h2>${T('What is CORS, really?','شو هو CORS فعلياً؟')}</h2>
     <p>${T('CORS (Cross-Origin Resource Sharing) is a browser security rule: a web page on site-a.com can\'t call an API on site-b.com from JavaScript unless site-b.com explicitly allows it via headers. This is exactly why some live labs in this course might fail with a network error if the target API doesn\'t allow browser calls — it\'s not a bug, it\'s the API protecting itself. Tools like Postman aren\'t browsers, so CORS doesn\'t apply to them — one more reason API testers rely on Postman/cURL rather than just a browser.',
     'CORS (مشاركة الموارد عبر الأصول) هو قاعدة أمان بالمتصفح: صفحة ويب على site-a.com ما فيها تنادي API على site-b.com من JavaScript إلا إذا site-b.com سمح بهيك صراحةً عبر الـ headers. هاد بالضبط سبب إنه بعض المختبرات الحية بهاد الكورس ممكن تفشل بخطأ شبكة إذا الـ API المستهدف ما بيسمح بنداءات من متصفح — مش خطأ (bug)، هاد الـ API عم يحمي حاله. أدوات متل Postman مش متصفح، فـ CORS ما بينطبق عليها — سبب إضافي ليش مختبري الـ API بيعتمدوا على Postman/cURL مش بس المتصفح.')}</p>
   </div>
 
   <div class="section-block">
-    <h3>${T('Try it — inspect headers live','جرّبها — افحص الـ headers حياً')}</h3>
+    <h2>${T('Try it — inspect headers live','جرّبها — افحص الـ headers حياً')}</h2>
     <p>${T('This calls Postman\'s own echo service, built specifically to test requests — it reflects back exactly what you sent, including headers.','هاد بينادي خدمة الـ echo تبع Postman نفسه، مبنية خصيصاً لتجربة الطلبات — بترجعلك بالضبط يلي بعتّه، بما فيه الـ headers.')}</p>
     ${consoleWidget({label:T('lab-04b · header inspection','مختبر-04ب · فحص الترويسات'), method:'GET', url:'https://postman-echo.com/headers', headers:'X-API-OPS-Test: hello-from-nablus'})}
   </div>
@@ -763,11 +763,11 @@ active: true</div></div>
   <p class="stage-sub">${T('The status code is the single fastest way to know if a request succeeded, and if not, whose fault it was — yours (4xx) or the server\'s (5xx).',
   'كود الحالة هو أسرع طريقة تعرف فيها إذا الطلب نجح، وإذا لأ مين الغلطان — انت (4xx) ولا السيرفر (5xx).')}</p>
   <div class="section-block">
-    <h3>${T('Reference table','جدول مرجعي')}</h3>
+    <h2>${T('Reference table','جدول مرجعي')}</h2>
     ${renderStatusTable()}
   </div>
   <div class="section-block">
-    <h3>${T('Match the code to its meaning','طابق الكود مع معناه')}</h3>
+    <h2>${T('Match the code to its meaning','طابق الكود مع معناه')}</h2>
     <div id="matchGameHost">${renderMatchGame()}</div>
   </div>
   `
@@ -781,7 +781,7 @@ active: true</div></div>
   '<strong>API Testing</strong> يعني إنك تفحص الـ API مباشرة — المنطق تبعه، البيانات، أكواد الحالة، الأداء، والأمان — <em>بدون ما تعدّي عبر الواجهة (UI)</em>. بترسل طلبات مباشرة للـ endpoints وبتتأكد شو رجع.')}</p>
 
   <div class="section-block">
-    <h3>${T('Why test the API instead of (or in addition to) the UI?','ليش تختبر الـ API بدل (أو بالإضافة لـ) الواجهة؟')}</h3>
+    <h2>${T('Why test the API instead of (or in addition to) the UI?','ليش تختبر الـ API بدل (أو بالإضافة لـ) الواجهة؟')}</h2>
     <ul>
       <li><strong>${T('Faster','أسرع')}</strong> — ${T('no browser rendering, no clicking through screens.','بدون رندر متصفح، بدون ما تدوس عالشاشات وحدة-وحدة.')}</li>
       <li><strong>${T('More stable','أثبت')}</strong> — ${T('UI layout changes don\'t break your tests.','تغييرات شكل الواجهة ما بتكسر اختباراتك.')}</li>
@@ -792,21 +792,21 @@ active: true</div></div>
   </div>
 
   <div class="section-block">
-    <h3>${T('Types of API testing','أنواع اختبار الـ API')}</h3>
+    <h2>${T('Types of API testing','أنواع اختبار الـ API')}</h2>
     <div class="card-grid">
-      <div class="mini-card" style="--accent:var(--cyan)"><span class="k">Functional</span><h4>${T('Does it do what it should?','هل بيعمل يلي المفروض؟')}</h4><p>${T('Correct status codes, correct data, correct behavior for valid & invalid input.','أكواد حالة صح، بيانات صح، سلوك صح مع مدخلات صحيحة وغلط.')}</p></div>
-      <div class="mini-card" style="--accent:var(--violet)"><span class="k">Integration</span><h4>${T('Do systems work together?','هل الأنظمة عم تشتغل مع بعض؟')}</h4><p>${T('Verifying the API correctly talks to databases, other services, third parties.','التأكد إن الـ API عم يحكي صح مع قواعد البيانات، خدمات تانية، أطراف خارجية.')}</p></div>
-      <div class="mini-card" style="--accent:var(--amber)"><span class="k">Contract</span><h4>${T('Does it match the spec?','هل متطابق مع التوثيق؟')}</h4><p>${T('Response shape matches the documented schema (e.g. OpenAPI/Swagger contract).','شكل الـ Response مطابق للمخطط الموثّق (متل عقد OpenAPI/Swagger).')}</p></div>
-      <div class="mini-card" style="--accent:var(--green)"><span class="k">Load / Performance</span><h4>${T('Does it hold up?','هل بيصمد؟')}</h4><p>${T('Response times and stability under many concurrent requests (tools: k6, JMeter).','أوقات الاستجابة والثبات تحت ضغط طلبات كتيرة بنفس الوقت (أدوات: k6, JMeter).')}</p></div>
-      <div class="mini-card" style="--accent:var(--coral)"><span class="k">Security</span><h4>${T('Can it be abused?','ممكن يُستغَل؟')}</h4><p>${T('Auth bypass, injection, rate limiting, exposed sensitive data.','تجاوز تسجيل الدخول، حقن (Injection)، حد الطلبات، بيانات حساسة مكشوفة.')}</p></div>
-      <div class="mini-card" style="--accent:var(--blue)"><span class="k">Regression</span><h4>${T('Did we break something?','هل كسرنا شي؟')}</h4><p>${T('Re-running past tests after changes to catch new breakage.','إعادة تشغيل اختبارات قديمة بعد أي تعديل حتى تمسك أي كسر جديد.')}</p></div>
+      <div class="mini-card" style="--accent:var(--cyan)"><span class="k">Functional</span><h2>${T('Does it do what it should?','هل بيعمل يلي المفروض؟')}</h2><p>${T('Correct status codes, correct data, correct behavior for valid & invalid input.','أكواد حالة صح، بيانات صح، سلوك صح مع مدخلات صحيحة وغلط.')}</p></div>
+      <div class="mini-card" style="--accent:var(--violet)"><span class="k">Integration</span><h2>${T('Do systems work together?','هل الأنظمة عم تشتغل مع بعض؟')}</h2><p>${T('Verifying the API correctly talks to databases, other services, third parties.','التأكد إن الـ API عم يحكي صح مع قواعد البيانات، خدمات تانية، أطراف خارجية.')}</p></div>
+      <div class="mini-card" style="--accent:var(--amber)"><span class="k">Contract</span><h2>${T('Does it match the spec?','هل متطابق مع التوثيق؟')}</h2><p>${T('Response shape matches the documented schema (e.g. OpenAPI/Swagger contract).','شكل الـ Response مطابق للمخطط الموثّق (متل عقد OpenAPI/Swagger).')}</p></div>
+      <div class="mini-card" style="--accent:var(--green)"><span class="k">Load / Performance</span><h2>${T('Does it hold up?','هل بيصمد؟')}</h2><p>${T('Response times and stability under many concurrent requests (tools: k6, JMeter).','أوقات الاستجابة والثبات تحت ضغط طلبات كتيرة بنفس الوقت (أدوات: k6, JMeter).')}</p></div>
+      <div class="mini-card" style="--accent:var(--coral)"><span class="k">Security</span><h2>${T('Can it be abused?','ممكن يُستغَل؟')}</h2><p>${T('Auth bypass, injection, rate limiting, exposed sensitive data.','تجاوز تسجيل الدخول، حقن (Injection)، حد الطلبات، بيانات حساسة مكشوفة.')}</p></div>
+      <div class="mini-card" style="--accent:var(--blue)"><span class="k">Regression</span><h2>${T('Did we break something?','هل كسرنا شي؟')}</h2><p>${T('Re-running past tests after changes to catch new breakage.','إعادة تشغيل اختبارات قديمة بعد أي تعديل حتى تمسك أي كسر جديد.')}</p></div>
     </div>
   </div>
 
   <div class="section-block">
-    <h3>${T('Manual vs Automated','يدوي مقابل أوتوماتيكي')}</h3>
+    <h2>${T('Manual vs Automated','يدوي مقابل أوتوماتيكي')}</h2>
     <table class="cmp">
-      <thead><tr><th></th><th>${T('Manual (exploratory)','يدوي (استكشافي)')}</th><th>${T('Automated (scripted)','أوتوماتيكي (سكربتات)')}</th></tr></thead>
+      <thead><tr><td></td><th>${T('Manual (exploratory)','يدوي (استكشافي)')}</th><th>${T('Automated (scripted)','أوتوماتيكي (سكربتات)')}</th></tr></thead>
       <tbody>
         <tr><td class="hl">${T('Tool','الأداة')}</td><td>${T('Postman UI, clicking Send','واجهة Postman، دوس إرسال')}</td><td>${T('Postman scripts + Collection Runner, or Newman/CI','سكربتات Postman + Collection Runner، أو Newman/CI')}</td></tr>
         <tr><td class="hl">${T('Speed to write','سرعة الكتابة')}</td><td>${T('Fast for one-off checks','سريع لفحص لمرة وحدة')}</td><td>${T('Slower to write, instant to re-run','أبطأ بالكتابة، فوري بإعادة التشغيل')}</td></tr>
@@ -835,7 +835,7 @@ active: true</div></div>
   </table>
 
   <div class="section-block">
-    <h3>${T('Live lab — real JWT login flow','مختبر حي — تدفق تسجيل دخول JWT حقيقي')}</h3>
+    <h2>${T('Live lab — real JWT login flow','مختبر حي — تدفق تسجيل دخول JWT حقيقي')}</h2>
     <p>${T('This uses a real public test API. Send the login below, then run its Tests tab to save the token — then use it in the second request via the Headers tab.','هاد بيستخدم API عام حقيقي للتجربة. ابعت تسجيل الدخول تحت، بعدين شغّل تبويب Tests حتى يتحفظ الـ token — واستخدمه بالطلب التاني عبر تبويب Headers.')}</p>
     <p><strong>${T('Lab A — log in and get a token','مختبر A — سجّل دخول واحصل على token')}</strong></p>
     ${consoleWidget({label:T('lab-09 · POST /auth/login','مختبر-09 · POST /auth/login'), method:'POST', url:'https://dummyjson.com/auth/login', body:'{\n  "username": "emilys",\n  "password": "emilyspass",\n  "expiresInMins": 30\n}', testScript:`pm.test("Status code is 200", function () {
@@ -877,7 +877,7 @@ pm.test("Response has an accessToken", function () {
   'تبويب Body فيه أزرار اختيار بالضبط لهاي الأنواع — "raw" (اختار JSON)، "x-www-form-urlencoded"، "form-data" (بيخليك ترفق ملفات حقيقية)، و"binary". اختيار النوع الصح بيحدد Content-Type أوتوماتيكياً إلك.')}</div>
 
   <div class="section-block">
-    <h3>${T('Try it — form-urlencoded body','جرّبها — body نوع form-urlencoded')}</h3>
+    <h2>${T('Try it — form-urlencoded body','جرّبها — body نوع form-urlencoded')}</h2>
     <p>${T('This sends the raw text below with a urlencoded Content-Type header, exactly like a login form would. Change the Headers tab if you want to experiment further.','هاد بيبعت النص تحت مع Content-Type header نوع urlencoded، بالضبط متل ما بيعمل نموذج تسجيل دخول. غيّر تبويب Headers إذا بدك تجرب أكتر.')}</p>
     ${consoleWidget({label:T('lab-12 · form-urlencoded','مختبر-12 · form-urlencoded'), method:'POST', url:'https://postman-echo.com/post', headers:'Content-Type: application/x-www-form-urlencoded', body:'name=Badawi&role=QA+Engineer'})}
   </div>
@@ -891,7 +891,7 @@ pm.test("Response has an accessToken", function () {
   <p class="stage-sub">${T('Real responses are rarely one flat object — you\'ll validate nested fields, arrays, and list-style endpoints with pagination.','الـ Responses الحقيقية نادراً ما تكون object مسطّح بسيط — رح تفحص حقول متداخلة، مصفوفات، و endpoints نوع قوائم فيها ترقيم صفحات.')}</p>
 
   <div class="section-block">
-    <h3>${T('Try it — pagination','جرّبها — ترقيم الصفحات (Pagination)')}</h3>
+    <h2>${T('Try it — pagination','جرّبها — ترقيم الصفحات (Pagination)')}</h2>
     <p>${T('limit/skip control how many items come back and from where — very common in list endpoints.','limit/skip بيتحكموا قديش عنصر بيرجع ومن وين — شائع كتير بـ endpoints القوائم.')}</p>
     ${consoleWidget({label:T('lab-13 · GET /products (paginated)','مختبر-13 · GET /products (بصفحات)'), method:'GET', url:'https://dummyjson.com/products?limit=5&skip=10', testScript:`pm.test("Status code is 200", function () {
     pm.expect(pm.response.code).to.equal(200);
@@ -911,7 +911,7 @@ pm.test("total field exists for pagination", function () {
   </div>
 
   <div class="section-block">
-    <h3>${T('Try it — searching & sorting','جرّبها — البحث والفرز')}</h3>
+    <h2>${T('Try it — searching & sorting','جرّبها — البحث والفرز')}</h2>
     ${consoleWidget({label:T('lab-14 · GET /products/search','مختبر-14 · GET /products/search'), method:'GET', url:'https://dummyjson.com/products/search?q=phone', testScript:`pm.test("Status code is 200", function () {
     pm.expect(pm.response.code).to.equal(200);
 });
@@ -923,7 +923,7 @@ pm.test("Every result title relates to the search", function () {
   </div>
 
   <div class="section-block">
-    <h3>${T('Reading nested JSON','قراءة JSON متداخل')}</h3>
+    <h2>${T('Reading nested JSON','قراءة JSON متداخل')}</h2>
     ${codeBlock(`{
   "id": 1,
   "title": "Essence Mascara",
@@ -971,7 +971,7 @@ const firstReviewRating = body.reviews[0].rating;`)}
   <p class="stage-sub">${T('Postman is the most widely used API client. Here\'s how to get it running on your own PC and build the exact structure real QA teams use.','Postman هو أكتر أداة API client مستخدمة. هاد كيف تشغّله عالجهاز تبعك وتبني نفس البنية يلي فرق QA الحقيقية بتستخدمها.')}</p>
 
   <div class="section-block">
-    <h3><span class="tag">${T('Step 1','خطوة 1')}</span> ${T('Install','تنصيب')}</h3>
+    <h2><span class="tag">${T('Step 1','خطوة 1')}</span> ${T('Install','تنصيب')}</h2>
     <ul>
       <li>${T('Go to','روح لـ')} <a href="https://www.postman.com/downloads/" target="_blank" rel="noopener">postman.com/downloads</a> ${T('and get the desktop app for your OS (Windows/macOS/Linux) — or use the web version at','ونزّل برنامج الـ Desktop المناسب لنظامك (Windows/macOS/Linux) — أو استخدم نسخة الويب على')} <a href="https://web.postman.co" target="_blank" rel="noopener">web.postman.co</a>.</li>
       <li>${T('Create a free account (needed to sync collections, but you can also work fully local).','اعمل حساب مجاني (لازم لمزامنة الـ Collections، بس فيك كمان تشتغل محلي بالكامل).')}</li>
@@ -979,7 +979,7 @@ const firstReviewRating = body.reviews[0].rating;`)}
   </div>
 
   <div class="section-block">
-    <h3><span class="tag">${T('Step 2','خطوة 2')}</span> ${T('Understand the building blocks','افهم المكونات الأساسية')}</h3>
+    <h2><span class="tag">${T('Step 2','خطوة 2')}</span> ${T('Understand the building blocks','افهم المكونات الأساسية')}</h2>
     <table class="cmp"><tbody>
       <tr><td class="hl" style="width:160px;">Request</td><td>${T('One saved call: method + URL + headers + body + tests.','نداء واحد محفوظ: method + URL + headers + body + tests.')}</td></tr>
       <tr><td class="hl">Collection</td><td>${T('A folder of related requests, e.g. "Users API" with Login, Get User, Update User.','مجلد فيه طلبات مرتبطة، متل "Users API" فيه Login و Get User و Update User.')}</td></tr>
@@ -990,7 +990,7 @@ const firstReviewRating = body.reviews[0].rating;`)}
   </div>
 
   <div class="section-block">
-    <h3><span class="tag">${T('Step 3','خطوة 3')}</span> ${T('Build your first request in the real app','ابني أول طلب إلك بالبرنامج الحقيقي')}</h3>
+    <h2><span class="tag">${T('Step 3','خطوة 3')}</span> ${T('Build your first request in the real app','ابني أول طلب إلك بالبرنامج الحقيقي')}</h2>
     <ol>
       <li>${T('Click <strong>New → HTTP Request</strong>.','دوس <strong>New → HTTP Request</strong>.')}</li>
       <li>${T('Set the method to GET and URL to','حدد الـ method على GET والـ URL')} <code>https://jsonplaceholder.typicode.com/posts/1</code>.</li>
@@ -1000,7 +1000,7 @@ const firstReviewRating = body.reviews[0].rating;`)}
   </div>
 
   <div class="section-block">
-    <h3><span class="tag">${T('Step 4','خطوة 4')}</span> ${T('Import the practice collection used in this course','استورد الـ Collection التدريبية المستخدمة بهاد الكورس')}</h3>
+    <h2><span class="tag">${T('Step 4','خطوة 4')}</span> ${T('Import the practice collection used in this course','استورد الـ Collection التدريبية المستخدمة بهاد الكورس')}</h2>
     <p>${T('Below is a ready-made Postman collection covering everything in this course — GET/POST/PUT/PATCH/DELETE against the same practice API, with test scripts already attached. Download it and import it into your own Postman (File → Import) to keep practicing offline.',
     'تحت في Collection جاهزة بتغطي كل شي بهاد الكورس — GET/POST/PUT/PATCH/DELETE على نفس الـ API التدريبي، ومعها سكربتات اختبار جاهزة. نزّلها واستوردها عالـ Postman تبعك (File → Import) حتى تكمل تتمرن بدون إنترنت.')}</p>
     <div class="download-row">
@@ -1019,7 +1019,7 @@ const firstReviewRating = body.reviews[0].rating;`)}
   '<strong>OpenAPI</strong> (كان اسمه "Swagger") هو صيغة موحّدة (YAML/JSON) بتوصف endpoints الـ API والـ parameters والـ responses تبعه، بشكل تقدر البرامج تقرأه. <strong>Swagger UI</strong> بيحوّل هاد التوثيق لصفحة تفاعلية — تقدر حرفياً تبعت طلبات تجريبية من صفحة التوثيق نفسها.')}</p>
 
   <div class="section-block">
-    <h3>${T('What an OpenAPI spec looks like (simplified)','شكل ملف OpenAPI (مبسّط)')}</h3>
+    <h2>${T('What an OpenAPI spec looks like (simplified)','شكل ملف OpenAPI (مبسّط)')}</h2>
     ${codeBlock(`openapi: 3.0.0
 info:
   title: Petstore API
@@ -1037,14 +1037,14 @@ paths:
   </div>
 
   <div class="section-block">
-    <h3>${T('Try it — the live Swagger Petstore demo','جرّبها — نسخة Swagger Petstore الحية')}</h3>
+    <h2>${T('Try it — the live Swagger Petstore demo','جرّبها — نسخة Swagger Petstore الحية')}</h2>
     <p>${T('This is the classic public demo API that ships with Swagger\'s own docs. The console below calls it exactly like Swagger UI\'s "Try it out" button would.','هاد الـ API التجريبي الكلاسيكي يلي جاي مع توثيق Swagger نفسه. الصندوق تحت بينادي عليه بالضبط متل ما بيعمل زر "Try it out" بـ Swagger UI.')}</p>
     ${consoleWidget({label:T('lab-05 · Swagger Petstore','مختبر-05 · Swagger Petstore'), method:'GET', url:'https://petstore.swagger.io/v2/pet/findByStatus?status=available'})}
     <p>${T('You can also open the interactive docs directly at','وكمان فيك تفتح التوثيق التفاعلي مباشرة على')} <a href="https://petstore.swagger.io/" target="_blank" rel="noopener">petstore.swagger.io</a> ${T('and click "Try it out" on any endpoint yourself.','وتدوس "Try it out" على أي endpoint بنفسك.')}</p>
   </div>
 
   <div class="section-block">
-    <h3>${T('Running Swagger UI / Editor on your own PC','تشغيل Swagger UI / Editor عالجهاز تبعك')}</h3>
+    <h2>${T('Running Swagger UI / Editor on your own PC','تشغيل Swagger UI / Editor عالجهاز تبعك')}</h2>
     <ul>
       <li><strong>Swagger Editor</strong> (${T('write/validate specs','كتابة والتحقق من ملفات التوثيق')}): <code dir="ltr">docker run -p 8080:8080 swaggerapi/swagger-editor</code>${T(', then open','، بعدين افتح')} <code dir="ltr">http://localhost:8080</code>.</li>
       <li><strong>Swagger UI</strong> (${T('render docs from a spec file','عرض التوثيق من ملف spec')}): <code dir="ltr">docker run -p 8081:8080 -e SWAGGER_JSON=/spec/openapi.yaml -v $(pwd):/spec swaggerapi/swagger-ui</code>.</li>
@@ -1053,7 +1053,7 @@ paths:
   </div>
 
   <div class="section-block">
-    <h3>${T('Why this matters for testing','ليش هاد مهم بالاختبار')}</h3>
+    <h2>${T('Why this matters for testing','ليش هاد مهم بالاختبار')}</h2>
     <p>${T('Swagger/OpenAPI gives you a <strong>contract</strong>. "Contract testing" means checking the real API response actually matches what the spec promises — same fields, same types, same required/optional rules. Postman can even <strong>generate a collection directly from an OpenAPI file</strong> (Import → File → your spec).',
     'Swagger/OpenAPI بيعطيك <strong>عقد (Contract)</strong>. "Contract Testing" يعني تتأكد إن الـ Response الحقيقي فعلاً مطابق يلي وعد فيه التوثيق — نفس الحقول، نفس الأنواع، نفس قواعد الإلزامي/الاختياري. حتى Postman فيه <strong>يولّد Collection كاملة مباشرة من ملف OpenAPI</strong> (Import → File → ملفك).')}</p>
     <p>${T('Also worth knowing: <strong>Redoc</strong> renders the same OpenAPI spec as a clean, read-only three-panel reference site — prettier for public documentation — while Swagger UI adds the interactive "Try it out" button.',
@@ -1069,7 +1069,7 @@ paths:
   <p class="stage-sub">${T('You do not need to be a developer to write Postman tests — you need exactly these six ideas. Every line is explained.','مش لازم تكون مبرمج حتى تكتب اختبارات Postman — محتاج بالضبط هاي الست أفكار. كل سطر مشروح.')}</p>
 
   <div class="section-block">
-    <h3><span class="tag">1</span> ${T('Variables & types','المتغيرات والأنواع')}</h3>
+    <h2><span class="tag">1</span> ${T('Variables & types','المتغيرات والأنواع')}</h2>
     ${codeBlock(`const name = "Badawi";   // const = a value that will not change
 let count = 3;           // let = a value you may change later
 const isQA = true;       // boolean: true / false
@@ -1077,7 +1077,7 @@ const price = 19.99;     // number`)}
   </div>
 
   <div class="section-block">
-    <h3><span class="tag">2</span> ${T('Objects & arrays — how API data looks','الكائنات والمصفوفات — شكل بيانات الـ API')}</h3>
+    <h2><span class="tag">2</span> ${T('Objects & arrays — how API data looks','الكائنات والمصفوفات — شكل بيانات الـ API')}</h2>
     ${codeBlock(`const user = { id: 7, name: "Badawi", tags: ["qa", "api"] };
 
 user.name        // "Badawi"   -> dot notation
@@ -1087,7 +1087,7 @@ user.tags.length // 2          -> how many items`)}
   </div>
 
   <div class="section-block">
-    <h3><span class="tag">3</span> ${T('Conditions','الشروط')}</h3>
+    <h2><span class="tag">3</span> ${T('Conditions','الشروط')}</h2>
     ${codeBlock(`if (user.id === 7) {          // === means exactly equal (value AND type)
   console.log("found him");
 } else {
@@ -1096,7 +1096,7 @@ user.tags.length // 2          -> how many items`)}
   </div>
 
   <div class="section-block">
-    <h3><span class="tag">4</span> ${T('Loops — checking every item in a response','الحلقات — فحص كل عنصر بالـ Response')}</h3>
+    <h2><span class="tag">4</span> ${T('Loops — checking every item in a response','الحلقات — فحص كل عنصر بالـ Response')}</h2>
     ${codeBlock(`const products = [ { price: 10 }, { price: 25 } ];
 
 for (const p of products) {     // runs once per item
@@ -1107,7 +1107,7 @@ for (const p of products) {     // runs once per item
   </div>
 
   <div class="section-block">
-    <h3><span class="tag">5</span> ${T('Functions','الدوال')}</h3>
+    <h2><span class="tag">5</span> ${T('Functions','الدوال')}</h2>
     ${codeBlock(`function isValidPrice(p) {      // reusable check
   return p > 0;
 }
@@ -1115,7 +1115,7 @@ isValidPrice(25);  // true`)}
   </div>
 
   <div class="section-block">
-    <h3><span class="tag">6</span> ${T('JSON.parse & JSON.stringify','JSON.parse و JSON.stringify')}</h3>
+    <h2><span class="tag">6</span> ${T('JSON.parse & JSON.stringify','JSON.parse و JSON.stringify')}</h2>
     ${codeBlock(`const text = '{"id": 1}';        // a STRING that looks like JSON
 const obj  = JSON.parse(text);   // -> a real object you can use: obj.id
 const back = JSON.stringify(obj) // -> back to a string: '{"id":1}'
@@ -1123,7 +1123,7 @@ const back = JSON.stringify(obj) // -> back to a string: '{"id":1}'
   </div>
 
   <div class="section-block">
-    <h3>${T('Predict the output','توقّع النتيجة')}</h3>
+    <h2>${T('Predict the output','توقّع النتيجة')}</h2>
     ${quizWidget([
       {correct:1, en:{q:'const u = { name: "Sara", roles: ["admin","qa"] }; What is u.roles[1]?', opts:['"admin"','"qa"','2','undefined']}, ar:{q:'const u = { name: "Sara", roles: ["admin","qa"] }; شو قيمة u.roles[1]؟', opts:['"admin"','"qa"','2','undefined']}},
       {correct:2, en:{q:'What does (5 === "5") evaluate to?', opts:['true, values match','error','false, types differ','undefined']}, ar:{q:'شو نتيجة (5 === "5")؟', opts:['true، القيم متطابقة','خطأ','false، الأنواع مختلفة','undefined']}},
@@ -1141,7 +1141,7 @@ const back = JSON.stringify(obj) // -> back to a string: '{"id":1}'
   'هاي قلب الاختبار الأوتوماتيكي. بـ Postman، كل طلب إله تبويب <strong>Tests</strong> بتكتب فيه JavaScript عادي. بيشتغل بعد ما يوصل الـ Response، مستخدم الكائن الجاهز <code>pm</code>.')}</p>
 
   <div class="section-block">
-    <h3>${T('The pattern','الطريقة')}</h3>
+    <h2>${T('The pattern','الطريقة')}</h2>
     ${codeBlock(`pm.test("Status code is 200", function () {
     pm.expect(pm.response.code).to.equal(200);
 });
@@ -1158,7 +1158,7 @@ pm.test("Response time is under 1000ms", function () {
   </div>
 
   <div class="section-block">
-    <h3>${T('Cheat sheet — things you\'ll check most often','ورقة غش — أشياء رح تفحصها كتير')}</h3>
+    <h2>${T('Cheat sheet — things you\'ll check most often','ورقة غش — أشياء رح تفحصها كتير')}</h2>
     <table class="cmp"><tbody>
       <tr><td class="hl" style="width:260px;"><code>pm.response.code</code></td><td>${T('The status code, e.g.','كود الحالة، متل')} <code>200</code>.</td></tr>
       <tr><td class="hl"><code>pm.response.json()</code></td><td>${T('Parsed response body as an object.','محتوى الـ Response مُحوَّل لـ object.')}</td></tr>
@@ -1171,7 +1171,7 @@ pm.test("Response time is under 1000ms", function () {
   </div>
 
   <div class="section-block">
-    <h3>${T('Chaining requests: save a value, reuse it','ربط الطلبات ببعض: احفظ قيمة واستخدمها')}</h3>
+    <h2>${T('Chaining requests: save a value, reuse it','ربط الطلبات ببعض: احفظ قيمة واستخدمها')}</h2>
     <p>${T('A very common real pattern: POST creates something and returns an id — save it, then GET that exact resource in the next request. Run these two labs in order.','نمط شائع كتير بالواقع: POST بينشئ شي وبيرجّع id — احفظه، وبعدين اعمل GET لنفس المورد بالطلب يلي بعده. شغّل هالمختبرين بالترتيب.')}</p>
     <p><strong>${T('Lab A','مختبر A')}</strong> — ${T('send this POST, then open its Tests tab and hit "Run Tests" to save the returned id into {{lastPostId}}:','ابعت هاد الـ POST، بعدين افتح تبويب Tests ودوس "شغّل الاختبارات" حتى يتحفظ الـ id يلي رجع بـ {{lastPostId}}:')}</p>
     ${consoleWidget({label:T('lab-06 · POST + save id','مختبر-06 · POST + حفظ الـ id'), method:'POST', url:'https://jsonplaceholder.typicode.com/posts', body:'{\n  "title": "Chained request demo",\n  "body": "saving the id for the next call",\n  "userId": 1\n}', testScript:`pm.test("Status code is 201 Created", function () {
@@ -1194,7 +1194,7 @@ pm.test("Response time is acceptable", function () {
   </div>
 
   <div class="section-block">
-    <h3>${T('Your turn — write a test from scratch','دورك — اكتب اختبار من الصفر')}</h3>
+    <h2>${T('Your turn — write a test from scratch','دورك — اكتب اختبار من الصفر')}</h2>
     <p>${T('Send the request below, then edit the Tests tab yourself: write a test asserting the JSON body has a property called "name". (Hint: use pm.response.json() and .to.have.property().)',
     'ابعت الطلب تحت، وبعدين عدّل تبويب Tests بنفسك: اكتب اختبار يتأكد إن محتوى JSON فيه property اسمها "name". (تلميح: استخدم pm.response.json() و .to.have.property().)')}</p>
     ${consoleWidget({label:T('lab-08 · your turn','مختبر-08 · دورك'), method:'GET', url:'https://jsonplaceholder.typicode.com/users/1', testScript:`// TODO: write a test that checks the response has a "name" property
@@ -1211,7 +1211,7 @@ pm.test("Status code is 200", function () {
   sub:{en:'What runs before the request, and testing without a real backend', ar:'شو يلي بيشتغل قبل الطلب، والاختبار بدون backend حقيقي'},
   render: () => `
   <div class="section-block">
-    <h3><span class="tag">1</span> ${T('Pre-request Scripts','سكربتات ما قبل الطلب')}</h3>
+    <h2><span class="tag">1</span> ${T('Pre-request Scripts','سكربتات ما قبل الطلب')}</h2>
     <p>${T('Every Postman request also has a <strong>Pre-request Script</strong> tab — JavaScript that runs <em>before</em> the request is sent. Common uses:','كل طلب بـ Postman فيه كمان تبويب <strong>Pre-request Script</strong> — كود JS بيشتغل <em>قبل</em> ما يُبعث الطلب. استخدامات شائعة:')}</p>
     <ul>
       <li>${T('Generating a timestamp or random value the API expects.','توليد timestamp أو قيمة عشوائية الـ API متوقعها.')}</li>
@@ -1222,12 +1222,12 @@ pm.test("Status code is 200", function () {
 pm.environment.set("timestamp", Date.now());`)}
   </div>
   <div class="section-block">
-    <h3><span class="tag">2</span> ${T('Mock Servers','السيرفرات الوهمية (Mock)')}</h3>
+    <h2><span class="tag">2</span> ${T('Mock Servers','السيرفرات الوهمية (Mock)')}</h2>
     <p>${T('Sometimes the real backend isn\'t ready yet, but you still need to test. Postman can spin up a <strong>Mock Server</strong> — a fake URL that returns saved example responses, so the frontend/QA team can keep working in parallel with backend development.','أحياناً الـ backend الحقيقي لسا مش جاهز، بس لسا محتاج تختبر. Postman فيه ينشئ <strong>Mock Server</strong> — رابط وهمي بيرجّع Responses أمثلة محفوظة مسبقاً، حتى فريق الواجهة/QA يقدروا يكملوا شغل بالتوازي مع تطوير الـ backend.')}</p>
     <p>${T('In Postman: right-click a collection → Mock Collection → Postman gives you a URL like','بـ Postman: كبسة يمين على Collection ← Mock Collection ← Postman بيعطيك رابط متل')} <code dir="ltr">https://xxxx.mock.pstmn.io</code> ${T('that behaves like the real API using your saved example responses.','بيتصرف متل الـ API الحقيقي مستخدم الأمثلة المحفوظة عندك.')}</p>
   </div>
   <div class="section-block">
-    <h3><span class="tag">3</span> ${T('Monitors','المراقبة (Monitors)')}</h3>
+    <h2><span class="tag">3</span> ${T('Monitors','المراقبة (Monitors)')}</h2>
     <p>${T('Postman can run a collection on a recurring schedule (e.g. every hour) in the cloud and alert you the moment something breaks in production — turning your test collection into a live health check.','Postman فيه يشغّل Collection على جدول متكرر (متل كل ساعة) بالسحابة وينبّهك أول ما شي ينكسر بالإنتاج — وهيك الـ Collection تبعك بيصير فحص صحّة حي (Health Check).')}</p>
   </div>
   `
@@ -1241,7 +1241,7 @@ pm.environment.set("timestamp", Date.now());`)}
   'طلب-طلب هاد اختبار يدوي. الأتمتة الحقيقية يعني تشغّل <strong>Collection</strong> كاملة من الطلبات — كل وحدة معها اختباراتها — دفعة وحدة، وبشكل قابل للتكرار.')}</p>
 
   <div class="section-block">
-    <h3><span class="tag">${T('Option 1','خيار 1')}</span> ${T('Postman\'s Collection Runner (GUI)','Collection Runner تبع Postman (واجهة رسومية)')}</h3>
+    <h2><span class="tag">${T('Option 1','خيار 1')}</span> ${T('Postman\'s Collection Runner (GUI)','Collection Runner تبع Postman (واجهة رسومية)')}</h2>
     <ol>
       <li>${T('Open your collection → click <strong>Run</strong>.','افتح الـ Collection تبعك ← دوس <strong>Run</strong>.')}</li>
       <li>${T('Pick an environment, set iterations (how many times to repeat) and delay between requests.','اختار Environment، وحدد عدد مرات التكرار والتأخير بين الطلبات.')}</li>
@@ -1250,7 +1250,7 @@ pm.environment.set("timestamp", Date.now());`)}
   </div>
 
   <div class="section-block">
-    <h3><span class="tag">${T('Option 2','خيار 2')}</span> ${T('Newman — run it from your terminal','Newman — شغّلها من التيرمنال')}</h3>
+    <h2><span class="tag">${T('Option 2','خيار 2')}</span> ${T('Newman — run it from your terminal','Newman — شغّلها من التيرمنال')}</h2>
     <p>${T('Newman is Postman\'s official CLI runner. Install it with Node.js:','Newman هي أداة سطر أوامر رسمية من Postman. نصّبها مع Node.js:')}</p>
     ${codeBlock(`npm install -g newman
 
@@ -1264,7 +1264,7 @@ newman run api-ops-collection.json -e api-ops-env.json -r htmlextra`)}
   </div>
 
   <div class="section-block">
-    <h3><span class="tag">${T('Option 3','خيار 3')}</span> ${T('Wire it into GitHub Actions','اربطها مع GitHub Actions')}</h3>
+    <h2><span class="tag">${T('Option 3','خيار 3')}</span> ${T('Wire it into GitHub Actions','اربطها مع GitHub Actions')}</h2>
     ${codeBlock(`# .github/workflows/api-tests.yml
 name: API Tests
 on: [push]
@@ -1291,19 +1291,19 @@ jobs:
   'شغل الـ QA الحقيقي هو بالضبط هيك: شي بيفشل، وانت بتكتشف ليش. كل كونسول تحت معطوب عن قصد. ابعته، اقرا كود الحالة، صلّح المشكلة، وبعدين دوس <strong>تحقق من المهمة</strong>.')}</p>
 
   <div class="section-block">
-    <h3><span class="tag">${T('Bug 1','باغ 1')}</span> ${T('The 404 mystery','لغز الـ 404')}</h3>
+    <h2><span class="tag">${T('Bug 1','باغ 1')}</span> ${T('The 404 mystery','لغز الـ 404')}</h2>
     <details class="hint"><summary>${T('Hint','تلميح')}</summary><p>${T('Read the URL character by character. Compare it with the endpoints you used in earlier labs.','اقرا الرابط حرف حرف. قارنه مع الـ endpoints يلي استخدمتها بالمختبرات السابقة.')}</p></details>
     ${consoleWidget({label:T('bug-01 · broken URL','باغ-01 · رابط معطوب'), method:'GET', url:'https://jsonplaceholder.typicode.com/postz/1', goalId:'fixUrl'})}
   </div>
 
   <div class="section-block">
-    <h3><span class="tag">${T('Bug 2','باغ 2')}</span> ${T('Creating... with the wrong verb','عم ننشئ... بالفعل الغلط')}</h3>
+    <h2><span class="tag">${T('Bug 2','باغ 2')}</span> ${T('Creating... with the wrong verb','عم ننشئ... بالفعل الغلط')}</h2>
     <details class="hint"><summary>${T('Hint','تلميح')}</summary><p>${T('Which HTTP method creates resources and returns 201? Check the method dropdown.','أي HTTP method بينشئ موارد وبيرجّع 201؟ شيّك على قايمة الـ method.')}</p></details>
     ${consoleWidget({label:T('bug-02 · wrong method','باغ-02 · method غلط'), method:'GET', url:'https://jsonplaceholder.typicode.com/posts', body:'{\n  "title": "fixing this mission",\n  "userId": 1\n}', goalId:'fixMethod'})}
   </div>
 
   <div class="section-block">
-    <h3><span class="tag">${T('Bug 3','باغ 3')}</span> ${T('The locked door (401)','الباب المقفول (401)')}</h3>
+    <h2><span class="tag">${T('Bug 3','باغ 3')}</span> ${T('The locked door (401)','الباب المقفول (401)')}</h2>
     <p>${T('Step 1 — get yourself a token with this helper console (send it, then run its Tests to save the token):','خطوة 1 — جيب لحالك token بهاد الكونسول المساعد (ابعته، وبعدين شغّل الـ Tests تبعه حتى يتحفظ الـ token):')}</p>
     ${consoleWidget({label:T('helper · login','مساعد · تسجيل دخول'), method:'POST', url:'https://dummyjson.com/auth/login', body:'{\n  "username": "emilys",\n  "password": "emilyspass"\n}', testScript:`pm.test("Login OK", function () {
     pm.expect(pm.response.code).to.equal(200);
@@ -1323,7 +1323,7 @@ jobs:
   <p class="stage-sub">${T('A survey of what a QA Architect worries about beyond "does the endpoint return 200."','نظرة عامة على يلي مهندس QA المعماري (QA Architect) بيفكر فيه أبعد من "هل الـ endpoint بيرجّع 200".')}</p>
 
   <div class="section-block">
-    <h3><span class="tag">1</span> ${T('Performance, Load & Stress Testing','اختبار الأداء والحمل والإجهاد')}</h3>
+    <h2><span class="tag">1</span> ${T('Performance, Load & Stress Testing','اختبار الأداء والحمل والإجهاد')}</h2>
     <p>${T('Load testing checks behavior under expected traffic; stress testing pushes past it to find the breaking point. Tools like k6 or JMeter simulate many virtual users hitting your API at once.','اختبار الحمل بيفحص السلوك تحت الحركة المتوقعة؛ اختبار الإجهاد بيدفع لأبعد منها لتلاقي نقطة الانهيار. أدوات متل k6 أو JMeter بتحاكي عدد كبير من المستخدمين الوهميين عم يضربوا الـ API بنفس الوقت.')}</p>
     ${codeBlock(`// a minimal k6 load test script
 import http from 'k6/http';
@@ -1334,7 +1334,7 @@ export default function () {
   </div>
 
   <div class="section-block">
-    <h3><span class="tag">2</span> ${T('Security Testing — OWASP API Top Risks','اختبار الأمان — أهم مخاطر OWASP API')}</h3>
+    <h2><span class="tag">2</span> ${T('Security Testing — OWASP API Top Risks','اختبار الأمان — أهم مخاطر OWASP API')}</h2>
     <table class="cmp"><tbody>
       <tr><td class="hl" style="width:230px;">${T('Broken Object Level Authorization','كسر التفويض على مستوى الكائن (BOLA)')}</td><td>${T('User A can access User B\'s data just by changing an ID in the URL.','المستخدم A فيه يوصل لبيانات المستخدم B بس بتغيير ID بالرابط.')}</td></tr>
       <tr><td class="hl">${T('Broken Authentication','كسر المصادقة')}</td><td>${T('Weak tokens, no expiry, predictable credentials.','tokens ضعيفة، بدون انتهاء صلاحية، بيانات دخول يمكن توقّعها.')}</td></tr>
@@ -1347,19 +1347,19 @@ export default function () {
   </div>
 
   <div class="section-block">
-    <h3><span class="tag">3</span> ${T('Contract Testing & Mocking, revisited','اختبار العقود والمحاكاة، مرة تانية')}</h3>
+    <h2><span class="tag">3</span> ${T('Contract Testing & Mocking, revisited','اختبار العقود والمحاكاة، مرة تانية')}</h2>
     <p>${T('Contract testing verifies the real API matches its OpenAPI spec field-for-field. Mocking/"virtual APIs" (Postman Mock Servers, WireMock) let you test against a fake version of a dependency that isn\'t ready or is unreliable — for example, mocking a flaky payment provider so your checkout tests run reliably.',
     'اختبار العقود بيتأكد إن الـ API الحقيقي مطابق لمواصفة OpenAPI حقل-حقل. المحاكاة/"الـ APIs الوهمية" (Postman Mock Servers، WireMock) بتخليك تختبر مقابل نسخة وهمية من اعتمادية (dependency) مش جاهزة أو مش موثوقة — متلاً محاكاة مزوّد دفع غير مستقر حتى اختبارات الدفع تشتغل بثبات.')}</p>
   </div>
 
   <div class="section-block">
-    <h3><span class="tag">4</span> ${T('Database Validation','فحص قاعدة البيانات')}</h3>
+    <h2><span class="tag">4</span> ${T('Database Validation','فحص قاعدة البيانات')}</h2>
     <p>${T('An API can return 200 and a "correct-looking" response while silently failing to actually save the data. Strong QA teams double-check by querying the database directly after a write, confirming the record genuinely exists with the right values — not just trusting the API\'s word for it.',
     'الـ API فيه يرجّع 200 و Response "شكله صح" وبنفس الوقت يفشل بصمت بحفظ البيانات فعلياً. فرق QA القوية بتتأكد مرتين بالاستعلام مباشرة من قاعدة البيانات بعد عملية كتابة، وبتتحقق إن السجل موجود فعلياً بالقيم الصح — مش بس تصدّق كلام الـ API.')}</p>
   </div>
 
   <div class="section-block">
-    <h3><span class="tag">5</span> ${T('Async APIs: Webhooks, Polling & Message Queues','الأنظمة غير المتزامنة: Webhooks والـ Polling وطوابير الرسائل')}</h3>
+    <h2><span class="tag">5</span> ${T('Async APIs: Webhooks, Polling & Message Queues','الأنظمة غير المتزامنة: Webhooks والـ Polling وطوابير الرسائل')}</h2>
     <ul>
       <li><strong>${T('Polling','الاستقصاء (Polling)')}</strong> — ${T('the client repeatedly asks "is it done yet?" until the answer is yes.','العميل عم يسأل بشكل متكرر "خلص لسا؟" لحتى الجواب يصير نعم.')}</li>
       <li><strong>Webhooks</strong> — ${T('the reverse — the server calls YOUR endpoint the moment something happens (e.g. a payment confirmation).','بالعكس — السيرفر بينادي الـ endpoint تبعك أول ما شي يصير (متل تأكيد دفع).')}</li>
@@ -1377,7 +1377,7 @@ export default function () {
   'هاي المهمة الأخيرة: backend حقيقي وحي بطراز متجر إلكتروني (dummyjson.com) فيه منتجات وسلال وتسجيل دخول. اشتغل عهاي القايمة مستخدم كل يلي تعلمته — كل مختبر تحت هو طلب حقيقي.')}</p>
 
   <div class="section-block">
-    <h3>1. ${T('Authenticate','سجّل دخول')}</h3>
+    <h2>1. ${T('Authenticate','سجّل دخول')}</h2>
     <p>${T('Log in first — you\'ll reuse this token for the rest of the mission (same as the Authentication level).','سجّل دخول الأول — رح تعيد استخدام هاد الـ token لباقي المهمة (نفس مستوى المصادقة).')}</p>
     ${consoleWidget({label:T('mission-01 · login','مهمة-01 · تسجيل دخول'), method:'POST', url:'https://dummyjson.com/auth/login', body:'{\n  "username": "emilys",\n  "password": "emilyspass"\n}', testScript:`pm.test("Login succeeded", function () {
     pm.expect(pm.response.code).to.equal(200);
@@ -1389,7 +1389,7 @@ pm.test("Save token for later missions", function () {
   </div>
 
   <div class="section-block">
-    <h3>2. ${T('Browse the product catalog','تصفّح كتالوج المنتجات')}</h3>
+    <h2>2. ${T('Browse the product catalog','تصفّح كتالوج المنتجات')}</h2>
     ${consoleWidget({label:T('mission-02 · GET /products','مهمة-02 · GET /products'), method:'GET', url:'https://dummyjson.com/products?limit=10', testScript:`pm.test("Status 200", function(){ pm.expect(pm.response.code).to.equal(200); });
 pm.test("Has products array", function(){
     pm.expect(pm.response.json()).to.have.property("products");
@@ -1397,7 +1397,7 @@ pm.test("Has products array", function(){
   </div>
 
   <div class="section-block">
-    <h3>3. ${T('Inspect a single product','افحص منتج واحد')}</h3>
+    <h2>3. ${T('Inspect a single product','افحص منتج واحد')}</h2>
     ${consoleWidget({label:T('mission-03 · GET /products/1','مهمة-03 · GET /products/1'), method:'GET', url:'https://dummyjson.com/products/1', testScript:`pm.test("Status 200", function(){ pm.expect(pm.response.code).to.equal(200); });
 pm.test("Has a price field", function(){
     pm.expect(pm.response.json()).to.have.property("price");
@@ -1408,7 +1408,7 @@ pm.test("Price is a positive number", function(){
   </div>
 
   <div class="section-block">
-    <h3>4. ${T('Add a product to a cart','ضيف منتج عالسلة')}</h3>
+    <h2>4. ${T('Add a product to a cart','ضيف منتج عالسلة')}</h2>
     ${consoleWidget({label:T('mission-04 · POST /carts/add','مهمة-04 · POST /carts/add'), method:'POST', url:'https://dummyjson.com/carts/add', body:'{\n  "userId": 1,\n  "products": [ { "id": 1, "quantity": 2 } ]\n}', testScript:`pm.test("Status 200/201", function(){
     pm.expect([200,201].includes(pm.response.code)).to.equal(true);
 });
@@ -1418,7 +1418,7 @@ pm.test("Cart has a total", function(){
   </div>
 
   <div class="section-block">
-    <h3>5. ${T('Negative test — invalid product ID','اختبار سلبي — ID منتج غير صحيح')}</h3>
+    <h2>5. ${T('Negative test — invalid product ID','اختبار سلبي — ID منتج غير صحيح')}</h2>
     <p>${T('Good QA always tests the unhappy path too. Try a product that doesn\'t exist and confirm the API fails gracefully.','الـ QA الجيد دايماً بيختبر المسار "غير السعيد" كمان. جرّب منتج مش موجود وتأكد إن الـ API بيفشل بطريقة لائقة.')}</p>
     ${consoleWidget({label:T('mission-05 · GET /products/999999','مهمة-05 · GET /products/999999'), method:'GET', url:'https://dummyjson.com/products/999999', testScript:`pm.test("Returns 404 for a missing product", function(){
     pm.expect(pm.response.code).to.equal(404);
@@ -1426,7 +1426,7 @@ pm.test("Cart has a total", function(){
   </div>
 
   <div class="section-block">
-    <h3>6. ${T('Simulate deleting a product','حاكِ حذف منتج')}</h3>
+    <h2>6. ${T('Simulate deleting a product','حاكِ حذف منتج')}</h2>
     ${consoleWidget({label:T('mission-06 · DELETE /products/1','مهمة-06 · DELETE /products/1'), method:'DELETE', url:'https://dummyjson.com/products/1', testScript:`pm.test("Status 200", function(){ pm.expect(pm.response.code).to.equal(200); });
 pm.test("Response marks it deleted", function(){
     pm.expect(pm.response.json()).to.have.property("isDeleted", true);

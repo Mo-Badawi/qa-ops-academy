@@ -53,7 +53,7 @@
   /* ---------- pair up two columns: matching, traceability ---------- */
   function pairs(root, list, heads, ctx) {
     const right = shuffle(list.map((p, i) => ({ t: p[1], i })));
-    root.innerHTML = `<div class="pairs">${[list.map((p, i) => ({ t: p[0], i })), right].map((col, k) => `<div><h4>${esc(heads[k])}</h4>${col.map((p) => `<button type="button" class="pair" data-c="${k}" data-i="${p.i}" aria-pressed="false">${p.t}</button>`).join("")}</div>`).join("")}</div>`;
+    root.innerHTML = `<div class="pairs">${[list.map((p, i) => ({ t: p[0], i })), right].map((col, k) => `<div><h3>${esc(heads[k])}</h3>${col.map((p) => `<button type="button" class="pair" data-c="${k}" data-i="${p.i}" aria-pressed="false">${p.t}</button>`).join("")}</div>`).join("")}</div>`;
     const sel = [null, null]; let done = 0;
     root.onclick = (e) => {
       const b = e.target.closest(".pair"); if (!b || b.disabled) return; const k = +b.dataset.c;
@@ -129,7 +129,11 @@
 
   /* ---------- find what is wrong ---------- */
   W.reqreview = (root, c, ctx) => {
-    root.innerHTML = `<p class="rr">${c.segments.map((s, i) => s.static ? esc(s.text) : `<button type="button" data-i="${i}" aria-pressed="false">${esc(s.text)}</button>`).join(" ")}</p>${checkRow("Check my flags")}`;
+    // A full stop or comma that opens a segment belongs to the words before it. Spaces stay outside the buttons.
+    const txt = c.segments.map((x) => x.text); txt.forEach((t, i) => { const m = i && /^\s*([.,;]+)([\s\S]*)$/.exec(t); if (m) { txt[i - 1] = txt[i - 1].trimEnd() + m[1]; txt[i] = m[2]; } });
+    const seg = (x, i) => { const [, pre, mid, post] = /^(\s*)([\s\S]*?)(\s*)$/.exec(txt[i]); return pre + (mid ? (x.static ? esc(mid) : `<button type="button" data-i="${i}" aria-pressed="false">${esc(mid)}</button>`) : "") + post; };
+    const glue = (i) => (i && !/\s$/.test(txt[i - 1]) && /^[^\s:]/.test(txt[i]) ? " " : "");
+    root.innerHTML = `<p class="rr">${c.segments.map((x, i) => glue(i) + seg(x, i)).join("")}</p>${checkRow("Check my flags")}`;
     root.addEventListener("click", (e) => { const b = e.target.closest(".rr button"); if (b) { b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); mark(b); } });
     $(".js-check", root).onclick = () => { let miss = 0, extra = 0; $$(".rr button", root).forEach((b) => { const f = b.getAttribute("aria-pressed") === "true", want = !!c.segments[+b.dataset.i].flag; if (f && !want) { extra++; mark(b, false); } else if (!f && want) miss++; else if (f) mark(b, true); }); miss || extra ? ctx.bad(`${miss} problem${miss === 1 ? "" : "s"} not flagged yet, ${extra} flagged that ${extra === 1 ? "is" : "are"} fine.`) : ctx.ok(); };
   };
@@ -139,9 +143,18 @@
     root.onclick = (e) => { const b = e.target.closest(".log button"); if (!b || b.disabled) return; if (c.actions[+b.dataset.i].isDefect) { b.disabled = true; mark(b, true); $(".count", root).textContent = `${++n} / ${total} defects found`; if (n === total) ctx.ok(); } else { mark(b, false); setTimeout(() => mark(b), 600); ctx.slip(); } };
   };
   W.bugspot = (root, c, ctx) => {
-    let n = 0; const hs = c.hotspots;
-    root.innerHTML = `<div class="mock-ui">${c.uiHTML}${hs.map((h, i) => `<button type="button" class="hot" data-i="${i}" aria-label="Inspect region ${i + 1}" style="top:${h.top}px;${h.left != null ? `left:${h.left}px;` : ""}${h.right != null ? `right:${h.right}px;` : ""}${h.width != null ? `width:${h.width}px;` : ""}height:${h.height}px"></button>`).join("")}</div><p class="count">0 / ${hs.length} ${hs.length > 1 ? "bugs" : "bug"} found</p>`;
-    root.onclick = (e) => { const b = e.target.closest(".hot"); if (!b || b.disabled) return; b.disabled = true; b.classList.add("found"); $(".count", root).textContent = `${++n} / ${hs.length} found`; if (n === hs.length) ctx.ok(c.done); };
+    // Each hotspot names the element it covers, so it stays in place at any width and font size.
+    let n = 0; const hs = c.hotspots, word = hs.length > 1 ? "bugs" : "bug";
+    root.innerHTML = `<div class="mock-ui">${c.uiHTML}</div><p class="count" aria-live="polite">0 / ${hs.length} ${word} found</p>`;
+    const ui = $(".mock-ui", root), say = (t) => { $(".count", root).textContent = `${n} / ${hs.length} ${word} found. ${t}`; };
+    const spots = hs.map((h) => $$(h.sel, ui)[h.nth || 0]);
+    // Every part of the screen can be inspected. If only the bugs were buttons, the Tab key would give them away.
+    $$(".mu-row,.mu-btn,.mu-badge,.mu-ok,.mu-field,.mu-t", ui).forEach((el) => {
+      const f = $("input", el), b = document.createElement("button"), w = document.createElement("div"); if (f) { f.tabIndex = -1; f.readOnly = true; f.setAttribute("aria-label", $("label", el).textContent); }
+      if (el.matches("button")) el.tabIndex = -1;
+      b.type = "button"; b.className = "hot"; b.dataset.i = spots.indexOf(el); b.setAttribute("aria-label", `Inspect: ${el.textContent.trim().replace(/\s+/g, " ")}${f ? " " + f.value : ""}`); w.className = "hot-w" + (el.matches(".mu-btn,.mu-badge") ? " fit" : ""); el.replaceWith(w); w.append(el, b);
+    });
+    root.onclick = (e) => { const b = e.target.closest(".hot"); if (!b || b.disabled) return; if (+b.dataset.i < 0) { say("That part looks right. Keep looking."); return; } b.disabled = true; b.classList.add("found"); n++; say(""); if (n === hs.length) ctx.ok(c.done); };
   };
 
   /* ---------- terminal ---------- */
@@ -197,8 +210,8 @@
   };
   W.dashboard = (root, c, ctx) => {
     const m = c.scenarioMetrics, st = QA.careerStats(), tile = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
-    root.innerHTML = `<h4>NimbusCart release data (practice scenario)</h4><div class="tiles">${tile(m.passRate + "%", "pass rate")}${tile(m.criticalDefects, "critical defects open")}${tile(m.escapedBugsLastRelease, "escaped last release")}${tile(m.automationCoverage + "%", "automation coverage")}${tile(m.releaseReadinessScore, "readiness score")}</div><p class="note">Security: ${esc(m.securityStatus)}</p>
-      <h4>Your own record, from this browser</h4><div class="tiles">${tile(st.xp, "XP")}${tile(st.lessons, "lessons done")}${tile(st.finals, "finals cleared")}</div><div class="js-d"></div>`;
+    root.innerHTML = `<h3>NimbusCart release data (practice scenario)</h3><div class="tiles">${tile(m.passRate + "%", "pass rate")}${tile(m.criticalDefects, "critical defects open")}${tile(m.escapedBugsLastRelease, "escaped last release")}${tile(m.automationCoverage + "%", "automation coverage")}${tile(m.releaseReadinessScore, "readiness score")}</div><p class="note">Security: ${esc(m.securityStatus)}</p>
+      <h3>Your own record, from this browser</h3><div class="tiles">${tile(st.xp, "XP")}${tile(st.lessons, "lessons done")}${tile(st.finals, "finals cleared")}</div><div class="js-d"></div>`;
     const s = m.criticalDefects ? `${m.passRate}% of tests pass, ${m.criticalDefects} finding is tracked, and ${m.escapedBugsLastRelease} bugs escaped last time.` : `${m.passRate}% of tests pass, no critical defects are open, and ${m.escapedBugsLastRelease} bugs escaped last time.`;
     W.decision($(".js-d", root), { scenario: s + " " + m.securityStatus + ". Is this release ready?", options: [
       { label: "Block it. Anything below a 100% pass rate disqualifies a release.", correct: false, feedback: "A 100% bar blocks every real release. Look at what is failing and what it puts at risk." },
