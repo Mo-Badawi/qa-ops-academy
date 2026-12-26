@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NimbusCart — Cart</title>
+<link rel="stylesheet" href="/shop/shop.css">
+</head>
+<body>
+<header>
+  <a href="/shop/index.html">NimbusCart</a>
+  <nav>
+    <a href="/shop/products.html">Products</a>
+    <a href="/shop/cart.html">Cart</a>
+    <a href="/shop/orders.html">Orders</a>
+    <a href="#" id="logout-link">Log Out</a>
+  </nav>
+</header>
+<main>
+  <div class="card">
+    <h1>Your Cart</h1>
+    <table id="cart-table">
+      <thead><tr><th>Product</th><th>Qty</th><th>Line Total</th><th></th></tr></thead>
+      <tbody id="cart-body"></tbody>
+    </table>
+    <p id="cart-empty" class="muted" style="display:none;">Your cart is empty.</p>
+    <p><strong>Total: $<span id="cart-total">0.00</span></strong></p>
+    <button type="button" id="checkout-btn">Checkout</button>
+    <div class="success-message" id="checkout-message"></div>
+    <div class="error-message" id="checkout-error"></div>
+  </div>
+</main>
+<script src="/shop/shop.js"></script>
+<script>
+  requireAuth();
+  document.getElementById("logout-link").addEventListener("click", (e)=>{ e.preventDefault(); clearToken(); window.location.href = "/shop/login.html"; });
+
+  async function loadCart(){
+    const res = await apiFetch("/api/cart");
+    const body = document.getElementById("cart-body");
+    const emptyEl = document.getElementById("cart-empty");
+    body.innerHTML = "";
+    if(!res.ok || !res.body){ return; }
+    if(res.body.items.length === 0){ emptyEl.style.display = "block"; } else { emptyEl.style.display = "none"; }
+    res.body.items.forEach(item=>{
+      const tr = document.createElement("tr");
+      tr.setAttribute("data-cart-item-id", item.id);
+      tr.innerHTML = `<td>${item.title}</td>
+        <td><input type="number" min="1" value="${item.quantity}" class="qty-input" data-cart-item-id="${item.id}" style="width:60px;"></td>
+        <td>$${item.lineTotal.toFixed(2)}</td>
+        <td><button type="button" class="small-btn danger remove-btn" data-cart-item-id="${item.id}">Remove</button></td>`;
+      body.appendChild(tr);
+    });
+    document.getElementById("cart-total").textContent = res.body.total.toFixed(2);
+
+    document.querySelectorAll(".remove-btn").forEach(btn=>{
+      btn.addEventListener("click", async ()=>{
+        await apiFetch("/api/cart/" + btn.getAttribute("data-cart-item-id"), { method:"DELETE" });
+        loadCart();
+      });
+    });
+    document.querySelectorAll(".qty-input").forEach(input=>{
+      input.addEventListener("change", async ()=>{
+        await apiFetch("/api/cart/" + input.getAttribute("data-cart-item-id"), { method:"PUT", body: JSON.stringify({ quantity: Number(input.value) }) });
+        loadCart();
+      });
+    });
+  }
+
+  document.getElementById("checkout-btn").addEventListener("click", async ()=>{
+    const msgEl = document.getElementById("checkout-message");
+    const errEl = document.getElementById("checkout-error");
+    hideError(errEl); msgEl.classList.remove("show");
+    const res = await apiFetch("/api/orders", { method:"POST" });
+    if(res.ok){
+      showSuccess(msgEl, "Order #" + res.body.id + " placed successfully.");
+      loadCart();
+    } else {
+      showError(errEl, (res.body && res.body.message) || "Checkout failed.");
+    }
+  });
+
+  loadCart();
+</script>
+</body>
+</html>

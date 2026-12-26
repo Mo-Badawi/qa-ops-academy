@@ -1,0 +1,12 @@
+node_modules/
+test-results/
+playwright-report/
+kits/*/node_modules/
+kits/selenium/target/
+kits/playwright/auth/
+*.db
+*.db-shm
+*.db-wal
+.env
+*.sqlite*
+blob-report/

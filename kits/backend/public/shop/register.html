@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NimbusCart — Create Account</title>
+<link rel="stylesheet" href="/shop/shop.css">
+</head>
+<body>
+<header>
+  <a href="/shop/index.html">NimbusCart</a>
+  <nav><a href="/shop/login.html">Log In</a></nav>
+</header>
+<main>
+  <div class="card">
+    <h1>Create Account</h1>
+    <form id="register-form">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="new-password" required minlength="8">
+      <button type="submit" id="register-btn">Create Account</button>
+      <div class="error-message" id="error-message"></div>
+      <div class="success-message" id="success-message"></div>
+    </form>
+  </div>
+</main>
+<script src="/shop/shop.js"></script>
+<script>
+  document.getElementById("register-form").addEventListener("submit", async (e)=>{
+    e.preventDefault();
+    const errorEl = document.getElementById("error-message");
+    const successEl = document.getElementById("success-message");
+    hideError(errorEl);
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const btn = document.getElementById("register-btn");
+    btn.disabled = true;
+    const res = await apiFetch("/api/auth/register", { method:"POST", body: JSON.stringify({ name, email, password }) });
+    btn.disabled = false;
+    if(res.ok){
+      showSuccess(successEl, "Account created! Redirecting to login\u2026");
+      setTimeout(()=>{ window.location.href = "/shop/login.html"; }, 1200);
+    } else {
+      showError(errorEl, (res.body && res.body.message) || "Registration failed.");
+    }
+  });
+</script>
+</body>
+</html>

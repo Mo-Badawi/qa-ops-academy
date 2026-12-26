@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NimbusCart — Orders</title>
+<link rel="stylesheet" href="/shop/shop.css">
+</head>
+<body>
+<header>
+  <a href="/shop/index.html">NimbusCart</a>
+  <nav>
+    <a href="/shop/products.html">Products</a>
+    <a href="/shop/cart.html">Cart</a>
+    <a href="/shop/orders.html">Orders</a>
+    <a href="#" id="logout-link">Log Out</a>
+  </nav>
+</header>
+<main>
+  <div class="card">
+    <h1>Order History</h1>
+    <table id="orders-table">
+      <thead><tr><th>Order #</th><th>Status</th><th>Total</th><th>Date</th></tr></thead>
+      <tbody id="orders-body"></tbody>
+    </table>
+    <p id="orders-empty" class="muted" style="display:none;">No orders yet.</p>
+  </div>
+</main>
+<script src="/shop/shop.js"></script>
+<script>
+  requireAuth();
+  document.getElementById("logout-link").addEventListener("click", (e)=>{ e.preventDefault(); clearToken(); window.location.href = "/shop/login.html"; });
+
+  async function loadOrders(){
+    const res = await apiFetch("/api/orders");
+    const body = document.getElementById("orders-body");
+    const emptyEl = document.getElementById("orders-empty");
+    body.innerHTML = "";
+    if(!res.ok || !res.body){ return; }
+    if(res.body.data.length === 0){ emptyEl.style.display = "block"; } else { emptyEl.style.display = "none"; }
+    res.body.data.forEach(o=>{
+      const tr = document.createElement("tr");
+      tr.setAttribute("data-order-id", o.id);
+      tr.innerHTML = `<td>#${o.id}</td><td class="order-status">${o.status}</td><td>$${o.total.toFixed(2)}</td><td>${o.created_at}</td>`;
+      body.appendChild(tr);
+    });
+  }
+  loadOrders();
+</script>
+</body>
+</html>

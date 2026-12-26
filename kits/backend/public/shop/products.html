@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NimbusCart — Products</title>
+<link rel="stylesheet" href="/shop/shop.css">
+</head>
+<body>
+<header>
+  <a href="/shop/index.html">NimbusCart</a>
+  <nav>
+    <a href="/shop/products.html">Products</a>
+    <a href="/shop/cart.html">Cart</a>
+    <a href="/shop/orders.html">Orders</a>
+    <a href="#" id="logout-link">Log Out</a>
+  </nav>
+</header>
+<main style="max-width:960px;">
+  <div class="card">
+    <h1>Products</h1>
+    <div class="filters">
+      <input type="text" id="search-input" aria-label="Search products" placeholder="Search products…">
+      <select id="category-filter" aria-label="Category">
+        <option value="">All Categories</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Home & Kitchen">Home &amp; Kitchen</option>
+        <option value="Books">Books</option>
+        <option value="Fashion">Fashion</option>
+        <option value="Sports">Sports</option>
+      </select>
+      <button type="button" id="search-btn" class="secondary" style="margin-top:0;">Search</button>
+    </div>
+    <div class="success-message" id="cart-message"></div>
+    <div class="product-grid" id="product-grid"></div>
+  </div>
+</main>
+<script src="/shop/shop.js"></script>
+<script>
+  requireAuth();
+  document.getElementById("logout-link").addEventListener("click", (e)=>{ e.preventDefault(); clearToken(); window.location.href = "/shop/login.html"; });
+
+  async function loadProducts(){
+    const search = document.getElementById("search-input").value.trim();
+    const category = document.getElementById("category-filter").value;
+    const params = new URLSearchParams({ limit: "20" });
+    if(search) params.set("search", search);
+    if(category) params.set("category", category);
+    const res = await apiFetch("/api/products?" + params.toString());
+    const grid = document.getElementById("product-grid");
+    grid.innerHTML = "";
+    if(!res.ok || !res.body){ grid.innerHTML = "<p class='muted'>Could not load products.</p>"; return; }
+    res.body.data.forEach(p=>{
+      const card = document.createElement("div");
+      card.className = "product-card";
+      card.setAttribute("data-product-id", p.id);
+      card.innerHTML = `<h3>${p.title}</h3><div class="price">$${p.price.toFixed(2)}</div>
+        <button type="button" class="small-btn add-to-cart-btn" data-product-id="${p.id}">Add to Cart</button>`;
+      grid.appendChild(card);
+    });
+    document.querySelectorAll(".add-to-cart-btn").forEach(btn=>{
+      btn.addEventListener("click", async ()=>{
+        const productId = Number(btn.getAttribute("data-product-id"));
+        const res = await apiFetch("/api/cart", { method:"POST", body: JSON.stringify({ productId, quantity: 1 }) });
+        const msgEl = document.getElementById("cart-message");
+        showSuccess(msgEl, res.ok ? "Added to cart." : (res.body && res.body.message) || "Could not add this product.");
+        if(res.ok) setTimeout(()=>msgEl.classList.remove("show"), 1800);
+      });
+    });
+  }
+  document.getElementById("search-btn").addEventListener("click", loadProducts);
+  loadProducts();
+</script>
+</body>
+</html>

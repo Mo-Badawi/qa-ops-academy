@@ -1,0 +1,15 @@
+{
+  "name": "qa-ops-academy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A free, complete software testing course that runs in the browser.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node tools/serve.js",
+    "build": "node tools/build-index.js",
+    "test": "node tools/build-index.js --check && node --test tests/*.test.js",
+    "e2e": "playwright test"
+  },
+  "devDependencies": { "@playwright/test": "^1.63.0" },
+  "engines": { "node": ">=20" }
+}

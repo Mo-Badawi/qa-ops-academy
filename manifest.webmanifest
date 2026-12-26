@@ -1,0 +1,1 @@
+{ "name": "QA OPS Academy", "short_name": "QA OPS", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#0b4ea2", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }

@@ -1,0 +1,57 @@
+name: NimbusCart CI
+
+# Runs on every push and pull request targeting main — the standard
+# "build and verify before merge" trigger pattern.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    name: Build, Start, and Smoke Test the API
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Start the API in the background
+        run: |
+          nohup node server.js > server.log 2>&1 &
+          # A fixed sleep is a simplification for this workflow — a more
+          # robust pipeline would poll /api/health in a retry loop instead
+          # of trusting a flat delay to always be long enough.
+          sleep 3
+
+      - name: Smoke test — health check
+        run: |
+          curl -sf http://localhost:3000/api/health || (echo "Health check failed" && cat server.log && exit 1)
+
+      - name: Smoke test — login flow
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://localhost:3000/api/auth/login \
+            -H "Content-Type: application/json" \
+            -d '{"email":"shopper@nimbuscart.com","password":"Shopper!123"}')
+          if [ "$STATUS" != "200" ]; then
+            echo "Login smoke test failed with status $STATUS"
+            cat server.log
+            exit 1
+          fi
+
+      - name: Upload server logs as a build artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-log
+          path: server.log

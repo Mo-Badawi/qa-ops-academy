@@ -1,0 +1,13 @@
+# Render "Blueprint" — lets you deploy this backend with a single
+# click via Render's "New +  Blueprint" flow instead of configuring
+# build/start commands by hand. See README.md for full instructions.
+services:
+  - type: web
+    name: nimbuscart-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0

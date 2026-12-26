@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NimbusCart — Log In</title>
+<link rel="stylesheet" href="/shop/shop.css">
+</head>
+<body>
+<header>
+  <a href="/shop/index.html">NimbusCart</a>
+  <nav><a href="/shop/register.html">Create Account</a></nav>
+</header>
+<main>
+  <div class="card">
+    <h1>Log In</h1>
+    <form id="login-form">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required>
+      <button type="submit" id="login-btn">Log In</button>
+      <div class="error-message" id="error-message"></div>
+    </form>
+    <p class="muted">Seeded account: shopper@nimbuscart.com / Shopper!123</p>
+  </div>
+</main>
+<script src="/shop/shop.js"></script>
+<script>
+  document.getElementById("login-form").addEventListener("submit", async (e)=>{
+    e.preventDefault();
+    const errorEl = document.getElementById("error-message");
+    hideError(errorEl);
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const btn = document.getElementById("login-btn");
+    btn.disabled = true;
+    const res = await apiFetch("/api/auth/login", { method:"POST", body: JSON.stringify({ email, password }) });
+    btn.disabled = false;
+    if(res.ok && res.body && res.body.token){
+      setToken(res.body.token);
+      window.location.href = "/shop/products.html";
+    } else {
+      showError(errorEl, (res.body && res.body.message) || "Login failed. Check your email and password.");
+    }
+  });
+</script>
+</body>
+</html>
