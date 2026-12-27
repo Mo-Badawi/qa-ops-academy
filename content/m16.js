@@ -1,10 +1,10 @@
-/* Case File 16. Content only: the engine lives in js/lesson.js and js/widgets.js. */
+/* m16. Content only: the engine lives in js/lesson.js and js/widgets.js. */
 QA.module("m16", function (h) {
 const CHAPTERS = [
   {
     id:"c1", num:1, title:"Introduction to Accessibility", eyebrow:"Sector: Accessibility Foundations",
     badge:"Accessibility Recruit",
-    story:"The Handler opens Case File 16. <b>\u201cA feature that works perfectly for most people, but locks out someone using a screen reader, is still broken, recruit.\u201d</b>",
+    story:"The Handler opens the accessibility module. <b>\u201cA feature that works perfectly for most people, but locks out someone using a screen reader, is still broken, recruit.\u201d</b>",
     objectives:["Define accessibility testing as a QA discipline","Understand accessibility as a quality attribute, not an optional extra","Recognize accessibility's real, direct user impact"],
     explainHTML:`<p><strong>Accessibility testing</strong> verifies that an application can genuinely be used by people with disabilities — visual, auditory, motor, and cognitive. It's a real quality attribute, exactly like performance or security, not a nice-to-have layered on afterward.</p>`,
     tip:"Treat an accessibility defect with the same seriousness as any other functional defect — for the affected user, an inaccessible feature is just as broken as a crashing one.",
@@ -18,9 +18,9 @@ const CHAPTERS = [
         {label:"No — accessibility should only be tested for government or highly regulated products", correct:false, feedback:"Incorrect — accessibility matters for any real product with real users, not only regulated industries."}
       ]},
     quiz:[
-      {q:"Accessibility testing verifies...", opts:["Only visual design quality","That an application can genuinely be used by people with disabilities","Only performance under load","Only security controls"], correct:1, exp:"Accessibility testing is about genuine usability for people with disabilities."},
-      {q:"Why treat an accessibility defect with the same seriousness as a functional bug?", opts:["It's not actually serious","For the affected user, an inaccessible feature is just as broken as a crashing one","Accessibility bugs are always cosmetic","Only some users' experience matters"], correct:1, exp:"Real impact on real users doesn't diminish because fewer people are affected."},
-      {q:"A checkout button unreachable by keyboard is an example of...", opts:["A minor cosmetic issue","A real, serious accessibility defect making the feature completely unusable for some users","Expected, acceptable behavior","Something outside QA's scope"], correct:1, exp:"This is a genuine, serious usability failure for keyboard-dependent users."}
+      {q:"Accessibility testing verifies...", opts:["Only visual design quality","People with disabilities can use the product","Only performance under load","The product looks the same on every screen and in every browser"], correct:1, exp:"Accessibility testing is about genuine usability for people with disabilities."},
+      {q:"Why treat an accessibility defect with the same seriousness as a functional bug?", opts:["Accessibility bugs take longer to fix than any functional bug","For that user the feature is broken","Accessibility bugs are always cosmetic","Only some users' experience matters"], correct:1, exp:"Real impact on real users doesn't diminish because fewer people are affected."},
+      {q:"A checkout button unreachable by keyboard is an example of...", opts:["A small usability issue, because a mouse still works","A serious accessibility defect","Expected, acceptable behavior","Something outside QA's scope"], correct:1, exp:"This is a genuine, serious usability failure for keyboard-dependent users."}
     ]
   },
   {
@@ -40,9 +40,9 @@ const CHAPTERS = [
         {term:"Captions example", def:"Designed for deaf users, now used constantly by everyone in quiet or noisy settings"}
       ]},
     quiz:[
-      {q:"The 'curb-cut effect' refers to...", opts:["A visual design flaw","Accessible design frequently benefiting everyone, not just disabled users","A legal penalty for non-compliance","A type of screen reader"], correct:1, exp:"Accessible design often improves the experience broadly."},
-      {q:"Video captions were originally designed for...", opts:["General entertainment only","Deaf users, though now used broadly by everyone","Search engine optimization","Legal compliance only"], correct:1, exp:"This is a classic curb-cut effect example."},
-      {q:"Why does legal exposure matter for accessibility?", opts:["It's irrelevant to QA work","Frameworks like the ADA create real compliance obligations with real consequences","Legal frameworks never apply to software","Only government software has legal exposure"], correct:1, exp:"Real legal frameworks create genuine business risk for inaccessible products."}
+      {q:"The 'curb-cut effect' refers to...", opts:["A cheaper way to add accessibility after the release","Accessible design helping everyone","A legal penalty for non-compliance","A type of screen reader"], correct:1, exp:"Accessible design often improves the experience broadly."},
+      {q:"Video captions were originally designed for...", opts:["General entertainment only","Deaf users","Search engine optimization","People who watch videos in a second language"], correct:1, exp:"This is a classic curb-cut effect example."},
+      {q:"Why does legal exposure matter for accessibility?", opts:["A legal team has to approve each defect before it can be fixed","Laws such as the ADA have real consequences","Legal frameworks never apply to software","Only government software has legal exposure"], correct:1, exp:"Real legal frameworks create genuine business risk for inaccessible products."}
     ]
   },
   {
@@ -63,7 +63,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Inclusive design means...", opts:["Designing only for a narrow 'average' user","Considering the full range of human ability from the start","Designing exclusively for permanent disabilities","Ignoring disability entirely"], correct:1, exp:"Inclusive design broadly considers real human diversity in ability."},
-      {q:"A situational disability example is...", opts:["A permanent visual impairment only","Using a phone one-handed while holding something, temporarily limiting motor ability","Only affects people with diagnosed conditions","Irrelevant to accessible design"], correct:1, exp:"Situational limitations are real, temporary accessibility needs everyone experiences."},
+      {q:"A situational disability example is...", opts:["A permanent visual impairment only","Holding a baby and using the phone with one hand","Only affects people with diagnosed conditions","Having low vision that glasses can correct only in part"], correct:1, exp:"Situational limitations are real, temporary accessibility needs everyone experiences."},
       {q:"Why consider temporary disabilities alongside permanent ones?", opts:["Temporary disabilities don't have real accessibility needs","The same accessible design (e.g., keyboard support) helps both temporary and permanent motor limitations", "Only permanent disabilities matter for testing","Temporary disabilities are too rare to matter"], correct:1, exp:"Good accessible design serves both temporary and permanent needs identically."}
     ]
   },
@@ -73,9 +73,9 @@ const CHAPTERS = [
     story:"The Handler: <b>\u201cWCAG is the industry's real, shared standard. Learn its structure before you start auditing against it.\u201d</b>",
     objectives:["Understand WCAG as the Web Content Accessibility Guidelines standard","Recognize the three compliance levels: A, AA, AAA","Understand which level most real organizations target"],
     explainHTML:`<p><strong>WCAG 2.2</strong> (Web Content Accessibility Guidelines) is the internationally recognized accessibility standard, organized into testable success criteria at three levels: <strong>A</strong> (minimum), <strong>AA</strong> (the level most real organizations target, including most legal requirements), and <strong>AAA</strong> (the highest, often not fully achievable for all content types).</p>`,
-    tip:"When a client or government contract requires 'WCAG compliance' without specifying a level, AA is the safe, standard assumption — it's what Case File 16's own Final Boss mission will require.",
+    tip:"When a client or government contract requires 'WCAG compliance' without specifying a level, AA is the safe, standard assumption — it's what the accessibility module's own Final Boss mission will require.",
     mistake:"Assuming AAA is always the correct target — it's the highest level, but genuinely not achievable for all content, and most real compliance requirements target AA specifically.",
-    example:"NimbusCart's government customer in this case file's Final Boss mission requires WCAG 2.2 AA compliance specifically — the real, standard target level.",
+    example:"NimbusCart's government customer in this module's Final Boss mission requires WCAG 2.2 AA compliance specifically — the real, standard target level.",
     activity:{ type:"matching", instructions:"Click a WCAG level, then click its correct description.",
       pairs:[
         {term:"Level A", def:"The minimum level of conformance"},
@@ -86,7 +86,7 @@ const CHAPTERS = [
     quiz:[
       {q:"WCAG stands for...", opts:["Web Compliance Auditing Group","Web Content Accessibility Guidelines","World Certified Accessibility Grade","None of these"], correct:1, exp:"WCAG is the Web Content Accessibility Guidelines."},
       {q:"Which level do most real organizations and legal requirements target?", opts:["Level A only","Level AA","Level AAA","No specific level"], correct:1, exp:"AA is the standard real-world target level."},
-      {q:"Why isn't AAA always the correct target?", opts:["AAA is always achievable and always the right choice","AAA genuinely isn't achievable for all content types, and most requirements target AA specifically","AAA doesn't actually exist","Level doesn't matter at all"], correct:1, exp:"AAA is the highest level but has known, real limitations in universal applicability."}
+      {q:"Why isn't AAA always the correct target?", opts:["AAA is always achievable and always the right choice","Some content cannot reach it","AAA covers mobile apps, and web pages only have to reach A","Level doesn't matter at all"], correct:1, exp:"AAA is the highest level but has known, real limitations in universal applicability."}
     ]
   },
   {
@@ -108,7 +108,7 @@ const CHAPTERS = [
     quiz:[
       {q:"POUR stands for...", opts:["Perceivable, Operable, Understandable, Robust","Portable, Open, Usable, Reliable","Public, Official, Universal, Required","None of these"], correct:0, exp:"POUR organizes WCAG's core principles."},
       {q:"A keyboard trap (can't tab out of an element) violates which principle?", opts:["Perceivable","Operable","Understandable","Robust"], correct:1, exp:"Keyboard operability is a core Operable concern."},
-      {q:"Why is POUR a useful mental framework?", opts:["It's not useful in practice","It clarifies the real nature of any accessibility issue and which fix category applies","POUR only applies to visual issues","POUR replaces the need for WCAG entirely"], correct:1, exp:"POUR helps categorize and reason about accessibility concerns systematically."}
+      {q:"Why is POUR a useful mental framework?", opts:["It gives every problem a score that decides the release date","It shows what kind of problem you have","POUR only applies to visual issues","POUR replaces the need for WCAG entirely"], correct:1, exp:"POUR helps categorize and reason about accessibility concerns systematically."}
     ]
   },
   {
@@ -142,8 +142,8 @@ const CHAPTERS = [
         }}
       ]},
     quiz:[
-      {q:"An empty alt=\"\" attribute is...", opts:["Always a bug","Actually correct for purely decorative images — the real problem is a MISSING alt attribute entirely","Never acceptable","Identical to a missing alt attribute"], correct:1, exp:"Empty alt is a valid, intentional pattern for decorative images specifically."},
-      {q:"Why can't a screen reader user notice a missing alt attribute by looking at the page?", opts:["They can notice it visually","They rely entirely on the alt attribute's text, which has no visual presence on the page at all","Alt text is always visible on screen","This isn't actually a real concern"], correct:1, exp:"Alt text exists specifically for non-visual access — invisible to sighted review alone."},
+      {q:"An empty alt=\"\" attribute is...", opts:["A sign that the image could not be loaded by the browser","Correct for a decorative image","Never acceptable","Identical to a missing alt attribute"], correct:1, exp:"Empty alt is a valid, intentional pattern for decorative images specifically."},
+      {q:"Why can't a screen reader user notice a missing alt attribute by looking at the page?", opts:["The screen reader reads the file name in a different language","Alt text is not shown on the page","Alt text is always visible on screen","This isn't actually a real concern"], correct:1, exp:"Alt text exists specifically for non-visual access — invisible to sighted review alone."},
       {q:"A label correctly associated with an input requires...", opts:["Just visual proximity on the page","A 'for' attribute matching the input's real id","Nothing — any nearby text counts","Only a placeholder attribute"], correct:1, exp:"Proper programmatic association (for/id) is what actually connects a label to its input for assistive technology."}
     ]
   },
@@ -179,8 +179,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"WCAG AA's minimum contrast ratio for normal text is...", opts:["1:1","4.5:1","10:1","2:1"], correct:1, exp:"4.5:1 is the real WCAG AA threshold for normal-size text."},
-      {q:"Why is judging contrast 'by eye' unreliable?", opts:["It's actually always accurate","Human perception of 'good enough' contrast doesn't reliably match the actual calculated ratio","Eyes are more accurate than formulas","Contrast doesn't need to be measured at all"], correct:1, exp:"The real WCAG formula is the objective, reliable standard, not subjective impression."},
-      {q:"This lab's contrast check calculates its result from...", opts:["A fabricated, pre-written number","The genuinely rendered color and background-color read via getComputedStyle","A random value","User input only"], correct:1, exp:"This is a real calculation against real rendered pixel colors."}
+      {q:"Why is judging contrast 'by eye' unreliable?", opts:["Your monitor shows colors that are always darker than the real ones","Your impression does not match the measured ratio","Eyes are more accurate than formulas","Contrast doesn't need to be measured at all"], correct:1, exp:"The real WCAG formula is the objective, reliable standard, not subjective impression."},
+      {q:"This lab's contrast check calculates its result from...", opts:["A fabricated, pre-written number","The colors the browser really rendered","The color names that the designer wrote in the style guide","User input only"], correct:1, exp:"This is a real calculation against real rendered pixel colors."}
     ]
   },
   {
@@ -207,9 +207,9 @@ const CHAPTERS = [
         }}
       ]},
     quiz:[
-      {q:"Positive tabindex values (1, 2, 3...) are generally...", opts:["The recommended best practice","A common source of confusing tab order, best avoided in favor of natural DOM order","Required for all interactive elements","Irrelevant to accessibility"], correct:1, exp:"Positive tabindex often creates more confusion than it resolves."},
+      {q:"Positive tabindex values (1, 2, 3...) are generally...", opts:["The recommended best practice","A common cause of a confusing order","Required for all interactive elements","The safest way to make a custom control reachable by keyboard"], correct:1, exp:"Positive tabindex often creates more confusion than it resolves."},
       {q:"Logical tab order should generally...", opts:["Be completely random","Match the visual reading order of the page","Always go from bottom to top","Skip every other element"], correct:1, exp:"Matching visual order keeps navigation predictable for keyboard users."},
-      {q:"This chapter's fixture has a real defect where...", opts:["Everything is in perfect order","The Submit button's real tabindex comes before the Email field's, despite appearing after it visually","There's no fixture to test","Tab order is irrelevant here"], correct:1, exp:"This is a genuine, detectable real ordering defect in the live fixture."}
+      {q:"You press Tab and the focus jumps to Submit before Email. What do you suspect?", opts:["A missing label on the Email field, so it is skipped","A positive tabindex on Submit","A Submit button that is larger than the Email field","A browser that sorts the fields by the alphabet"], correct:1, exp:"Any positive tabindex comes before everything else. Remove it, and the order of the page is used again."}
     ]
   },
   {
@@ -229,9 +229,9 @@ const CHAPTERS = [
         {label:"Remove it only on mobile, since keyboard navigation doesn't matter there", correct:false, feedback:"Incorrect — external keyboards and other assistive technologies are used on mobile devices too."}
       ]},
     quiz:[
-      {q:"Removing the default focus outline with no replacement...", opts:["Is always acceptable for design reasons","Leaves keyboard users with no way to see their current focus position, a serious issue","Only affects a tiny, irrelevant group","Has no real accessibility impact"], correct:1, exp:"Visible focus indication is essential for keyboard navigation."},
-      {q:"A skip link's purpose is to...", opts:["Skip past the main content entirely","Let keyboard users bypass repetitive navigation and jump straight to main content","Replace the need for any navigation","Only benefit mouse users"], correct:1, exp:"Skip links save keyboard users from repetitive tabbing on every page."},
-      {q:"If a developer wants to remove the focus outline for design reasons, the correct response is to...", opts:["Simply approve the removal","Require a clearly visible custom focus style replacement instead", "Ban all custom design changes","Ignore the request entirely"], correct:1, exp:"A thoughtful custom style can satisfy both design and real accessibility needs."}
+      {q:"Removing the default focus outline with no replacement...", opts:["Is always acceptable for design reasons","Hides where the keyboard focus is","Only affects a tiny, irrelevant group","Is acceptable when the page has a working skip link"], correct:1, exp:"Visible focus indication is essential for keyboard navigation."},
+      {q:"A skip link's purpose is to...", opts:["Skip past the main content entirely","Jump straight to the main content","Replace the need for any navigation","Return to the place where the user stopped reading"], correct:1, exp:"Skip links save keyboard users from repetitive tabbing on every page."},
+      {q:"If a developer wants to remove the focus outline for design reasons, the correct response is to...", opts:["Allow it for buttons, but not for links and text fields","Ask for a visible replacement", "Ban all custom design changes","Ignore the request entirely"], correct:1, exp:"A thoughtful custom style can satisfy both design and real accessibility needs."}
     ]
   },
   {
@@ -242,7 +242,7 @@ const CHAPTERS = [
     explainHTML:`<p>Beyond basic labels, accessible forms need: clear instructions before the user needs them (not just as an error afterward), error messages programmatically associated with their specific field (not just visually nearby), and errors that don't rely on color alone (like a red border with no text explanation).</p>`,
     tip:"An error indicated by color alone (like a red border, with no text) is invisible to a color-blind user and completely absent to a screen reader user — always pair color with text.",
     mistake:"Indicating a form error using only a color change (like a red border) without any accompanying text description of what's actually wrong.",
-    example:"NimbusCart's real registration form (Case File 07) should pair any error state with clear text like 'Password must be at least 8 characters,' not just a red outline.",
+    example:"NimbusCart's real registration form (the API module) should pair any error state with clear text like 'Password must be at least 8 characters,' not just a red outline.",
     activity:{ type:"decision", instructions:"Decide the correct accessible error message pattern.",
       scenario:"A registration form shows an invalid password field only by giving it a red border, with no other indication. Is this accessible?",
       options:[
@@ -253,7 +253,7 @@ const CHAPTERS = [
     quiz:[
       {q:"An error indicated by color alone is...", opts:["Always sufficient","Invisible to color-blind users and absent for screen reader users", "Only a problem for a tiny number of users","The recommended best practice"], correct:1, exp:"Color-only indication fails multiple real user groups."},
       {q:"Accessible error messages should be...", opts:["Only shown as a color change","Clear text descriptions, programmatically associated with their specific field","Hidden until form submission with no field association","Optional if the form is simple"], correct:1, exp:"Text description plus proper association serves all users."},
-      {q:"This chapter connects to which real NimbusCart feature from earlier case files?", opts:["The mobile phone simulator","The registration form's validation from Case File 07","The CI/CD pipeline","The SQL Lab"], correct:1, exp:"Real registration validation is a natural, concrete example here."}
+      {q:"A form shows \"Invalid input\" in red after you submit it. What is the main problem?", opts:["The message appears after submitting and not while typing","It does not say which field, or how to fix it","The word \"Invalid\" is too technical for most of the users","The form should clear all fields when something is wrong"], correct:1, exp:"Name the field, say how to fix it, link the message to the input, and do not rely on color alone."}
     ]
   },
   {
@@ -274,8 +274,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"ARIA's core purpose is to...", opts:["Replace all native HTML entirely","Fill semantic gaps that native HTML alone can't express","Only affect visual styling","Slow down page load"], correct:1, exp:"ARIA supplements HTML's native semantics where needed."},
-      {q:"The 'first rule of ARIA' states...", opts:["Always use ARIA on everything","Prefer native HTML elements over recreating their semantics with ARIA when possible","Never use ARIA under any circumstances","ARIA should replace all labels"], correct:1, exp:"Native HTML semantics are usually more reliable than recreated ARIA equivalents."},
-      {q:"Why can incorrect ARIA be worse than no ARIA at all?", opts:["It's never worse","It can actively lie to assistive technology about an element's real state or purpose","ARIA has no real effect either way","Incorrect ARIA is always ignored by browsers"], correct:1, exp:"Wrong ARIA actively misinforms, rather than simply being absent."}
+      {q:"The 'first rule of ARIA' states...", opts:["Add a role to every element that a user can click","Prefer native HTML elements","Never use ARIA under any circumstances","ARIA should replace all labels"], correct:1, exp:"Native HTML semantics are usually more reliable than recreated ARIA equivalents."},
+      {q:"Why can incorrect ARIA be worse than no ARIA at all?", opts:["It makes the page slower, because each attribute is checked twice","It can give users wrong information","ARIA has no real effect either way","Incorrect ARIA is always ignored by browsers"], correct:1, exp:"Wrong ARIA actively misinforms, rather than simply being absent."}
     ]
   },
   {
@@ -298,9 +298,9 @@ const CHAPTERS = [
         {label:"Multiple <div class=\"heading\"> with no real heading elements", bucket:1}
       ]},
     quiz:[
-      {q:"Semantic HTML's accessibility value comes from...", opts:["Its visual appearance alone","Automatically communicating real structure and purpose to assistive technology","Requiring more code than divs","Being harder to style with CSS"], correct:1, exp:"Semantic elements carry meaning, not just visual presentation."},
-      {q:"A <div onclick> styled like a button is missing...", opts:["Nothing — it looks the same","Native keyboard activation (Enter/Space) and correct screen reader announcement as a button","Only visual styling","CSS support"], correct:1, exp:"Visual similarity doesn't replicate real semantic/keyboard behavior."},
-      {q:"Correct heading order (h1, h2, h3...) matters because...", opts:["It has no real effect","Screen reader users often navigate by heading structure to understand and jump through page organization","Headings are purely decorative","Only search engines care about heading order"], correct:1, exp:"Heading structure is a real navigation tool for screen reader users."}
+      {q:"Semantic HTML's accessibility value comes from...", opts:["Loading faster, because the browser needs fewer style rules","Telling assistive technology what each part is","Requiring more code than divs","Being harder to style with CSS"], correct:1, exp:"Semantic elements carry meaning, not just visual presentation."},
+      {q:"A <div onclick> styled like a button is missing...", opts:["Nothing — it looks the same","Keyboard support and a button role","Only visual styling","A hover style and a pointer that changes over it"], correct:1, exp:"Visual similarity doesn't replicate real semantic/keyboard behavior."},
+      {q:"Correct heading order (h1, h2, h3...) matters because...", opts:["Browsers show a heading only if the level above it is also there","Many screen reader users jump between headings","Headings are purely decorative","Only search engines care about heading order"], correct:1, exp:"Heading structure is a real navigation tool for screen reader users."}
     ]
   },
   {
@@ -318,9 +318,9 @@ const CHAPTERS = [
       goodHTML:`<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' fill='%23dfe5ea'/%3E%3Cpath d='M18 34v-8a12 12 0 0 1 24 0v8' fill='none' stroke='%2316181d' stroke-width='4'/%3E%3Crect x='13' y='30' width='9' height='14' rx='4' fill='%230b4ea2'/%3E%3Crect x='38' y='30' width='9' height='14' rx='4' fill='%230b4ea2'/%3E%3C/svg%3E" width="60" height="60" alt="NimbusCart product photo"><label for="sr-good-input">Search</label><input type="text" id="sr-good-input"><button type="button" style="background:#2a5c46;color:#fff;">Go</button>`
     },
     quiz:[
-      {q:"This simulator's announcements are generated by...", opts:["A fixed, pre-written transcript","Genuinely walking the real DOM of the currently shown fixture and reading its actual attributes","Random text generation","Nothing real — it's purely illustrative text"], correct:1, exp:"The simulator reads real, live markup, not a scripted transcript."},
+      {q:"A screen reader announces \"edit text\" with no name. What is missing?", opts:["A placeholder that shows an example of the value","A label linked to the field","A title at the top of the page that contains the form","A tabindex that lets the user reach the field"], correct:1, exp:"A linked label gives the field its name. A placeholder disappears as soon as someone types."},
       {q:"Can a page 'look fine' visually while still being broken for screen readers?", opts:["No, visual and screen-reader experience are always identical","Yes — these are genuinely independent qualities, as this chapter's real comparison demonstrates","Only if the page has no images at all","This is impossible in real applications"], correct:1, exp:"Visual appearance and semantic markup quality are independent."},
-      {q:"The 'bad' fixture's unlabeled input and non-semantic 'Go' div would produce...", opts:["A perfect screen reader experience","Poor or unhelpful real announcements, exactly like a real user would encounter","No difference from the good version","Only a minor cosmetic issue"], correct:1, exp:"These are genuine, real gaps in the announced experience."}
+      {q:"The 'bad' fixture's unlabeled input and non-semantic 'Go' div would produce...", opts:["A perfect screen reader experience","Announcements that do not help the user","No difference from the good version","A warning from the browser before the page is read aloud"], correct:1, exp:"These are genuine, real gaps in the announced experience."}
     ]
   },
   {
@@ -331,7 +331,7 @@ const CHAPTERS = [
     explainHTML:`<p>WCAG requires content to remain usable when zoomed up to <strong>400%</strong>, without horizontal scrolling for primary reading content and without losing functionality. Common failures: fixed-width containers that clip content, overlapping text, or navigation that becomes completely unusable at high zoom.</p>`,
     tip:"Test zoom accessibility by actually zooming a real browser to 400% and checking whether content reflows sensibly — this is a fast, real check worth including routinely.",
     mistake:"Only testing at 100% zoom and never verifying the real experience at the higher zoom levels many low-vision users actually rely on.",
-    example:"NimbusCart's real storefront (Case File 09) should be checked at 400% zoom to confirm the product grid reflows into a single readable column rather than clipping content.",
+    example:"NimbusCart's real storefront (the Selenium module) should be checked at 400% zoom to confirm the product grid reflows into a single readable column rather than clipping content.",
     activity:{ type:"decision", instructions:"Decide the correct zoom accessibility requirement.",
       scenario:"At 400% zoom, should a page's primary reading content require horizontal scrolling to read normally?",
       options:[
@@ -341,8 +341,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"WCAG's zoom requirement expects content to remain usable up to...", opts:["110%","400%","1000%","150%"], correct:1, exp:"400% is the real WCAG reflow zoom threshold."},
-      {q:"At high zoom, primary reading content should...", opts:["Require horizontal scrolling","Reflow to remain readable without horizontal scrolling","Simply disappear","Only be accessible on desktop"], correct:1, exp:"Reflow avoids the need for horizontal scrolling at high zoom."},
-      {q:"A fast, real way to test zoom accessibility is to...", opts:["Never test it directly","Actually zoom a real browser to 400% and check the real reflow behavior","Only imagine how it might look","Rely solely on automated tools"], correct:1, exp:"Direct, real browser testing is a fast and reliable check."}
+      {q:"At high zoom, primary reading content should...", opts:["Require horizontal scrolling","Reflow into one column","Shrink until the whole page fits on the screen","Only be accessible on desktop"], correct:1, exp:"Reflow avoids the need for horizontal scrolling at high zoom."},
+      {q:"A fast, real way to test zoom accessibility is to...", opts:["Open the page on a phone with a screen of the same width","Zoom a real browser to 400%","Only imagine how it might look","Rely solely on automated tools"], correct:1, exp:"Direct, real browser testing is a fast and reliable check."}
     ]
   },
   {
@@ -362,7 +362,7 @@ const CHAPTERS = [
         {label:"Yes, as long as the modal is visually displayed on top", correct:false, feedback:"Incorrect — visual layering has no bearing on where keyboard focus actually is, which is the real accessibility concern."}
       ]},
     quiz:[
-      {q:"A correctly-implemented focus trap in a modal is...", opts:["An accessibility bug","A real, required accessibility behavior — keeping Tab navigation within the open modal","Always incorrect","Only relevant for mouse users"], correct:1, exp:"Focus trapping, done correctly, is the expected behavior, not a defect."},
+      {q:"A correctly-implemented focus trap in a modal is...", opts:["An accessibility bug","Correct while the dialog is open","A defect, because users have to be able to leave with Tab","Only relevant for mouse users"], correct:1, exp:"Focus trapping, done correctly, is the expected behavior, not a defect."},
       {q:"The real failure mode with modal focus is...", opts:["Focus properly staying within the modal","Focus remaining on or escaping to background content behind the modal","The modal opening at all","Using ARIA at all"], correct:1, exp:"Focus escaping to hidden background content is the genuine defect."},
       {q:"When a modal closes, focus should...", opts:["Move to a random element","Return to whatever element originally triggered the modal","Disappear entirely","Stay wherever it was inside the modal"], correct:1, exp:"Returning focus to the trigger maintains a coherent navigation experience."}
     ]
@@ -375,7 +375,7 @@ const CHAPTERS = [
     explainHTML:`<p>A real data table needs proper <code>&lt;th&gt;</code> header cells (with a <code>scope</code> attribute indicating row or column) so a screen reader can announce "Total, $139.97" instead of just an isolated "$139.97" with no context. Tables should only be used for genuinely tabular data — never purely for visual page layout.</p>`,
     tip:"When reviewing a data table, check that headers use real <th scope=\"col\"> or <th scope=\"row\"> elements — plain <td> cells styled to look like headers provide no real semantic association.",
     mistake:"Styling a regular <td> to visually look like a header (bold, different background) without using a real <th> element, leaving screen reader users with no actual programmatic header association.",
-    example:"NimbusCart's real order history table (Case File 08's schema) should use real <th scope=\"col\"> for Order #, Status, Total, and Date columns.",
+    example:"NimbusCart's real order history table (the SQL module's schema) should use real <th scope=\"col\"> for Order #, Status, Total, and Date columns.",
     activity:{ type:"decision", instructions:"Decide the correct table accessibility approach.",
       scenario:"A data table's header row uses <td> cells styled with bold text and a gray background to look like headers, instead of real <th> elements. Is this sufficient for accessibility?",
       options:[
@@ -385,7 +385,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Real accessible table headers require...", opts:["Bold styling on regular <td> cells","Actual <th> elements, ideally with a scope attribute","Just a table caption","Nothing beyond visual formatting"], correct:1, exp:"Real semantic <th> elements provide the actual programmatic association."},
-      {q:"Why avoid using tables purely for visual page layout?", opts:["Layout tables are always fine","Screen readers may announce confusing, meaningless 'table' structure for what's actually just visual layout","Tables can never be used for layout under any framework","This has no real accessibility impact"], correct:1, exp:"Misusing tables for layout creates confusing structural announcements."},
+      {q:"Why avoid using tables purely for visual page layout?", opts:["Tables cannot be made narrower on a phone, whatever style you use","Screen readers announce a table that is not one","Tables can never be used for layout under any framework","This has no real accessibility impact"], correct:1, exp:"Misusing tables for layout creates confusing structural announcements."},
       {q:"A scope=\"col\" attribute on a <th> indicates...", opts:["The header applies to an entire row","The header applies to the column beneath it","Nothing meaningful","Visual column width"], correct:1, exp:"scope clarifies whether a header describes a row or column of data."}
     ]
   },
@@ -406,9 +406,9 @@ const CHAPTERS = [
         {label:"Yes, as long as the video also has a title", correct:false, feedback:"Incorrect — a title doesn't address the actual caption accuracy concern."}
       ]},
     quiz:[
-      {q:"Captions primarily serve...", opts:["Blind users only","Deaf and hard-of-hearing users, by providing synchronized text for audio content","No real accessibility purpose","Only search engines"], correct:1, exp:"Captions make audio content accessible to deaf/hard-of-hearing users."},
+      {q:"Captions primarily serve...", opts:["People who prefer to watch videos at a higher speed","Deaf and hard-of-hearing people","No real accessibility purpose","Only search engines"], correct:1, exp:"Captions make audio content accessible to deaf/hard-of-hearing users."},
       {q:"Why review auto-generated captions before considering them complete?", opts:["Review is never necessary","Auto-generated captions commonly contain real transcription errors","Auto-generation is always perfectly accurate","Review only matters for very long videos"], correct:1, exp:"Human review catches real, common auto-generation errors."},
-      {q:"Audio descriptions are needed when...", opts:["Never needed for any video","Important visual information isn't already conveyed by the existing audio track","Only for silent films","Only for very short videos"], correct:1, exp:"Audio descriptions fill in visual information the audio alone doesn't convey."}
+      {q:"Audio descriptions are needed when...", opts:["Never needed for any video","The sound leaves out something important","The video is longer than the limit in the guidelines","Only for very short videos"], correct:1, exp:"Audio descriptions fill in visual information the audio alone doesn't convey."}
     ]
   },
   {
@@ -433,18 +433,18 @@ const CHAPTERS = [
     quiz:[
       {q:"Automated accessibility tools reliably catch...", opts:["Whether alt text is actually meaningful","Structural issues like missing alt attributes and failing contrast ratios","Whether a screen reader experience truly makes sense","Nothing useful"], correct:1, exp:"Automation excels at structural, rule-based checks."},
       {q:"Why can't automation judge whether alt text is meaningful?", opts:["It actually can judge this reliably","Judging real meaningfulness requires human understanding of context and intent","Alt text is never checked by automation at all","This is irrelevant to accessibility testing"], correct:1, exp:"Semantic meaningfulness requires human judgment, not just presence-checking."},
-      {q:"The correct testing strategy combines...", opts:["Only automated testing, since it's faster","Automated testing as a fast first pass, followed by real manual testing for what automation can't judge","Only manual testing, avoiding automation entirely","Neither approach is actually useful"], correct:1, exp:"Both approaches are complementary, covering different real gaps."}
+      {q:"The correct testing strategy combines...", opts:["Only automated testing, since it's faster","Automated checks first, then manual testing","Only manual testing, avoiding automation entirely","Manual testing first, and automated checks when time is left over"], correct:1, exp:"Both approaches are complementary, covering different real gaps."}
     ]
   },
   {
     id:"c19", num:19, title:"Writing Accessibility Bug Reports", eyebrow:"Sector: Professional Practice",
     badge:"Accessibility Report Writer",
     story:"The Handler: <b>\u201cAn accessibility bug report needs everything a normal bug report needs, plus the real WCAG criterion it violates.\u201d</b>",
-    objectives:["Apply Case File 04's bug reporting discipline to accessibility findings specifically","Include the correct WCAG success criterion reference","Write a professional, actionable accessibility defect report"],
-    explainHTML:`<p>A high-quality accessibility bug report includes everything Case File 04 taught — clear steps, expected vs actual, severity — PLUS the specific WCAG success criterion violated (like "1.4.3 Contrast (Minimum)") and, ideally, which assistive technology or method revealed it (keyboard-only, screen reader, automated scan).</p>`,
+    objectives:["Apply the bug reporting module's discipline to accessibility findings specifically","Include the correct WCAG success criterion reference","Write a professional, actionable accessibility defect report"],
+    explainHTML:`<p>A high-quality accessibility bug report includes everything the bug reporting module taught — clear steps, expected vs actual, severity — PLUS the specific WCAG success criterion violated (like "1.4.3 Contrast (Minimum)") and, ideally, which assistive technology or method revealed it (keyboard-only, screen reader, automated scan).</p>`,
     tip:"Referencing the specific WCAG success criterion in an accessibility bug report gives developers an authoritative, checkable standard to fix against — not just your own subjective opinion.",
     mistake:"Writing an accessibility finding as a vague complaint ('this isn't accessible') instead of a specific, evidence-based report citing the real criterion violated and how it was found.",
-    example:"This case file's own real Accessibility Lab findings (missing alt, failing contrast, bad tab order) each map to a specific, real WCAG success criterion worth citing directly.",
+    example:"This module's own real Accessibility Lab findings (missing alt, failing contrast, bad tab order) each map to a specific, real WCAG success criterion worth citing directly.",
     activity:{ type:"decision", instructions:"Decide which version of this accessibility bug report is professionally ready to submit.",
       scenario:"Comparing two accessibility findings for the same real issue (the contrast-failing button from Chapter 7), which is submission-ready?",
       options:[
@@ -454,25 +454,25 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"A high-quality accessibility bug report should include, beyond standard bug report elements...", opts:["Nothing additional","The specific WCAG success criterion violated","Only a screenshot, nothing else","A demand for immediate legal escalation"], correct:1, exp:"Citing the real, specific criterion makes the finding authoritative and actionable."},
-      {q:"Why cite the specific WCAG success criterion instead of a general complaint?", opts:["It's unnecessary detail","It gives developers an authoritative, checkable standard to fix against, not just subjective opinion","Criteria numbers are only for legal documents","This makes reports harder to understand"], correct:1, exp:"Specific criteria transform subjective complaints into objective, actionable findings."},
-      {q:"This chapter's example report reuses evidence from which earlier chapter?", opts:["Chapter 1","Chapter 7's real contrast ratio finding","Chapter 20","No earlier chapter"], correct:1, exp:"The real, calculated contrast failure from Chapter 7 provides genuine supporting evidence."}
+      {q:"Why cite the specific WCAG success criterion instead of a general complaint?", opts:["It lets the tester skip the steps to reproduce the problem","It is a standard the developer can check","Criteria numbers are only for legal documents","This makes reports harder to understand"], correct:1, exp:"Specific criteria transform subjective complaints into objective, actionable findings."},
+      {q:"Which line belongs in a strong contrast report?", opts:["\"The gray text looks too light on my screen, please make it darker\"","\"#999 on white is 2.8:1, and AA needs 4.5:1\"","\"Several users may not like the colors of the page\"","\"The contrast on this page fails, as it does on others\""], correct:1, exp:"The measured ratio, the required ratio and the exact colors leave nothing to argue about."}
     ]
   },
   {
     id:"c20", num:20, title:"Mini Company Simulation — Full Audit Workflow", eyebrow:"Sector: Applied Practice",
     badge:"Audit Practitioner",
     story:"The Handler: <b>\u201cOne more practice run before your Final Boss. Put the complete accessibility audit workflow together.\u201d</b>",
-    objectives:["Sequence a complete accessibility audit workflow","Connect every concept from this case file into one coherent process","Prepare for the Final Boss WCAG 2.2 AA compliance assessment"],
+    objectives:["Sequence a complete accessibility audit workflow","Connect every concept from this module into one coherent process","Prepare for the Final Boss WCAG 2.2 AA compliance assessment"],
     explainHTML:`<p>The complete workflow: <strong>run automated scans for structural issues \u2192 perform manual keyboard-only testing \u2192 perform manual screen reader testing \u2192 check color contrast \u2192 document findings with real WCAG criteria \u2192 prioritize by real user impact \u2192 verify fixes \u2192 produce a compliance report</strong>.</p>`,
     tip:"This sequence is your anchor for the Final Boss — automated first, manual second, always documented against real criteria, always prioritized by real impact.",
     mistake:"Relying on automated scanning alone and skipping the manual testing steps that catch what automation genuinely can't judge.",
-    example:"This case file's own Accessibility Lab chapters (6, 7, 8) and Screen Reader Simulator (13) directly practiced every step of this exact sequence.",
+    example:"This module's own Accessibility Lab chapters (6, 7, 8) and Screen Reader Simulator (13) directly practiced every step of this exact sequence.",
     activity:{ type:"order", instructions:"Arrange the complete accessibility audit workflow in the correct order.",
       items:["Run automated scans for structural issues","Perform manual keyboard-only testing","Perform manual screen reader testing","Check color contrast against real WCAG thresholds","Document findings with specific WCAG criteria","Prioritize findings by real user impact","Verify fixes and produce a compliance report"]},
     quiz:[
-      {q:"What should generally happen before manual testing begins?", opts:["Nothing — manual testing always comes first","Automated scans, to quickly catch structural issues before deeper manual review","Writing the final compliance report","Verifying fixes"], correct:1, exp:"Automated scanning is an efficient first pass before manual depth."},
+      {q:"What should generally happen before manual testing begins?", opts:["Nothing — manual testing always comes first","Automated scans","Writing the final compliance report","A meeting to decide which defects may be ignored"], correct:1, exp:"Automated scanning is an efficient first pass before manual depth."},
       {q:"Where does 'verify fixes' fall in the sequence?", opts:["Before any testing begins","Near the end, after findings are documented and prioritized","It's not part of the real workflow","Only before automated scanning"], correct:1, exp:"Verification naturally follows after findings are addressed."},
-      {q:"Skipping manual testing and relying on automation alone risks...", opts:["No real risk","Missing exactly the issues (meaningful alt text, real usability) automation can't judge","Nothing — automation catches everything","Only affects a tiny minority of findings"], correct:1, exp:"This is the core reason both approaches are needed together."}
+      {q:"Skipping manual testing and relying on automation alone risks...", opts:["Reporting the same defect again with each new scan","Missing what only a person can judge","Nothing — automation catches everything","Only affects a tiny minority of findings"], correct:1, exp:"This is the core reason both approaches are needed together."}
     ]
   }
 ];
@@ -522,7 +522,7 @@ const BOSS_STAGES = [
     cfg:{ scenario:"How should these three real findings be prioritized for the compliance report?",
       options:[
         {label:"List them in the order they were found, with no real prioritization", correct:false, feedback:"Incorrect — a professional compliance report prioritizes by real user impact, not discovery order."},
-        {label:"Prioritize by real user impact and how many users are affected — e.g., the non-semantic 'Add to Cart' div (blocking keyboard users from a core purchase action) likely ranks highest", correct:true, feedback:"Correct — impact-based prioritization is the professional standard, exactly like Case File 04's severity/priority framework."},
+        {label:"Prioritize by real user impact and how many users are affected — e.g., the non-semantic 'Add to Cart' div (blocking keyboard users from a core purchase action) likely ranks highest", correct:true, feedback:"Correct — impact-based prioritization is the professional standard, exactly like the bug reporting module's severity/priority framework."},
         {label:"Only report the easiest finding to fix, ignoring the others", correct:false, feedback:"Incorrect — all real, verified findings belong in the report regardless of fix difficulty."}
       ]}},
   { key:"a11ylab", label:"Stage 5 — Audit Real Tab Order on Checkout",
@@ -574,7 +574,7 @@ const BOSS_STAGES = [
 
 return {
   lead: "Your sixteenth assignment. Learn WCAG 2.2 and inclusive quality engineering — using a real accessibility scanner against genuinely rendered HTML fixtures, not simulated data.",
-  brief: "by the end of this case file you'll understand WCAG 2.2's POUR principles, be able to run and interpret real accessibility checks, and know how to write a professional accessibility bug report citing real WCAG success criteria.",
+  brief: "by the end of this module you'll understand WCAG 2.2's POUR principles, be able to run and interpret real accessibility checks, and know how to write a professional accessibility bug report citing real WCAG success criteria.",
   outcomes: ["20 hands-on chapters, including a real accessibility scanner against live DOM fixtures","A real screen reader simulator comparing genuinely bad vs good markup","A Final Boss WCAG 2.2 AA compliance assessment for a government customer"],
   chapters: CHAPTERS,
   final: { title: "NimbusCart — WCAG 2.2 AA Compliance Assessment", stages: BOSS_STAGES,

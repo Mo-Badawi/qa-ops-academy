@@ -1,10 +1,10 @@
-/* Case File 02. Content only: the engine lives in js/lesson.js and js/widgets.js. */
+/* m02. Content only: the engine lives in js/lesson.js and js/widgets.js. */
 QA.module("m02", function (h) {
 const CHAPTERS = [
   {
     id:"c1", num:1, title:"Introduction to Manual Testing", eyebrow:"Sector: Manual Method",
     badge:"Manual Method Recruit",
-    story:"The Handler drops a new folder — thicker than last time. <b>\u201cCase File 02, recruit. Automation gets the headlines, but manual testing is still how most bugs get found first. Let's start there.\u201d</b>",
+    story:"The Handler drops a new folder — thicker than last time. <b>\u201cThe manual testing module, recruit. Automation gets the headlines, but manual testing is still how most bugs get found first. Let's start there.\u201d</b>",
     objectives:["Define manual testing in plain language","Explain when manual testing beats automation","Understand that manual testing isn't obsolete"],
     explainHTML:`
       <p><strong>Manual testing</strong> means a human executes test cases — clicking, typing, observing — without automation tools doing the work. It relies on judgment, intuition, and structured exploration.</p>
@@ -29,7 +29,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"What best defines manual testing?", opts:["Testing done without any human involvement","A human executing tests using judgment, without automation tools","Testing only done on paper","Automatically generated test scripts"], correct:1, exp:"Manual testing is human-executed, relying on judgment and exploration."},
-      {q:"Why is manual testing still essential even at automation-heavy companies?", opts:["It's cheaper than automation in every case","It catches usability/UX issues and unexpected problems automation can't judge","Automation cannot run on weekends","It requires no test planning"], correct:1, exp:"Judgment-based and exploratory work is something automation scripts can't replace."},
+      {q:"Why is manual testing still essential even at automation-heavy companies?", opts:["It's cheaper than automation in every case","People notice problems a script was never told to check","Automation cannot run on weekends","Manual runs are more repeatable than automated runs across many builds"], correct:1, exp:"Judgment-based and exploratory work is something automation scripts can't replace."},
       {q:"Which task is the best candidate for automation, not manual testing?", opts:["Judging if a new screen feels confusing","Running the same 500 regression checks nightly","Deciding if a layout feels cluttered","Exploring a brand-new feature for the first time"], correct:1, exp:"Repetitive, well-defined checks run over and over are ideal for automation."}
     ]
   },
@@ -89,7 +89,7 @@ const CHAPTERS = [
   {
     id:"c4", num:4, title:"SDLC vs STLC", eyebrow:"Sector: The Big Picture",
     badge:"Lifecycle Cartographer",
-    story:"The Handler unrolls the same timeline from Case File 01 — this time with a second line drawn underneath it. <b>\u201cLet's connect the two maps you already know.\u201d</b>",
+    story:"The Handler unrolls the same timeline from the introduction module — this time with a second line drawn underneath it. <b>\u201cLet's connect the two maps you already know.\u201d</b>",
     objectives:["Recall the SDLC and STLC phases","Map each STLC phase onto its parallel SDLC phase","Explain why test planning starts early, not after coding finishes"],
     explainHTML:`
       <p>The SDLC and STLC run in parallel, not one after the other. Good testers start STLC activities — like requirement analysis and test planning — as soon as SDLC requirements are being written, not after development \u201cfinishes.\u201d</p>
@@ -109,7 +109,7 @@ const CHAPTERS = [
     quiz:[
       {q:"When should test planning ideally begin?", opts:["After deployment","During SDLC requirements/design, in parallel","Only after all code is written","It never needs planning"], correct:1, exp:"Early, parallel test planning catches issues while they're cheap to fix."},
       {q:"STLC's Test Case Design phase lines up most closely with which SDLC phase?", opts:["Requirements","Development","Maintenance","Deployment"], correct:1, exp:"Test cases are typically drafted while development is underway, based on finalized requirements."},
-      {q:"Why run SDLC and STLC in parallel instead of sequentially?", opts:["It's required by law","It catches issues earlier, when they're cheapest to fix","It has no real benefit","It only works for mobile apps"], correct:1, exp:"Parallel work lets testing start early, saving cost and time."}
+      {q:"Why run SDLC and STLC in parallel instead of sequentially?", opts:["Developers can then skip unit tests, because testers cover the same ground","Problems surface while they are still cheap to fix","It has no real benefit","It only works for mobile apps"], correct:1, exp:"Parallel work lets testing start early, saving cost and time."}
     ]
   },
   {
@@ -210,7 +210,7 @@ const CHAPTERS = [
         {label:"Users should like the shopping cart experience.", correct:false, feedback:"This describes a feeling, not a testable, observable outcome."}
       ]},
     quiz:[
-      {q:"Acceptance criteria are best used to...", opts:["Replace the need for requirements entirely","Define the specific conditions a feature must meet to be 'done', and to seed your first test cases","Decide developer salaries","Only document bugs after release"], correct:1, exp:"Acceptance criteria define done-ness and directly inform test case writing."},
+      {q:"Acceptance criteria are best used to...", opts:["Replace the need for requirements entirely","State what must be true for the feature to be done","List the technical steps the developers will follow to build the feature","Only document bugs after release"], correct:1, exp:"Acceptance criteria define done-ness and directly inform test case writing."},
       {q:"The Given/When/Then format represents...", opts:["Severity/Priority/Status","Starting context / action / expected result","Three types of bugs","Three phases of the SDLC"], correct:1, exp:"Given = context, When = action, Then = expected result."},
       {q:"Why write test cases from acceptance criteria rather than guessing?", opts:["It's required by law","It keeps test cases traceable to an agreed definition of 'done'","It makes tests run faster","It removes the need for a test plan"], correct:1, exp:"Traceability to criteria keeps testing objective and aligned with what was actually agreed on."}
     ]
@@ -261,7 +261,7 @@ const CHAPTERS = [
       items:["Title","Preconditions","Steps","Expected Result","Actual Result / Status"]},
     quiz:[
       {q:"Which comes first in a well-structured test case?", opts:["Expected Result","Preconditions","Actual Result","Status"], correct:1, exp:"Preconditions set the stage before the steps are executed."},
-      {q:"A strong expected result should be...", opts:["Vague, so it covers more cases","Specific enough that two testers would agree on pass/fail","Written after the bug is found","Optional"], correct:1, exp:"Verifiability requires specificity — vague results can't be judged consistently."},
+      {q:"A strong expected result should be...", opts:["Vague, so it covers more cases","Specific enough that two testers would agree","Written after the bug is found","Broad enough to stay valid when the design changes"], correct:1, exp:"Verifiability requires specificity — vague results can't be judged consistently."},
       {q:"Preconditions in a test case describe...", opts:["The final pass/fail result","What must already be true before the test starts","The developer who wrote the code","The bug's severity"], correct:1, exp:"Preconditions define the required starting state."}
     ]
   },
@@ -322,8 +322,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"A test case should be marked 'Blocked' when...", opts:["It passed successfully","A dependency prevents execution entirely","The tester disagrees with the requirement","The developer hasn't reviewed it yet"], correct:1, exp:"'Blocked' means execution literally couldn't happen due to some external dependency."},
-      {q:"What's the correct process during execution?", opts:["Skip preconditions to save time","Follow the steps, then compare actual vs expected result before recording status","Mark everything 'Pass' unless it crashes","Guess the result without running it"], correct:1, exp:"A careful actual-vs-expected comparison is the core of execution."},
-      {q:"Why record results immediately after observing them?", opts:["It's required by law","Memory fades fast through a long test suite, risking inaccurate records","It saves disk space","It speeds up automation"], correct:1, exp:"Immediate recording avoids relying on fading memory later."}
+      {q:"What's the correct process during execution?", opts:["Record the status first, then fill in the actual result at the end of the day","Follow the steps, compare the results, then record","Mark everything 'Pass' unless it crashes","Guess the result without running it"], correct:1, exp:"A careful actual-vs-expected comparison is the core of execution."},
+      {q:"Why record results immediately after observing them?", opts:["It's required by law","Details fade from memory during a long run","The test tool deletes unsaved results when the session ends","It speeds up automation"], correct:1, exp:"Immediate recording avoids relying on fading memory later."}
     ]
   },
   {
@@ -349,7 +349,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Why do vague bug titles slow developers down?", opts:["They don't — titles don't matter","A clear title gives a rough idea of the issue before reading further","Titles are only for QA, never seen by developers","Vague titles are actually preferred"], correct:1, exp:"A specific title helps a developer triage and understand the issue faster."},
-      {q:"What's missing from a bug report that just says 'It doesn't work'?", opts:["Nothing — it's complete","Steps to reproduce, expected vs actual result, and specifics","The developer's name","The company logo"], correct:1, exp:"Without reproduction steps and expected/actual results, the report is unusable."},
+      {q:"What's missing from a bug report that just says 'It doesn't work'?", opts:["Nothing — it's complete","Steps, expected result and actual result","The developer's name","The root cause, and the line of code that needs to change"], correct:1, exp:"Without reproduction steps and expected/actual results, the report is unusable."},
       {q:"A good bug report's expected result should describe...", opts:["What the tester personally prefers","What the requirement/spec says should happen","The developer's opinion","Nothing — it's optional"], correct:1, exp:"Expected result should be grounded in the requirement or spec, not personal preference."}
     ]
   },
@@ -374,14 +374,14 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"What happens in the Retest state?", opts:["The bug is deleted","QA re-executes the original steps to confirm the fix works","The developer writes new code without testing","The bug is automatically closed"], correct:1, exp:"Retest is QA's independent confirmation that the fix actually resolves the issue."},
-      {q:"When should a bug move to 'Reopened'?", opts:["Whenever QA feels like it","When the retest shows the original issue still isn't fixed","Immediately after it's filed","Never — bugs can't be reopened"], correct:1, exp:"Reopened means the retest failed — the original problem persists."},
-      {q:"Why shouldn't a tester close a bug just because a developer says 'fixed'?", opts:["Developers are never trustworthy","QA needs to independently verify the fix through retesting before closing","It's faster to skip retesting","Closing bugs isn't QA's job"], correct:1, exp:"Independent verification via retest is a core QA responsibility before closing."}
+      {q:"When should a bug move to 'Reopened'?", opts:["When a similar bug is found in a different part of the product","When a retest shows the problem is still there","Immediately after it's filed","Never — bugs can't be reopened"], correct:1, exp:"Reopened means the retest failed — the original problem persists."},
+      {q:"Why shouldn't a tester close a bug just because a developer says 'fixed'?", opts:["Developers are never trustworthy","A fix is a claim until a retest confirms it","It's faster to skip retesting","Only the product owner is allowed to close a bug after the release"], correct:1, exp:"Independent verification via retest is a core QA responsibility before closing."}
     ]
   },
   {
     id:"c15", num:15, title:"Severity vs Priority", eyebrow:"Sector: Bug Tracking",
     badge:"Severity Sorter",
-    story:"The Handler deepens the topic from Case File 01. <b>\u201cYou've heard the definitions. Now let's see if you can actually classify bugs under pressure.\u201d</b>",
+    story:"The Handler deepens the topic from the introduction module. <b>\u201cYou've heard the definitions. Now let's see if you can actually classify bugs under pressure.\u201d</b>",
     objectives:["Classify severity (impact) and priority (urgency) independently","Recognize all four combinations of severity and priority","Avoid assuming they always move together"],
     explainHTML:`
       <p><strong>Severity</strong> measures how badly a bug damages the system. <strong>Priority</strong> measures how urgently it should be fixed. They're independent — a bug can be high on one and low on the other.</p>`,
@@ -460,8 +460,8 @@ const BOSS_STAGES = [
 ];
 
 return {
-  lead: "Your second assignment as a QA OPS recruit. This case file turns everything you learned in Case File 01 into a real, practical toolkit.",
-  brief: "by the end of this case file you'll be able to explain verification vs validation, static vs dynamic testing, the seven testing principles, analyze requirements and user stories, write real test scenarios and test cases, execute tests properly, and produce professional bug reports with correct severity and priority.",
+  lead: "Your second assignment as a QA OPS recruit. This module turns everything you learned in the introduction module into a real, practical toolkit.",
+  brief: "by the end of this module you'll be able to explain verification vs validation, static vs dynamic testing, the seven testing principles, analyze requirements and user stories, write real test scenarios and test cases, execute tests properly, and produce professional bug reports with correct severity and priority.",
   outcomes: ["16 hands-on chapters, each with a unique interactive exercise","Progressively realistic QA tasks, just like a real software company","A full Final Boss mission testing a real NimbusCart feature end-to-end"],
   chapters: CHAPTERS,
   final: { title: "The NimbusCart Registration Mission", stages: BOSS_STAGES,

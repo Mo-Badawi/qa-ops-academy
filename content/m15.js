@@ -1,12 +1,12 @@
-/* Case File 15. Content only: the engine lives in js/lesson.js and js/widgets.js. */
+/* m15. Content only: the engine lives in js/lesson.js and js/widgets.js. */
 QA.module("m15", function (h) {
 const CHAPTERS = [
   {
     id:"c1", num:1, title:"Introduction to AI in QA", eyebrow:"Sector: AI Foundations",
     badge:"AI-Assisted Recruit",
-    story:"The Handler opens Case File 15. <b>\u201cAI won't replace you, recruit. But a QA engineer who uses it well will out-produce one who doesn't. Learn to wield it responsibly.\u201d</b>",
+    story:"The Handler opens the AI module. <b>\u201cAI won't replace you, recruit. But a QA engineer who uses it well will out-produce one who doesn't. Learn to wield it responsibly.\u201d</b>",
     objectives:["Understand AI's role as a QA productivity tool","Recognize AI supports, not replaces, testing judgment","Preview how this module builds on every prior skill"],
-    explainHTML:`<p>Modern AI assistants can accelerate test case generation, draft automation code, suggest SQL queries, and summarize documentation — but they don't replace domain knowledge, critical thinking, or the verification discipline built across Case Files 01-14. Every AI-assisted output still needs a QA engineer's real judgment behind it.</p>`,
+    explainHTML:`<p>Modern AI assistants can accelerate test case generation, draft automation code, suggest SQL queries, and summarize documentation — but they don't replace domain knowledge, critical thinking, or the verification discipline built across the earlier modules. Every AI-assisted output still needs a QA engineer's real judgment behind it.</p>`,
     tip:"Treat AI output the same way you'd treat a claim from any teammate — useful, often correct, but always worth verifying before it ships.",
     mistake:"Treating AI-generated content as automatically correct simply because it sounds confident and well-formatted.",
     example:"An AI can draft ten API test ideas in seconds — but knowing which ones actually matter, and which are missing, still requires real QA expertise.",
@@ -20,7 +20,7 @@ const CHAPTERS = [
     quiz:[
       {q:"AI in QA work is best understood as...", opts:["A replacement for QA judgment","A productivity tool that still requires critical review of its output","Something QA engineers should avoid entirely","Only useful for documentation"], correct:1, exp:"AI accelerates work but doesn't replace verification discipline."},
       {q:"Why should AI-generated content be reviewed like any teammate's claim?", opts:["It shouldn't be reviewed at all","Confident-sounding output isn't the same as verified-correct output","AI is always wrong","Review only applies to human-written content"], correct:1, exp:"Confidence in tone doesn't guarantee correctness."},
-      {q:"This module builds most directly on...", opts:["Nothing from earlier case files","Every domain skill from Case Files 01-14, now accelerated by AI assistance","Only Case File 01","Only the capstone module"], correct:1, exp:"AI assistance amplifies existing QA skill, not a substitute for it."}
+      {q:"AI writes 20 test cases in a minute. What is still your job?", opts:["Typing them again, so that they are your own work","Deciding which ones are right and useful","Running all of them, because a tool wrote them","Asking the AI if it is sure about each of them"], correct:1, exp:"The speed is real, but so are the mistakes. Your knowledge of the product decides what stays."}
     ]
   },
   {
@@ -41,7 +41,7 @@ const CHAPTERS = [
         {label:"Your Verification", detail:"The essential final step: checking the output against real, known-correct information."}
       ]},
     quiz:[
-      {q:"An LLM generates text by...", opts:["Looking up facts in a verified database","Predicting the most statistically likely next words based on learned patterns","Running real code to check accuracy","Asking a human to verify each word"], correct:1, exp:"Prediction, not retrieval, is the core mechanism."},
+      {q:"An LLM generates text by...", opts:["Looking up facts in a verified database","Predicting likely next words","Running real code to check accuracy","Searching its training data for a page with the answer"], correct:1, exp:"Prediction, not retrieval, is the core mechanism."},
       {q:"Why can AI output be fluent and confident while still being wrong?", opts:["This is impossible","Fluency and factual accuracy are independent qualities in LLM-generated text","AI never generates fluent text","Wrong output is always obviously poorly written"], correct:1, exp:"Plausible-sounding text isn't the same as verified-correct text."},
       {q:"What's the essential final step after receiving any AI output?", opts:["Nothing further is needed","Verification against real, known-correct information","Immediately publishing it","Assuming it's correct if it sounds confident"], correct:1, exp:"Verification remains essential regardless of how fluent the output sounds."}
     ]
@@ -64,7 +64,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"AI is particularly strong at...", opts:["Verifying its own accuracy","Generating a fast first draft you then review and refine","Replacing the need for domain expertise","Guaranteeing correctness"], correct:1, exp:"Speed on drafts, not guaranteed correctness, is AI's core strength."},
-      {q:"Why is under-using AI out of excessive caution also a real cost?", opts:["It isn't a real cost","It misses genuine time savings on tasks AI is well-suited for","Caution is never appropriate","AI should always be avoided"], correct:1, exp:"Balanced, appropriate use captures real value without over-trusting output."},
+      {q:"Why is under-using AI out of excessive caution also a real cost?", opts:["You lose access, because unused accounts are removed","You lose time it could have saved","Caution is never appropriate","AI should always be avoided"], correct:1, exp:"Balanced, appropriate use captures real value without over-trusting output."},
       {q:"Asking AI to summarize long documentation still requires...", opts:["No further action","Spot-checking the summary for accuracy", "Rewriting the documentation from scratch","Ignoring the original source entirely"], correct:1, exp:"Summaries, like all AI output, need verification."}
     ]
   },
@@ -76,7 +76,7 @@ const CHAPTERS = [
     explainHTML:`<p>AI genuinely struggles with: knowledge of your specific, private codebase (it wasn't trained on it), verifying real runtime behavior (it can't actually execute your code), staying current on very recent library changes, and precise, guaranteed-correct technical claims about specific API methods or library versions.</p>`,
     tip:"Whenever AI makes a specific, checkable technical claim — an exact method name, a specific status code, a library version behavior — verify it against real, authoritative documentation before trusting it.",
     mistake:"Trusting an AI's specific claim about your own private codebase's behavior, when the AI was never trained on that codebase and has no actual access to it.",
-    example:"An AI can't know that NimbusCart's specific /api/auth/login route has particular rate-limiting behavior — that's real, private knowledge only your own testing (Case File 07) can confirm.",
+    example:"An AI can't know that NimbusCart's specific /api/auth/login route has particular rate-limiting behavior — that's real, private knowledge only your own testing (the API module) can confirm.",
     activity:{ type:"matching", instructions:"Click a limitation, then click its correct explanation.",
       pairs:[
         {term:"No knowledge of your private codebase", def:"AI wasn't trained on your specific, non-public code"},
@@ -86,7 +86,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Why can't AI reliably describe your specific private codebase's behavior?", opts:["It can, perfectly, every time","It was never trained on your specific, non-public code","This is a solved problem for all AI tools","Private code doesn't affect AI's knowledge"], correct:1, exp:"AI has no actual access to code it was never trained on."},
-      {q:"Why verify a specific, checkable AI claim (like an exact method name) before trusting it?", opts:["Verification is never necessary","Specific technical claims are exactly where hallucinated inaccuracies commonly occur","AI never makes specific claims","Only vague claims need checking"], correct:1, exp:"Precise, checkable claims are worth the quick verification effort."},
+      {q:"Why verify a specific, checkable AI claim (like an exact method name) before trusting it?", opts:["Verification is never necessary","Exact details are often invented","Exact details are left out unless you ask for them twice","Only vague claims need checking"], correct:1, exp:"Precise, checkable claims are worth the quick verification effort."},
       {q:"AI's inability to execute your code means it...", opts:["Can still fully verify runtime behavior","Cannot actually confirm a claim about real runtime behavior is true","Has no limitations at all","Only affects mobile testing"], correct:1, exp:"AI generates plausible text, not verified execution results."}
     ]
   },
@@ -100,7 +100,7 @@ const CHAPTERS = [
     mistake:"Assuming a hallucination would somehow 'sound uncertain' or be easy to spot by tone alone — hallucinations are stated with identical confidence to accurate information.",
     example:"Below is a real AI response about NimbusCart's login endpoint. One claim is a hallucination — spot it.",
     activity:{ type:"decision", instructions:"Read the AI response below and identify which claim is the hallucination.",
-      scenario:"AI response: \"NimbusCart's POST /api/auth/login endpoint accepts email and password, returns a 200 status with a JWT token on success, uses the header 'X-Auth-Token' to return the token, and returns 401 for invalid credentials.\" Based on Case File 07's real API (which returns the token in the JSON response body, not a custom header), which claim is the hallucination?",
+      scenario:"AI response: \"NimbusCart's POST /api/auth/login endpoint accepts email and password, returns a 200 status with a JWT token on success, uses the header 'X-Auth-Token' to return the token, and returns 401 for invalid credentials.\" Based on the API module's real API (which returns the token in the JSON response body, not a custom header), which claim is the hallucination?",
       options:[
         {label:"\"Returns a 200 status with a JWT token on success\"", correct:false, feedback:"This is accurate — login does return 200 with a token on success."},
         {label:"\"Uses the header 'X-Auth-Token' to return the token\"", correct:true, feedback:"Correct — this is the hallucination. NimbusCart's real login response returns the token in the JSON response body, not a custom X-Auth-Token header."},
@@ -108,7 +108,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"An AI hallucination is best defined as...", opts:["A visual glitch in the AI's interface","Plausible-sounding but factually incorrect generated information","A crash in the AI system","Slow response time"], correct:1, exp:"Hallucinations are confidently-stated falsehoods, not technical glitches."},
-      {q:"Why are hallucinations especially dangerous in professional use?", opts:["They're always obviously wrong","They're delivered with the same confident tone as accurate information", "They never occur in practice","They only affect casual conversations"], correct:1, exp:"Tone provides no reliable signal distinguishing hallucinated from accurate content."},
+      {q:"Why are hallucinations especially dangerous in professional use?", opts:["They're always obviously wrong","They sound as confident as the truth", "They appear only in answers that are longer than one page","They only affect casual conversations"], correct:1, exp:"Tone provides no reliable signal distinguishing hallucinated from accurate content."},
       {q:"The safest defense against hallucinations is...", opts:["Trusting AI output that sounds confident","Verifying specific, checkable claims against real, authoritative sources","Avoiding AI entirely","Assuming longer responses are more accurate"], correct:1, exp:"Direct verification remains the reliable defense."}
     ]
   },
@@ -129,7 +129,7 @@ const CHAPTERS = [
         {label:"\"Tell me about testing.\"", correct:false, feedback:"Far too broad — this invites a generic overview, not an actionable test asset."}
       ]},
     quiz:[
-      {q:"Effective prompts typically include...", opts:["As few words as possible","Clear context, a specific task, and a desired output format","Only the task, never context","Random unrelated details"], correct:1, exp:"These three elements drive genuinely useful, specific output."},
+      {q:"Effective prompts typically include...", opts:["A polite greeting and a promise that the answer will be checked","Context, a clear task and an output format","Only the task, never context","Random unrelated details"], correct:1, exp:"These three elements drive genuinely useful, specific output."},
       {q:"Why does a vague prompt produce a vague response?", opts:["It doesn't — vague prompts always produce great responses","The AI has no specific signal to guide toward a specific, useful answer","Vague prompts are actually preferred","This is unrelated to prompt quality"], correct:1, exp:"Specificity in, specificity out is the core prompt engineering principle."},
       {q:"Prompt engineering is best understood as...", opts:["An unlearnable, purely intuitive skill","A real, learnable skill with identifiable, improvable techniques","Irrelevant to getting useful AI output","Only relevant for developers, not QA"], correct:1, exp:"This module treats prompting as a concrete, practiceable professional skill."}
     ]
@@ -142,7 +142,7 @@ const CHAPTERS = [
     explainHTML:`<p>This lab's AI is a <strong>simulated</strong> assistant — its response quality depends on rule-based pattern matching against your real prompt, not a live model call (a standalone file has no safe way to call a real AI API). But the underlying lesson is completely real: specific, well-structured prompts produce more useful results.</p>`,
     tip:"If your first response comes back generic, that's the lab working as intended — revise your prompt to add the missing context, scope, or format, exactly like you'd do with a real AI tool.",
     mistake:"Accepting a generic first response instead of treating it as feedback to revise and strengthen your prompt.",
-    example:"NimbusCart's login flow is a great real prompt target — you already know its real behavior from Case File 07, so you can judge the response's accuracy directly.",
+    example:"NimbusCart's login flow is a great real prompt target — you already know its real behavior from the API module, so you can judge the response's accuracy directly.",
     activity:{ type:"promptlab", instructions:"Write a well-structured prompt asking for login test cases, including context, scope, and format.",
       task:"Ask for login test cases for NimbusCart's login form — include specific scope (e.g. valid/invalid cases) and a requested format (e.g. steps + expected result).",
       placeholder:"Write your prompt here...",
@@ -153,9 +153,9 @@ const CHAPTERS = [
       hint:"Include: what you're testing (login), the scope (valid/invalid/edge cases), and the format you want (steps + expected result)."
     },
     quiz:[
-      {q:"Why is this lab's AI described as 'simulated'?", opts:["It's actually a live model call","A standalone downloaded HTML file has no safe way to call a real AI API, so responses are rule-based on prompt quality signals", "Simulation is always preferred over real AI","This module never uses AI concepts at all"], correct:1, exp:"This is stated plainly, matching the course's honesty pattern for other simulated components."},
-      {q:"A generic first response from this lab should be treated as...", opts:["A final, unchangeable result","Feedback — a signal to revise the prompt with more context, scope, or format guidance","Proof the lab is broken","A reason to stop trying"], correct:1, exp:"Iterative refinement is the whole point of the exercise."},
-      {q:"Why is NimbusCart's login flow a good target for this exercise?", opts:["It has no real behavior to check against","You already know its real behavior from Case File 07, so you can judge the response's accuracy directly","Login is never tested in QA","It's unrelated to prompting"], correct:1, exp:"Prior real knowledge lets you evaluate the response meaningfully."}
+      {q:"You ask an AI tool about your own product. What can it not know by itself?", opts:["How to write a test case in a table with columns","How your product really behaves", "What the words \"boundary value analysis\" mean","Which fields a bug report normally contains"], correct:1, exp:"It knows general patterns. The rules of your product have to come from you, in the prompt."},
+      {q:"A generic first response from this lab should be treated as...", opts:["A final, unchangeable result","A sign that the prompt needs more detail","A sign that the tool cannot help with this kind of task","A reason to stop trying"], correct:1, exp:"Iterative refinement is the whole point of the exercise."},
+      {q:"Why start practising with a feature you know well?", opts:["The AI has seen the feature before and answers faster","You can tell when the answer is wrong","A known feature needs no context in the prompt","The answer can be used without anyone reading it"], correct:1, exp:"If you cannot judge the answer, you cannot learn from it. Start where you can."}
     ]
   },
   {
@@ -175,9 +175,9 @@ const CHAPTERS = [
         {label:"Give up on AI assistance for bug reports entirely", correct:false, feedback:"Incorrect — this abandons real, achievable value rather than adjusting the prompting technique."}
       ]},
     quiz:[
-      {q:"Few-shot prompting means...", opts:["Asking very short questions only","Including one or more examples of the desired output directly in the prompt","Never providing any context","Only usable for code generation"], correct:1, exp:"Concrete examples, not just descriptions, define few-shot prompting."},
+      {q:"Few-shot prompting means...", opts:["Asking very short questions only","Showing examples of the output you want","Asking the same question several times and comparing","Only usable for code generation"], correct:1, exp:"Concrete examples, not just descriptions, define few-shot prompting."},
       {q:"Zero-shot prompting differs from few-shot because it...", opts:["Always produces better results","Relies only on description, without providing a concrete example","Is identical to few-shot","Only applies to test case generation"], correct:1, exp:"The presence or absence of examples is the key distinction."},
-      {q:"When is few-shot prompting especially useful?", opts:["Never","When you need a very specific, consistent output structure that description alone isn't reliably producing","Only for casual conversation","Only when the AI refuses to respond"], correct:1, exp:"Format consistency is few-shot's core strength."}
+      {q:"When is few-shot prompting especially useful?", opts:["When the question is so simple that one word would answer it","When the output must follow an exact structure","Only for casual conversation","Only when the AI refuses to respond"], correct:1, exp:"Format consistency is few-shot's core strength."}
     ]
   },
   {
@@ -210,7 +210,7 @@ const CHAPTERS = [
     explainHTML:`<p><strong>Role prompting</strong> means asking the AI to respond as if it were a specific kind of expert — \"You are a senior API test engineer...\" — which tends to shape the depth, vocabulary, and focus of the response toward that persona's genuine priorities.</p>`,
     tip:"Combine role prompting with a specific task for the strongest effect — 'You are a senior security-focused QA engineer, reviewing this login endpoint for common OWASP risks' does more work than either the role or the task alone.",
     mistake:"Assigning a role without also giving a specific task, resulting in a response that has the right tone but is still too generic to be immediately useful.",
-    example:"Case File 12's whole security testing mindset can be evoked with a role prompt asking AI to think like a security-focused QA reviewer.",
+    example:"The security module's whole security testing mindset can be evoked with a role prompt asking AI to think like a security-focused QA reviewer.",
     activity:{ type:"promptlab", instructions:"Write a role-based prompt asking AI to generate API test ideas as a specific expert persona.",
       task:"Assign AI a specific QA role (e.g. \"senior API test engineer\") and ask for API test ideas for NimbusCart's product search endpoint.",
       placeholder:"Write your role-based prompt here...",
@@ -223,19 +223,19 @@ const CHAPTERS = [
     quiz:[
       {q:"Role prompting means...", opts:["Asking the AI to respond as a specific kind of expert persona","Refusing to give the AI any context","Only usable for creative writing","Identical to few-shot prompting"], correct:0, exp:"Role prompting assigns the AI a specific expert persona to shape the tone and focus of its response."},
       {q:"Combining a role with a specific task tends to produce...", opts:["A worse result than either alone","A more focused, appropriately-detailed response than either alone","Identical results to no context at all","Only relevant for security testing"], correct:1, exp:"Role plus specific task together provide the strongest signal."},
-      {q:"An example of effective role prompting for QA is...", opts:["\"Tell me about testing\"","\"You are a senior security-focused QA engineer, reviewing this login endpoint for OWASP risks\"","\"Write code\"","\"What is an API?\""], correct:1, exp:"This combines a specific expert persona with a specific, focused task."}
+      {q:"An example of effective role prompting for QA is...", opts:["\"Tell me about testing\"","\"You are a security tester. Review this login endpoint.\"","\"You are the best assistant in the world. Tell me everything about testing.\"","\"What is an API?\""], correct:1, exp:"This combines a specific expert persona with a specific, focused task."}
     ]
   },
   {
     id:"c11", num:11, title:"AI Prompt Lab — Requirement Analysis with AI", eyebrow:"Sector: Real Prompt Lab",
     badge:"AI-Assisted Analyst",
-    story:"The Handler: <b>\u201cRemember the gift-wrap fee ambiguity from Case File 14? Let's see if AI assistance can help surface that kind of gap faster.\u201d</b>",
+    story:"The Handler: <b>\u201cRemember the gift-wrap fee ambiguity from the internship module? Let's see if AI assistance can help surface that kind of gap faster.\u201d</b>",
     objectives:["Use AI to assist with requirement ambiguity detection","Apply this to a real, previously-encountered requirement","Practice combining AI speed with human domain judgment"],
-    explainHTML:`<p>AI can help surface potential ambiguities in a requirement quickly — but recognizing which ones are actually significant (like Case File 14's gift-wrap fee edge case) still requires real QA judgment about the specific system and business context.</p>`,
+    explainHTML:`<p>AI can help surface potential ambiguities in a requirement quickly — but recognizing which ones are actually significant (like the internship module's gift-wrap fee edge case) still requires real QA judgment about the specific system and business context.</p>`,
     tip:"Ask AI to list potential ambiguities or edge cases in a requirement as a fast first pass, then apply your own judgment about which ones actually matter for this specific system.",
     mistake:"Treating every ambiguity AI surfaces as equally important, without applying real judgment about which ones carry genuine business or technical risk.",
-    example:"This directly revisits Case File 14's gift-wrap fee requirement — a great real example for practicing AI-assisted requirement analysis.",
-    activity:{ type:"promptlab", instructions:"Write a prompt asking AI to identify potential ambiguities in the gift-wrap fee requirement from Case File 14.",
+    example:"This directly revisits the internship module's gift-wrap fee requirement — a great real example for practicing AI-assisted requirement analysis.",
+    activity:{ type:"promptlab", instructions:"Write a prompt asking AI to identify potential ambiguities in the gift-wrap fee requirement from the internship module.",
       task:"Ask AI to analyze this requirement for ambiguity: 'Customers pick a wrap style at checkout, one flat fee, applies to the whole order.' Request specific edge cases.",
       placeholder:"Write your requirement analysis prompt here...",
       requiredKeywords:["ambiguous","requirement","edge case"],
@@ -245,9 +245,9 @@ const CHAPTERS = [
       hint:"Ask specifically for ambiguities or edge cases, not just a general summary of the requirement."
     },
     quiz:[
-      {q:"AI-assisted requirement analysis is most valuable for...", opts:["Replacing human judgment about which issues matter","Quickly surfacing a first-pass list of potential ambiguities to then evaluate with real judgment","Guaranteeing all real ambiguities are found","Skipping requirement analysis entirely"], correct:1, exp:"Speed on the first pass, human judgment on what actually matters."},
-      {q:"Why not treat every AI-surfaced ambiguity as equally important?", opts:["All ambiguities are always equally important","Real judgment about actual business/technical risk still determines what genuinely matters","AI never surfaces false positives","This is irrelevant to requirement analysis"], correct:1, exp:"AI generates candidates; human judgment prioritizes them."},
-      {q:"This chapter revisits which earlier case file's example?", opts:["Case File 07","Case File 14's gift-wrap fee requirement","Case File 03 only","No earlier case file"], correct:1, exp:"The gift-wrap requirement from the capstone is reused here for continuity."}
+      {q:"AI-assisted requirement analysis is most valuable for...", opts:["Replacing human judgment about which issues matter","A first list of possible gaps to judge","Guaranteeing all real ambiguities are found","A final list of gaps, so that no review meeting is needed"], correct:1, exp:"Speed on the first pass, human judgment on what actually matters."},
+      {q:"Why not treat every AI-surfaced ambiguity as equally important?", opts:["All ambiguities are always equally important","Risk decides which ones matter","The order in the answer already shows which ones matter most","This is irrelevant to requirement analysis"], correct:1, exp:"AI generates candidates; human judgment prioritizes them."},
+      {q:"A requirement says \"orders can be gift-wrapped\". Which question should AI help you find?", opts:["Which programming language is used for the order page?","Is wrapping refunded when an order is returned?","How many developers will work on the new feature?","Who had the idea for the feature, and in which meeting?"], correct:1, exp:"Good questions look for cases the text forgot: returns, several items, free orders, limits."}
     ]
   },
   {
@@ -255,10 +255,10 @@ const CHAPTERS = [
     badge:"Scenario Generator",
     story:"The Handler: <b>\u201cScenarios first, detailed cases later. Practice the right level of abstraction.\u201d</b>",
     objectives:["Use AI to generate high-level test scenarios, not detailed cases yet","Understand the distinction between scenarios and test cases","Apply appropriate scope to the prompt"],
-    explainHTML:`<p><strong>Test scenarios</strong> are high-level 'what to test' statements (\"verify checkout with an expired coupon\"), distinct from detailed step-by-step test cases (Case File 03's distinction). Asking AI for scenarios first, before diving into detailed cases, keeps the initial pass appropriately broad.</p>`,
+    explainHTML:`<p><strong>Test scenarios</strong> are high-level 'what to test' statements (\"verify checkout with an expired coupon\"), distinct from detailed step-by-step test cases (the test design module's distinction). Asking AI for scenarios first, before diving into detailed cases, keeps the initial pass appropriately broad.</p>`,
     tip:"If AI responds with overly detailed step-by-step cases when you asked for scenarios, that's a sign to clarify the abstraction level explicitly in your prompt.",
     mistake:"Asking for 'test scenarios' but actually wanting detailed test cases (or vice versa), leading to a response at the wrong level of detail for your current planning stage.",
-    example:"This directly reuses Case File 03's scenario-vs-case distinction, now applied to AI-assisted planning.",
+    example:"This directly reuses the test design module's scenario-vs-case distinction, now applied to AI-assisted planning.",
     activity:{ type:"promptlab", instructions:"Write a prompt asking for high-level test scenarios (not detailed cases) for NimbusCart's checkout flow.",
       task:"Ask for test scenarios (not detailed test cases) covering NimbusCart's checkout flow, including edge cases.",
       placeholder:"Write your scenario-generation prompt here...",
@@ -269,9 +269,9 @@ const CHAPTERS = [
       hint:"Ask specifically for high-level scenarios, not detailed step-by-step cases — that distinction matters for the response's scope."
     },
     quiz:[
-      {q:"Test scenarios differ from test cases because they're...", opts:["Identical concepts","High-level 'what to test' statements, not detailed step-by-step procedures","Only used for API testing","Less important than test cases"], correct:1, exp:"This is Case File 03's foundational scenario-vs-case distinction."},
-      {q:"Why specify 'scenarios, not detailed cases' explicitly in your prompt?", opts:["It doesn't matter which you ask for","Without this clarification, the response may land at the wrong level of detail for your current planning stage","Detailed cases are always what you want","Scenarios and cases always look identical"], correct:1, exp:"Explicit scope guidance keeps the response at the right abstraction level."},
-      {q:"This chapter connects most directly to...", opts:["Case File 11 (Performance)","Case File 03's test design and documentation lessons","Case File 06 (Git)","Case File 10 (Mobile)"], correct:1, exp:"Scenario/case distinction was established in Case File 03."}
+      {q:"Test scenarios differ from test cases because they're...", opts:["Longer documents that list each step together with its test data","Short statements of what to test","Only used for API testing","Less important than test cases"], correct:1, exp:"This is the test design module's foundational scenario-vs-case distinction."},
+      {q:"Why specify 'scenarios, not detailed cases' explicitly in your prompt?", opts:["The tool gives shorter answers to prompts that mention scenarios","You get the level of detail you need now","Detailed cases are always what you want","Scenarios and cases always look identical"], correct:1, exp:"Explicit scope guidance keeps the response at the right abstraction level."},
+      {q:"AI returns 30 scenarios for a login form. What do you do next?", opts:["Turn all 30 into detailed cases in the order they came","Remove duplicates and rank them by risk","Ask for 30 more, because a larger list covers more","Send the list to the developers as the finished test plan"], correct:1, exp:"Volume is not coverage. Keep the scenarios that could reveal a real problem and add the ones that are missing."}
     ]
   },
   {
@@ -279,10 +279,10 @@ const CHAPTERS = [
     badge:"Test Case Generator",
     story:"The Handler: <b>\u201cNow go one level deeper — real steps, real expected results.\u201d</b>",
     objectives:["Use AI to generate detailed, step-by-step test cases","Request the specific format your team actually uses","Verify AI-generated cases against real, known system behavior"],
-    explainHTML:`<p>Once scenarios are identified, detailed test cases need real steps and specific expected results — exactly the format from Case File 03. AI can draft this structure quickly, but the specific expected results still need verification against real system behavior.</p>`,
+    explainHTML:`<p>Once scenarios are identified, detailed test cases need real steps and specific expected results — exactly the format from the test design module. AI can draft this structure quickly, but the specific expected results still need verification against real system behavior.</p>`,
     tip:"When AI generates expected results for a system you can actually test (like NimbusCart), verify at least the most important ones against the real, live behavior — don't just trust the draft.",
     mistake:"Accepting AI-generated expected results without verifying them against the real system's actual behavior, especially for specific status codes or messages.",
-    example:"Case File 07 already taught you NimbusCart's real login behavior — perfect for checking whether AI's drafted expected results are actually accurate.",
+    example:"The API module already taught you NimbusCart's real login behavior — perfect for checking whether AI's drafted expected results are actually accurate.",
     activity:{ type:"promptlab", instructions:"Write a prompt asking for a detailed test case with steps and expected results.",
       task:"Ask for one detailed test case (with numbered steps and specific expected results) for testing an expired coupon at checkout.",
       placeholder:"Write your detailed test case prompt here...",
@@ -293,20 +293,20 @@ const CHAPTERS = [
       hint:"Request numbered steps AND specific expected results for each meaningful step, not just a one-line description."
     },
     quiz:[
-      {q:"A detailed test case, unlike a scenario, should include...", opts:["Only a one-line summary","Numbered steps and specific expected results","No expected results at all","Only the test's title"], correct:1, exp:"This is the structured detail level Case File 03 established."},
+      {q:"A detailed test case, unlike a scenario, should include...", opts:["Only a one-line summary","Numbered steps and specific expected results","No expected results at all","Only the test's title"], correct:1, exp:"This is the structured detail level the test design module established."},
       {q:"Why verify AI-generated expected results against real system behavior when possible?", opts:["It's unnecessary","AI-drafted expected results are a starting point, not guaranteed-accurate without verification","AI always knows your system's exact behavior","Verification only applies to automation, not manual cases"], correct:1, exp:"This connects to the whole module's core verification theme."},
-      {q:"Case File 07 is relevant here because...", opts:["It's unrelated","It taught you NimbusCart's real behavior, letting you check whether AI's draft is actually accurate","It covered only mobile testing","It has nothing to do with test cases"], correct:1, exp:"Prior real knowledge enables meaningful verification of AI output."}
+      {q:"AI writes \"expect status 400\" for a wrong password. How do you check that?", opts:["Ask the AI whether it is certain about the status code","Send the request and read the specification","Accept it, because 400 is the usual code for an error","Change the API so that it returns what the test expects"], correct:1, exp:"Expected results come from the product and its specification. Many APIs answer a wrong password with 401."}
     ]
   },
   {
     id:"c14", num:14, title:"AI Prompt Lab — API Tests &amp; SQL Queries", eyebrow:"Sector: Real Prompt Lab",
     badge:"AI-Assisted API/SQL Analyst",
     story:"The Handler: <b>\u201cAI-generated queries and API ideas are fast to get, but a wrong SQL query run against a real database can do real damage. Extra care here.\u201d</b>",
-    objectives:["Use AI to draft API test ideas and SQL validation queries","Apply extra scrutiny to AI-generated SQL specifically","Connect to Case File 07 and 08's real verification skills"],
-    explainHTML:`<p>AI can quickly draft plausible SQL queries and API test ideas — but SQL especially deserves extra scrutiny before running it against any real database, since an incorrect query (especially a mutating one) can cause real damage. Case File 08's safe, isolated SQL Lab habit remains essential here.</p>`,
+    objectives:["Use AI to draft API test ideas and SQL validation queries","Apply extra scrutiny to AI-generated SQL specifically","Connect to the API and SQL modules' real verification skills"],
+    explainHTML:`<p>AI can quickly draft plausible SQL queries and API test ideas — but SQL especially deserves extra scrutiny before running it against any real database, since an incorrect query (especially a mutating one) can cause real damage. The SQL module's safe, isolated SQL Lab habit remains essential here.</p>`,
     tip:"Always review an AI-generated SQL query's WHERE clause carefully before running it — a missing or wrong condition is exactly the kind of subtle error that's easy to miss and costly to run.",
     mistake:"Running an AI-generated SQL query directly against a real, non-isolated database without first reviewing exactly what it does.",
-    example:"This directly reuses Case File 08's real, isolated SQL Lab habits — exactly where you'd verify an AI-suggested query safely.",
+    example:"This directly reuses the SQL module's real, isolated SQL Lab habits — exactly where you'd verify an AI-suggested query safely.",
     activity:{ type:"promptlab", instructions:"Write a prompt asking for both an API test idea and a SQL validation query for verifying a completed order.",
       task:"Ask AI for an API test checking order creation, plus a SQL query to verify the order actually exists in the database.",
       placeholder:"Write your combined API + SQL prompt here...",
@@ -318,31 +318,31 @@ const CHAPTERS = [
     },
     quiz:[
       {q:"Why does AI-generated SQL deserve extra scrutiny specifically?", opts:["SQL never needs review","An incorrect query, especially a mutating one, can cause real damage to a real database","SQL is always safe to run without review","This applies equally to every kind of AI output with no special case"], correct:1, exp:"The potential for real data damage makes SQL a higher-stakes category to review carefully."},
-      {q:"Where should an AI-suggested SQL query be tested first?", opts:["Directly in production","In an isolated lab/test database first, exactly like Case File 08's approach","Nowhere — never test AI-suggested queries","Only in a code review comment"], correct:1, exp:"Isolated testing avoids real risk while still verifying correctness."},
-      {q:"This chapter draws on which two earlier case files?", opts:["Case Files 01 and 02","Case Files 07 (API) and 08 (SQL)","Case Files 10 and 11","No earlier case files"], correct:1, exp:"Both API and SQL verification skills are directly reused here."}
+      {q:"Where should an AI-suggested SQL query be tested first?", opts:["On production, with a LIMIT so that few rows are affected","On a separate test database","Nowhere — never test AI-suggested queries","Only in a code review comment"], correct:1, exp:"Isolated testing avoids real risk while still verifying correctness."},
+      {q:"AI suggests DELETE FROM orders WHERE status = 'test'. What do you run first?", opts:["The same DELETE inside a script, so it can be repeated","A SELECT with the same condition","The DELETE on production, in the evening when it is quiet","A backup of the AI conversation, to know who suggested it"], correct:1, exp:"The SELECT shows exactly which rows would disappear, before anything is lost."}
     ]
   },
   {
     id:"c15", num:15, title:"AI Prompt Lab — Selenium &amp; Appium Code", eyebrow:"Sector: Real Prompt Lab",
     badge:"AI-Assisted Automation Reviewer",
     story:"The Handler: <b>\u201cAI-generated automation code looks convincing. Convincing isn't the same as correct — review it like you would a teammate's pull request.\u201d</b>",
-    objectives:["Use AI to draft Selenium/Appium code structure","Apply Case File 09/10's code review discipline to AI-generated code","Recognize common AI code-generation pitfalls"],
+    objectives:["Use AI to draft Selenium/Appium code structure","Apply the Selenium and mobile modules' code review discipline to AI-generated code","Recognize common AI code-generation pitfalls"],
     explainHTML:`<p>AI can quickly draft Page Object Model structure, locators, and test method skeletons — but AI-generated automation code commonly contains subtle issues: outdated API syntax, missing waits (Thread.sleep instead of explicit waits), or locators that look plausible but don't match your actual application.</p>`,
-    tip:"Review AI-generated automation code with the exact same rigor as a human teammate's pull request — check for the same known pitfalls (Thread.sleep, brittle locators) from Case Files 09 and 10.",
-    mistake:"Copy-pasting AI-generated Selenium/Appium code directly into a real framework without reviewing it for exactly the kind of issues Case Files 09 and 10 already taught you to watch for.",
-    example:"Case File 09's real automation framework used explicit waits throughout — exactly the pattern to check for when reviewing AI-generated test code.",
+    tip:"Review AI-generated automation code with the exact same rigor as a human teammate's pull request — check for the same known pitfalls (Thread.sleep, brittle locators) from the Selenium and mobile modules.",
+    mistake:"Copy-pasting AI-generated Selenium/Appium code directly into a real framework without reviewing it for exactly the kind of issues the Selenium and mobile modules already taught you to watch for.",
+    example:"The Selenium module's real automation framework used explicit waits throughout — exactly the pattern to check for when reviewing AI-generated test code.",
     activity:{ type:"promptlab", instructions:"Write a prompt asking for a Selenium Page Object method, specifying explicit waits are required.",
       task:"Ask AI to generate a Page Object method for clicking NimbusCart's login button, explicitly requiring an explicit wait, not Thread.sleep.",
       placeholder:"Write your automation code-generation prompt here...",
       requiredKeywords:["explicit wait","selenium","login"],
       minLength:35,
       weakResponse:"public void clickLogin() {\n    Thread.sleep(2000);\n    driver.findElement(By.id(\"login-btn\")).click();\n}",
-      strongResponse:"public void clickLogin() {\n    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\n    wait.until(ExpectedConditions.elementToBeClickable(By.id(\"login-btn\"))).click();\n}\n\nNote: uses an explicit wait instead of Thread.sleep, matching Case File 09's real framework pattern. Always verify the locator (By.id(\"login-btn\")) actually matches your application before use.",
+      strongResponse:"public void clickLogin() {\n    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\n    wait.until(ExpectedConditions.elementToBeClickable(By.id(\"login-btn\"))).click();\n}\n\nNote: uses an explicit wait instead of Thread.sleep, matching the Selenium module's real framework pattern. Always verify the locator (By.id(\"login-btn\")) actually matches your application before use.",
       hint:"Explicitly require 'explicit wait, not Thread.sleep' in your prompt — otherwise AI may default to the weaker pattern."
     },
     quiz:[
-      {q:"A common AI code-generation pitfall in Selenium tests is...", opts:["Always using explicit waits by default","Defaulting to Thread.sleep() instead of explicit waits unless specifically told otherwise","Never including locators","Perfect accuracy every time"], correct:1, exp:"This exact pitfall connects to Case File 09's waits lesson."},
-      {q:"Why review AI-generated automation code with the same rigor as a teammate's pull request?", opts:["It's unnecessary since AI code is always correct","The same known pitfalls (bad waits, brittle locators) can appear in AI-generated code too","AI code never needs review","Only human-written code needs review"], correct:1, exp:"The same review discipline applies regardless of who/what wrote the code."},
+      {q:"A common AI code-generation pitfall in Selenium tests is...", opts:["Always using explicit waits by default","Using Thread.sleep() to wait","Waiting for a condition before each click on the page","Perfect accuracy every time"], correct:1, exp:"This exact pitfall connects to the Selenium module's waits lesson."},
+      {q:"Why review AI-generated automation code with the same rigor as a teammate's pull request?", opts:["It's unnecessary since AI code is always correct","It can contain the same mistakes","It is usually written in an older version of the language","Only human-written code needs review"], correct:1, exp:"The same review discipline applies regardless of who/what wrote the code."},
       {q:"Even syntactically correct AI-generated locators still need...", opts:["No further verification","Verification that they actually match your real application's current elements","Nothing — syntax correctness guarantees they work","Only verification if the code doesn't compile"], correct:1, exp:"Syntax validity doesn't guarantee the locator targets the right real element."}
     ]
   },
@@ -350,7 +350,7 @@ const CHAPTERS = [
     id:"c16", num:16, title:"Debugging &amp; Reviewing AI-Generated Code", eyebrow:"Sector: Review Practice",
     badge:"AI Code Reviewer",
     story:"The Handler: <b>\u201cHere's a real AI-generated snippet with a real bug hiding in it. Find it before it ships.\u201d</b>",
-    objectives:["Apply systematic code review to AI-generated automation code","Spot a realistic, subtle AI-generated bug","Practice the debugging discipline from Case File 09"],
+    objectives:["Apply systematic code review to AI-generated automation code","Spot a realistic, subtle AI-generated bug","Practice the debugging discipline from the Selenium module"],
     explainHTML:`<p>AI-generated code needs the same debugging discipline as any code — read it carefully, don't assume correctness, and check each line against what it's actually supposed to do.</p>
     <div class="example-box"><span class="tag">AI-generated snippet under review</span><code style="display:block; white-space:pre; font-size:13px; margin-top:6px;">public void addToCart(String productId) {
     driver.findElement(By.cssSelector(".add-to-cart-btn")).click();
@@ -367,31 +367,31 @@ const CHAPTERS = [
         {label:"This is fine as long as the code compiles without errors", correct:false, feedback:"Incorrect — compiling successfully only confirms syntax validity, not correct logical behavior."}
       ]},
     quiz:[
-      {q:"The bug in this chapter's example snippet is that it...", opts:["Doesn't compile","Ignores its own productId parameter, always clicking the first matching button instead", "Uses too many explicit waits","Has a typo in the method name"], correct:1, exp:"The parameter is declared but never actually used to target the right element."},
+      {q:"The bug in this chapter's example snippet is that it...", opts:["Clicks the right button but does not wait for the cart","Always clicks the first matching button", "Uses too many explicit waits","Has a typo in the method name"], correct:1, exp:"The parameter is declared but never actually used to target the right element."},
       {q:"Why is 'it compiles successfully' insufficient proof of correctness?", opts:["It's actually sufficient proof","Compiling only confirms syntax validity, not correct logical behavior","Compilation errors are the only kind of bug that matters","This is irrelevant to code review"], correct:1, exp:"Logical bugs can exist in perfectly compilable code."},
-      {q:"This chapter's review discipline connects most directly to...", opts:["Case File 05 (Agile)","Case File 09's debugging and code review lessons","Case File 02 (Manual Testing)","No earlier case file"], correct:1, exp:"The same systematic review approach from Case File 09 applies here."}
+      {q:"AI-written code passes its test. What should a reviewer still ask?", opts:["Was the code written by the newest version of the model?","Would the test fail if the code were wrong?","Is the code longer than what a person would write?","Did the AI also write a comment for each line of the code?"], correct:1, exp:"A test that cannot fail proves nothing. Break the code on purpose and watch the test turn red."}
     ]
   },
   {
     id:"c17", num:17, title:"Improving AI-Generated Bug Reports &amp; Documentation", eyebrow:"Sector: Review Practice",
     badge:"AI Content Improver",
     story:"The Handler: <b>\u201cAI can draft a bug report fast. Whether it's actually GOOD is a separate question — one only you can answer.\u201d</b>",
-    objectives:["Evaluate AI-generated bug report quality against Case File 04's standards","Identify what's missing from a weak AI draft","Select the strongest improved version"],
-    explainHTML:`<p>An AI-generated bug report draft might be well-formatted but still miss real substance — vague steps, no expected-vs-actual distinction, no severity/priority. Case File 04's bug reporting standards apply exactly the same way to AI-assisted drafts as to any other report.</p>`,
+    objectives:["Evaluate AI-generated bug report quality against the bug reporting module's standards","Identify what's missing from a weak AI draft","Select the strongest improved version"],
+    explainHTML:`<p>An AI-generated bug report draft might be well-formatted but still miss real substance — vague steps, no expected-vs-actual distinction, no severity/priority. The bug reporting module's standards apply exactly the same way to AI-assisted drafts as to any other report.</p>`,
     tip:"Run any AI-generated bug report through the same checklist you'd use for a human-written one — clear steps, expected vs actual, severity, priority — AI drafts aren't exempt from these standards.",
     mistake:"Accepting an AI-generated bug report's polished formatting as a substitute for actually checking whether the real substance (clear steps, expected vs actual) is present.",
-    example:"This directly reuses Case File 04's bug reporting quality standards, now applied to evaluating an AI-assisted first draft.",
+    example:"This directly reuses the bug reporting module's quality standards, now applied to evaluating an AI-assisted first draft.",
     activity:{ type:"decision", instructions:"Decide which version of this AI-assisted bug report is actually ready to submit.",
-      scenario:"Comparing three AI-drafted versions of the same bug report, which one meets Case File 04's real quality standard?",
+      scenario:"Comparing three AI-drafted versions of the same bug report, which one meets the bug reporting module's real quality standard?",
       options:[
         {label:"\"Checkout is broken sometimes. Please fix.\"", correct:false, feedback:"No real steps, no expected vs actual, no severity/priority — not close to submission-ready despite being brief."},
-        {label:"\"Steps: 1) Add item to cart 2) Apply expired coupon 3) Click checkout. Expected: error message shown, discount not applied. Actual: discount is incorrectly applied despite the coupon being expired. Severity: Medium (incorrect pricing, not a crash). Priority: High (affects real revenue).\"", correct:true, feedback:"Correct — clear steps, explicit expected vs actual, and defensible severity/priority — this meets Case File 04's real standard."},
+        {label:"\"Steps: 1) Add item to cart 2) Apply expired coupon 3) Click checkout. Expected: error message shown, discount not applied. Actual: discount is incorrectly applied despite the coupon being expired. Severity: Medium (incorrect pricing, not a crash). Priority: High (affects real revenue).\"", correct:true, feedback:"Correct — clear steps, explicit expected vs actual, and defensible severity/priority — this meets the bug reporting module's real standard."},
         {label:"\"This is definitely a critical, must-fix-immediately bug that will destroy the company.\"", correct:false, feedback:"Overly dramatic with no actual steps, evidence, or defensible severity reasoning — not a professional, submission-ready report."}
       ]},
     quiz:[
-      {q:"An AI-generated bug report should be evaluated against...", opts:["No particular standard, since AI drafted it","The exact same quality standards from Case File 04 as any other bug report","A lower standard than human-written reports","Only its formatting, not its substance"], correct:1, exp:"AI-assisted drafts don't get an exemption from real quality standards."},
-      {q:"Polished formatting in an AI draft is...", opts:["Proof the report is complete and correct","Not a substitute for checking whether the actual substance (steps, expected vs actual) is present","Irrelevant to bug report quality","Always a sign of a low-quality report"], correct:1, exp:"Formatting and substance are genuinely separate qualities to check."},
-      {q:"A defensible severity/priority assessment requires...", opts:["No real reasoning, just a label","Actual reasoning connecting the label to real technical and business impact","Always labeling everything Critical","Skipping severity/priority entirely"], correct:1, exp:"This connects directly to Case File 04's severity/priority framework."}
+      {q:"An AI-generated bug report should be evaluated against...", opts:["No particular standard, since AI drafted it","The same standard as any other report","A lower standard than human-written reports","A stricter standard, because AI reports are longer than others"], correct:1, exp:"AI-assisted drafts don't get an exemption from real quality standards."},
+      {q:"Polished formatting in an AI draft is...", opts:["Proof the report is complete and correct","No proof that the content is right","A good reason to skip the review and send it to the developer","Always a sign of a low-quality report"], correct:1, exp:"Formatting and substance are genuinely separate qualities to check."},
+      {q:"A defensible severity/priority assessment requires...", opts:["The label that the AI chose, together with the date","Reasons based on real impact","Always labeling everything Critical","Skipping severity/priority entirely"], correct:1, exp:"This connects directly to the bug reporting module's severity/priority framework."}
     ]
   },
   {
@@ -402,7 +402,7 @@ const CHAPTERS = [
     explainHTML:`<p>Risk analysis benefits from combining chain-of-thought prompting (Chapter 9) with role prompting (Chapter 10) — asking AI to reason step by step, as an experienced QA risk analyst, through likelihood and impact for a real release scenario.</p>`,
     tip:"For a genuinely high-stakes decision like a release risk assessment, use AI to accelerate your OWN reasoning process, but make sure the final judgment call remains clearly yours, grounded in real evidence.",
     mistake:"Delegating a genuinely high-stakes release risk decision entirely to AI's output, without applying your own final, evidence-based judgment.",
-    example:"This connects to Case File 14's real release-decision discipline — AI can help structure the analysis, but the final call remains a human QA judgment.",
+    example:"This connects to the internship module's real release-decision discipline — AI can help structure the analysis, but the final call remains a human QA judgment.",
     activity:{ type:"promptlab", instructions:"Write a chain-of-thought, role-based prompt asking for a structured risk analysis of releasing gift-wrap with one known non-critical issue.",
       task:"Ask AI, acting as a senior QA risk analyst, to reason step by step through the risk of releasing with one known non-critical security finding.",
       placeholder:"Write your risk analysis prompt here...",
@@ -413,9 +413,9 @@ const CHAPTERS = [
       hint:"Combine role prompting (senior QA risk analyst) with chain-of-thought (\"reasoning step by step\") for the strongest structured analysis."
     },
     quiz:[
-      {q:"This chapter combines which two earlier prompting techniques?", opts:["Few-shot and zero-shot","Chain-of-thought and role prompting","Only role prompting","Neither technique"], correct:1, exp:"Both Chapter 9 and Chapter 10's techniques combine well for structured analysis."},
-      {q:"For a high-stakes release risk decision, AI should be used to...", opts:["Make the final decision entirely","Accelerate your own structured reasoning, while the final judgment call remains clearly yours", "Replace the need for real evidence","Avoid human involvement entirely"], correct:1, exp:"AI assists the process; human judgment makes the final call."},
-      {q:"This chapter's scenario connects to which earlier case file?", opts:["Case File 06 only","Case File 14's real release-decision discipline","Case File 02 only","No earlier case file"], correct:1, exp:"The same release risk judgment skill from the capstone applies here, AI-assisted."}
+      {q:"This chapter combines which two earlier prompting techniques?", opts:["Few-shot and zero-shot","Chain-of-thought and role prompting","Only role prompting","Few-shot prompting and asking for a shorter answer"], correct:1, exp:"Both Chapter 9 and Chapter 10's techniques combine well for structured analysis."},
+      {q:"For a high-stakes release risk decision, AI should be used to...", opts:["Decide when the team cannot agree before the deadline","Support your reasoning, not decide", "Replace the need for real evidence","Avoid human involvement entirely"], correct:1, exp:"AI assists the process; human judgment makes the final call."},
+      {q:"The AI recommends \"ship it\" and you see an open payment defect. What do you do?", opts:["Ship, because the AI has looked at more data than you","Decide from the evidence and explain why","Ask a second AI, and follow the answer they agree on","Remove the defect from the prompt and ask the question again"], correct:1, exp:"You answer for the release. The recommendation is one input, and an open payment defect outweighs it."}
     ]
   },
   {
@@ -438,26 +438,26 @@ const CHAPTERS = [
         {label:"Proprietary, unreleased source code from a confidential internal project", bucket:1}
       ]},
     quiz:[
-      {q:"Real customer data should generally...", opts:["Always be freely shared with any AI tool","Not be shared with external AI tools without explicit organizational approval", "Only be shared if it's a small amount","Be shared as long as you ask nicely"], correct:1, exp:"Customer data confidentiality doesn't relax for AI tool convenience."},
+      {q:"Real customer data should generally...", opts:["Always be freely shared with any AI tool","Stay out of external AI tools without approval", "Only be shared if it's a small amount","Be shared only after the names have been replaced by initials"], correct:1, exp:"Customer data confidentiality doesn't relax for AI tool convenience."},
       {q:"A generic, anonymized question about Selenium wait strategies is...", opts:["Never safe to ask any AI tool","Generally safe, since it contains no confidential or identifying information","Only safe with special approval","Identical in risk to pasting real credentials"], correct:1, exp:"Generic technical questions with no confidential content are typically low-risk."},
-      {q:"A useful mental test for AI-sharing safety is...", opts:["There's no useful test, just guess","Would this need approval to share with an outside vendor? If so, it needs the same consideration for AI tools", "Always share everything for maximum AI usefulness","Never share anything, ever, under any circumstances"], correct:1, exp:"This is a practical, transferable heuristic for real workplace judgment."}
+      {q:"A useful mental test for AI-sharing safety is...", opts:["Would the tool give me a better answer if I shared this?","Would I need approval to send this to a vendor?", "Always share everything for maximum AI usefulness","Never share anything, ever, under any circumstances"], correct:1, exp:"This is a practical, transferable heuristic for real workplace judgment."}
     ]
   },
   {
     id:"c20", num:20, title:"Mini Company Simulation — AI-Assisted Test Strategy", eyebrow:"Sector: Applied Practice",
     badge:"AI Strategy Practitioner",
     story:"The Handler: <b>\u201cOne more practice run before your Final Boss. Put the whole AI-assisted workflow together.\u201d</b>",
-    objectives:["Sequence a complete AI-assisted QA workflow","Connect every concept from this case file into one coherent process","Prepare for the Final Boss AI QA Engineer assessment"],
+    objectives:["Sequence a complete AI-assisted QA workflow","Connect every concept from this module into one coherent process","Prepare for the Final Boss AI QA Engineer assessment"],
     explainHTML:`<p>The complete AI-assisted QA workflow: <strong>craft a specific, well-structured prompt \u2192 generate a first-pass AI output \u2192 critically review for accuracy and completeness \u2192 verify specific/checkable claims against real sources \u2192 refine and correct \u2192 apply real domain judgment \u2192 finalize and use</strong>.</p>`,
     tip:"This sequence is your anchor for every future AI-assisted QA task — craft, generate, review, verify, refine, judge, finalize.",
     mistake:"Skipping straight from 'generate' to 'use,' bypassing the critical review and verification steps that make AI assistance actually safe and professional.",
-    example:"Every promptlab chapter in this case file followed exactly this sequence, whether you noticed it explicitly or not.",
+    example:"Every promptlab chapter in this module followed exactly this sequence, whether you noticed it explicitly or not.",
     activity:{ type:"order", instructions:"Arrange the complete AI-assisted QA workflow in the correct order.",
       items:["Craft a specific, well-structured prompt","Generate a first-pass AI output","Critically review for accuracy and completeness","Verify specific, checkable claims against real sources","Refine the prompt or correct the output as needed","Apply real domain judgment to the final result","Finalize and use the result professionally"]},
     quiz:[
       {q:"What comes immediately after generating a first-pass AI output?", opts:["Immediately using it as final","Critically reviewing it for accuracy and completeness","Deleting it and starting over every time","Nothing further is needed"], correct:1, exp:"Review always follows generation, before any use."},
-      {q:"Why does 'verify specific, checkable claims' appear as its own distinct step?", opts:["It's the same as general review","Specific technical claims (like exact status codes or method names) deserve their own targeted verification against real sources","This step is unnecessary","Only applies to code generation"], correct:1, exp:"This connects to the whole module's hallucination-awareness lesson."},
-      {q:"Skipping from 'generate' straight to 'use' risks...", opts:["Nothing — this is always safe","Missing inaccuracies, incomplete coverage, or hallucinated claims that review and verification would have caught","Only affects casual, low-stakes work","Making the process faster with no real downside"], correct:1, exp:"The skipped steps are exactly what make AI assistance professionally safe."}
+      {q:"Why does 'verify specific, checkable claims' appear as its own distinct step?", opts:["It's the same as general review","Exact claims need a check against a source","Exact claims are the ones that a reviewer finds hardest to read","Only applies to code generation"], correct:1, exp:"This connects to the whole module's hallucination-awareness lesson."},
+      {q:"Skipping from 'generate' straight to 'use' risks...", opts:["Getting a longer answer than the one you really needed","Using mistakes a review would have caught","Only affects casual, low-stakes work","Making the process faster with no real downside"], correct:1, exp:"The skipped steps are exactly what make AI assistance professionally safe."}
     ]
   }
 ];
@@ -468,7 +468,7 @@ const BOSS_STAGES = [
     cfg:{ scenario:"Before generating any AI-assisted test assets, what should you do first?",
       options:[
         {label:"Immediately ask AI to generate a full test plan with no further analysis", correct:false, feedback:"Incorrect — jumping straight to generation skips identifying real requirement ambiguities first."},
-        {label:"Use AI to help identify potential ambiguities in the requirement, then apply your own judgment about which ones genuinely matter", correct:true, feedback:"Correct — this is the AI-assisted requirement analysis workflow from earlier in this case file."},
+        {label:"Use AI to help identify potential ambiguities in the requirement, then apply your own judgment about which ones genuinely matter", correct:true, feedback:"Correct — this is the AI-assisted requirement analysis workflow from earlier in this module."},
         {label:"Skip requirement analysis entirely since AI will handle everything downstream", correct:false, feedback:"Incorrect — this undermines the whole verification discipline this module teaches."}
       ]}},
   { key:"promptlab", label:"Stage 2 — Generate Test Scenarios",
@@ -503,7 +503,7 @@ const BOSS_STAGES = [
     intro:"AI drafted: \"Save for later is broken. Fix it.\" Decide the correct next step.",
     cfg:{ scenario:"This AI-drafted bug report is clearly too weak to submit. What's the correct fix?",
       options:[
-        {label:"Submit it as-is since AI generated it", correct:false, feedback:"Incorrect — AI-generated reports don't get an exemption from Case File 04's real quality standards."},
+        {label:"Submit it as-is since AI generated it", correct:false, feedback:"Incorrect — AI-generated reports don't get an exemption from the bug reporting module's real quality standards."},
         {label:"Rewrite it with clear steps, expected vs actual results, and a defensible severity/priority, using AI's draft only as a rough starting point", correct:true, feedback:"Correct — this is exactly the review-and-improve discipline this whole module teaches."},
         {label:"Discard AI assistance entirely for bug reports going forward", correct:false, feedback:"Incorrect — this overreacts to one weak draft instead of applying proper review and refinement."}
       ]}},
@@ -536,7 +536,7 @@ const BOSS_STAGES = [
           options:[
             {text:"AI does the work now", tier:"weak", feedback:"This misrepresents AI's actual role and undermines the module's core lesson."},
             {text:"AI helps sometimes", tier:"ok", feedback:"Too vague to be a real guiding principle for the team."},
-            {text:"AI accelerates QA work, but every output is reviewed, verified, and refined with real domain judgment before use — AI supports our expertise, it doesn't replace it", tier:"best", feedback:"This is the exact professional principle this entire case file was built to teach."}
+            {text:"AI accelerates QA work, but every output is reviewed, verified, and refined with real domain judgment before use — AI supports our expertise, it doesn't replace it", tier:"best", feedback:"This is the exact professional principle this entire module was built to teach."}
           ]}
       ]
     }}
@@ -544,7 +544,7 @@ const BOSS_STAGES = [
 
 return {
   lead: "Your fifteenth assignment. Learn prompt engineering and AI-assisted testing — using every real skill built across this entire course to critically evaluate what AI gives you back.",
-  brief: "by the end of this case file you'll understand how LLMs work at a high level, be able to write effective prompts using real techniques (structure, few-shot, chain-of-thought, role prompting), and — most importantly — critically review, verify, and improve AI-generated QA content rather than trusting it blindly.",
+  brief: "by the end of this module you'll understand how LLMs work at a high level, be able to write effective prompts using real techniques (structure, few-shot, chain-of-thought, role prompting), and — most importantly — critically review, verify, and improve AI-generated QA content rather than trusting it blindly.",
   outcomes: ["20 hands-on chapters, including a real prompt-writing lab across many QA use cases","A hallucination-detection exercise grounded in NimbusCart's actual real behavior","A Final Boss assessment: the complete AI-assisted QA workflow, start to finish"],
   chapters: CHAPTERS,
   final: { title: "NimbusCart — AI-Enabled QA Engineer Assessment", stages: BOSS_STAGES,

@@ -1,10 +1,10 @@
-/* Case File 04. Content only: the engine lives in js/lesson.js and js/widgets.js. */
+/* m04. Content only: the engine lives in js/lesson.js and js/widgets.js. */
 QA.module("m04", function (h) {
 const CHAPTERS = [
   {
     id:"c1", num:1, title:"Introduction to Software Defects", eyebrow:"Sector: Defect Discipline",
     badge:"Defect Recruit",
-    story:"The Handler opens Case File 04. <b>\u201cEverything you've learned points here, recruit — finding and documenting the defects themselves.\u201d</b>",
+    story:"The Handler opens the bug reporting module. <b>\u201cEverything you've learned points here, recruit — finding and documenting the defects themselves.\u201d</b>",
     objectives:["Define what a software defect is","Distinguish a real defect from personal preference","Understand why defect management is a formal discipline"],
     explainHTML:`
       <p>A <strong>defect</strong> is a flaw that causes software to behave differently than required or reasonably expected. Not everything a user dislikes is a defect — subjective taste isn't a defect unless it violates a documented requirement or a real usability/accessibility standard.</p>
@@ -23,9 +23,9 @@ const CHAPTERS = [
         {label:"The company logo could be a bit bigger", bucket:1}
       ]},
     quiz:[
-      {q:"A software defect is best defined as...", opts:["Anything a user personally dislikes","A flaw causing behavior that differs from what's required or reasonably expected","Only a crash","Only a typo"], correct:1, exp:"A defect is grounded in requirements/reasonable expectations, not personal taste."},
+      {q:"A software defect is best defined as...", opts:["Anything a user personally dislikes","A flaw that makes behavior differ from what is required","Only a crash","Any request to change how a finished feature looks or behaves"], correct:1, exp:"A defect is grounded in requirements/reasonable expectations, not personal taste."},
       {q:"Which of these is a real defect?", opts:["The button color isn't my favorite","A required field accepts a blank submission","The logo could be bigger","The layout isn't my style"], correct:1, exp:"A required field that shouldn't accept blank input, but does, is a genuine functional defect."},
-      {q:"Why is defect management treated as a formal discipline?", opts:["It isn't — any informal note works fine","Systematic finding, documenting, tracking, and resolving is what makes defects actually get fixed at scale","It's only needed for very large companies","It replaces the need for testing"], correct:1, exp:"Formal tracking is what turns scattered observations into fixed, verified issues."}
+      {q:"Why is defect management treated as a formal discipline?", opts:["It isn't — any informal note works fine","Defects only get fixed at scale if they are tracked","It's only needed for very large companies","Tracking tools can find defects that testers and users have not noticed yet"], correct:1, exp:"Formal tracking is what turns scattered observations into fixed, verified issues."}
     ]
   },
   {
@@ -48,7 +48,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"An 'Error' in this terminology refers to...", opts:["The observable incorrect behavior","A human mistake","A line of code","A test case"], correct:1, exp:"Error is the human mistake at the start of the chain."},
-      {q:"A 'Failure' is...", opts:["The human mistake","The flaw in the code","The observable incorrect behavior the fault causes under certain conditions","A synonym for 'requirement'"], correct:2, exp:"Failure is what's actually observed going wrong."},
+      {q:"A 'Failure' is...", opts:["The wrong line of code that a developer wrote","The flaw in the code","The wrong behavior people can observe","A synonym for 'requirement'"], correct:2, exp:"Failure is what's actually observed going wrong."},
       {q:"Why use precise terms instead of always saying 'bug'?", opts:["Precision has no real benefit","It helps in postmortems and root cause analysis by separating cause from symptom","'Bug' is technically incorrect and should never be used","Only managers care about terminology"], correct:1, exp:"Precise terms make root cause analysis and reporting far more useful."}
     ]
   },
@@ -83,7 +83,7 @@ const CHAPTERS = [
   {
     id:"c4", num:4, title:"Writing Professional Bug Reports", eyebrow:"Sector: Documentation",
     badge:"Report Craftsman",
-    story:"The Handler: <b>\u201cA whole case file on this, recruit — because most bug reports in the wild are genuinely bad.\u201d</b>",
+    story:"The Handler: <b>\u201cA whole module on this, recruit — because most bug reports in the wild are genuinely bad.\u201d</b>",
     objectives:["Understand the purpose of a bug report","Recognize vague vs professional report elements","Internalize the 'write for a stranger' principle"],
     explainHTML:`
       <p>A bug report's job is to let someone else — a developer with zero shared context — reproduce and understand the issue fast, without needing to track you down and ask questions.</p>`,
@@ -102,8 +102,8 @@ const CHAPTERS = [
         {text:"it's broken", flag:true}
       ]},
     quiz:[
-      {q:"The main purpose of a bug report is to...", opts:["Assign blame to a developer","Let someone with zero shared context reproduce and understand the issue","Document the tester's opinion","Replace the need for a bug tracker"], correct:1, exp:"A report should stand alone without requiring back-and-forth for basic context."},
-      {q:"Which title is written correctly for a bug report?", opts:["'Checkout is broken'","'Discount code SAVE10 does not reduce order total at checkout'","'Bug!!!'","'Something is wrong'"], correct:1, exp:"Specific, searchable titles state exactly what's wrong and where."},
+      {q:"The main purpose of a bug report is to...", opts:["Give the developer a proposed fix that can be merged right away","Let a stranger reproduce and understand the issue","Document the tester's opinion","Replace the need for a bug tracker"], correct:1, exp:"A report should stand alone without requiring back-and-forth for basic context."},
+      {q:"Which title is written correctly for a bug report?", opts:["'Checkout is broken'","'SAVE10 does not reduce the order total'","'Please check the discount code logic, it seems to have a problem'","'Something is wrong'"], correct:1, exp:"Specific, searchable titles state exactly what's wrong and where."},
       {q:"Why avoid assuming shared context in a report?", opts:["Context never matters","The reader may have none of the background you have, and needs it spelled out","Developers already know everything about every bug","It's faster to leave context out"], correct:1, exp:"A stranger reading the report needs everything spelled out to act on it."}
     ]
   },
@@ -172,9 +172,9 @@ const CHAPTERS = [
           ]}
       ]},
     quiz:[
-      {q:"Why does the Build Version field matter?", opts:["It never matters","'It failed' means something different on different versions — precision avoids confusion","It's only for developers, not testers","It replaces the need for an Environment field"], correct:1, exp:"A version number pins down exactly which build the result applies to."},
+      {q:"Why does the Build Version field matter?", opts:["The build number decides which developer the report is assigned to","The same steps can behave differently on another build","It's only for developers, not testers","It replaces the need for an Environment field"], correct:1, exp:"A version number pins down exactly which build the result applies to."},
       {q:"Which field states what should happen if everything works correctly?", opts:["Actual Result","Expected Result","Environment","Severity"], correct:1, exp:"Expected Result is the target behavior against which actual behavior is compared."},
-      {q:"Leaving Environment blank risks...", opts:["Nothing important","The team wasting time thinking two different platform-specific bugs are one bug, or vice versa","Faster bug resolution","Making the report shorter, which is always better"], correct:1, exp:"Environment context prevents this exact kind of confusion and wasted investigation."}
+      {q:"Leaving Environment blank risks...", opts:["The report being closed automatically by the bug tracker after a week","Two platform-specific bugs being treated as one","Faster bug resolution","Making the report shorter, which is always better"], correct:1, exp:"Environment context prevents this exact kind of confusion and wasted investigation."}
     ]
   },
   {
@@ -215,7 +215,7 @@ const CHAPTERS = [
     quiz:[
       {q:"An actual result should describe...", opts:["A guess about the root cause","Only what was literally, directly observed","The tester's opinion of the feature","Whatever the developer wants to hear"], correct:1, exp:"Actual results stay factual and observational, not interpretive."},
       {q:"Which phrase signals a problem in an actual result?", opts:["'the page displayed a blank screen'","'no error message appeared'","'the database must be down'","'the confirmation text never showed'"], correct:2, exp:"'must be down' is a guessed cause, not an observed fact."},
-      {q:"Root cause analysis belongs in...", opts:["The Actual Result field itself","A separate investigation step, not mixed into the observed result","Nowhere — it's never needed","The bug title"], correct:1, exp:"Keeping cause-guessing separate keeps the observed facts clean and trustworthy."}
+      {q:"Root cause analysis belongs in...", opts:["The Actual Result field itself","A separate investigation, after the report","Nowhere — it's never needed","The Expected Result field, next to the requirement"], correct:1, exp:"Keeping cause-guessing separate keeps the observed facts clean and trustworthy."}
     ]
   },
   {
@@ -265,7 +265,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"'Deferred' status means...", opts:["The bug was rejected as invalid","The bug is valid but not worth fixing right now","The bug is a duplicate","The bug was closed"], correct:1, exp:"Deferred bugs are legitimate but deprioritized for now, not rejected."},
-      {q:"Why isn't 'Rejected' a failure on the tester's part?", opts:["It always means the tester made a mistake","Sometimes reported behavior turns out to be intentional, or genuinely isn't a defect","Rejected bugs are always re-opened later","It means the developer is wrong"], correct:1, exp:"Rejected outcomes are a normal, healthy part of the process, not a tester error."},
+      {q:"Why isn't 'Rejected' a failure on the tester's part?", opts:["It always means the tester made a mistake","Some reported behavior turns out to be intended","Rejected bugs are always re-opened later","Rejected reports are not counted in any of the team's quality metrics"], correct:1, exp:"Rejected outcomes are a normal, healthy part of the process, not a tester error."},
       {q:"'Duplicate' status is used when...", opts:["A bug is found twice by the same tester","The same underlying issue is already tracked under a different ID","A bug affects two browsers","A bug has two severity levels"], correct:1, exp:"Duplicate marks link a new report to an existing, already-tracked issue."}
     ]
   },
@@ -291,7 +291,7 @@ const CHAPTERS = [
     quiz:[
       {q:"'Reopened' should be used when...", opts:["A bug is filed for the first time","QA's retest shows the original issue still isn't fixed","A developer starts working on a bug","A bug is rejected"], correct:1, exp:"Reopened signals a failed retest — the fix didn't actually work."},
       {q:"Why is a stale status harmful?", opts:["It isn't harmful at all","It misleads the team about the bug's real current state","It only affects the tester, no one else","Stale statuses auto-correct over time"], correct:1, exp:"Anyone checking the tracker relies on the status being accurate right now."},
-      {q:"'Fixed' status means...", opts:["QA has verified the fix works","A developer believes it's resolved and it's ready for QA retest","The bug was rejected","The bug is a duplicate"], correct:1, exp:"'Fixed' is the developer's claim, pending QA's independent retest."}
+      {q:"'Fixed' status means...", opts:["QA has verified the fix works","The developer thinks it is ready for a retest","The change is already live and customers can no longer see the bug","The bug is a duplicate"], correct:1, exp:"'Fixed' is the developer's claim, pending QA's independent retest."}
     ]
   },
   {
@@ -313,8 +313,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"A symptom is...", opts:["The underlying fault in the code","The observable failure a user or tester sees","Always the same as the root cause","A synonym for severity"], correct:1, exp:"A symptom is what's directly observed — the visible failure."},
-      {q:"Why stop at the first visible symptom without investigating further?", opts:["That's the correct, complete approach","It risks fixing the surface issue while the real root cause remains, causing recurrence","Symptoms and root causes are identical","It's faster and always sufficient"], correct:1, exp:"Stopping too early risks the same underlying problem resurfacing elsewhere."},
-      {q:"How can good QA notes help root cause analysis?", opts:["They can't — only developers can find root causes","Precise conditions and patterns across reports point investigators toward the shared underlying fault","Notes only matter for severity classification","QA notes are irrelevant once a bug is Fixed"], correct:1, exp:"Detailed, precise observations are valuable clues in the investigation."}
+      {q:"Why stop at the first visible symptom without investigating further?", opts:["That's the correct, complete approach","The real cause remains, so the bug comes back","Symptoms and root causes are identical","The team has to reopen the original requirement before it can be fixed"], correct:1, exp:"Stopping too early risks the same underlying problem resurfacing elsewhere."},
+      {q:"How can good QA notes help root cause analysis?", opts:["They can't — only developers can find root causes","Precise patterns point toward the shared fault","Notes only matter for severity classification","They let the tester name the developer who introduced the fault"], correct:1, exp:"Detailed, precise observations are valuable clues in the investigation."}
     ]
   },
   {
@@ -361,9 +361,9 @@ const CHAPTERS = [
         {label:"Fix this ASAP, this is unacceptable", bucket:1}
       ]},
     quiz:[
-      {q:"When a developer says 'Cannot Reproduce,' the best response is...", opts:["Repeat the same original report unchanged","Add more precise environment details, evidence, or narrow the exact conditions","Escalate to their manager immediately","Assume they didn't try hard enough"], correct:1, exp:"More precise, additional evidence is the constructive next step."},
+      {q:"When a developer says 'Cannot Reproduce,' the best response is...", opts:["Repeat the same original report unchanged","Add exact environment details and evidence","Escalate to their manager immediately","Close the report, and open it again if a customer complains"], correct:1, exp:"More precise, additional evidence is the constructive next step."},
       {q:"Leading a bug conversation with evidence rather than blame...", opts:["Makes no difference to the outcome","Builds a collaborative relationship instead of an adversarial one","Is only useful for senior QA engineers","Slows down bug resolution"], correct:1, exp:"Evidence-first communication fosters partnership rather than defensiveness."},
-      {q:"Which message is clear and professional?", opts:["'Your code is broken, please fix'","'It just doesn't work'","'Here are the exact steps and a screen recording showing the issue'","'Fix this ASAP, unacceptable'"], correct:2, exp:"Specific, evidence-based communication is both clear and professional."}
+      {q:"Which message is clear and professional?", opts:["'Your code is broken, please fix'","'It fails for me every time, so the problem must be in your last change'","'Here are the exact steps and a recording'","'Fix this ASAP, unacceptable'"], correct:2, exp:"Specific, evidence-based communication is both clear and professional."}
     ]
   },
   {
@@ -384,8 +384,8 @@ const CHAPTERS = [
         {term:"Guessing the root cause", def:"Report only the observed symptom, not a guess"}
       ]},
     quiz:[
-      {q:"A vague title like 'Bug' should be fixed by...", opts:["Adding an exclamation point","Making it specific and searchable, describing exactly what's wrong and where","Deleting the title field entirely","Copying another bug's title"], correct:1, exp:"Specificity is what makes a title actually useful."},
-      {q:"Why is guessing the root cause in a bug report a mistake?", opts:["Root causes should never be discussed","It can mislead the investigation away from the real cause, and mixes fact with speculation","Testers should always guess causes","It makes reports too short"], correct:1, exp:"Mixing observed fact with speculation can send the investigation in the wrong direction."},
+      {q:"A vague title like 'Bug' should be fixed by...", opts:["Adding the severity and the reporter's name in front of it","Saying what is wrong, and where","Deleting the title field entirely","Copying another bug's title"], correct:1, exp:"Specificity is what makes a title actually useful."},
+      {q:"Why is guessing the root cause in a bug report a mistake?", opts:["Root causes should never be discussed","A wrong guess can send the investigation off course","Testers should always guess causes","The bug tracker cannot store a root cause together with the test steps"], correct:1, exp:"Mixing observed fact with speculation can send the investigation in the wrong direction."},
       {q:"Missing environment information is a common mistake because...", opts:["It never matters","It forces others to guess or investigate which platform the bug applies to","Environment info is optional in every case","It makes reports too long"], correct:1, exp:"Missing environment details create real confusion and wasted investigation time."}
     ]
   },
@@ -402,9 +402,9 @@ const CHAPTERS = [
     activity:{ type:"order", instructions:"Arrange the full defect management workflow in the correct order.",
       items:["Find Defect","Reproduce","Write Bug Report","Classify Severity/Priority","Triage","Track Through Lifecycle","Communicate with Developer","Retest"]},
     quiz:[
-      {q:"What comes immediately after writing the bug report in this workflow?", opts:["Retest","Classify Severity/Priority","Find Defect","Triage"], correct:1, exp:"Classification happens right after documenting the defect, before triage."},
+      {q:"What comes immediately after writing the bug report in this workflow?", opts:["Assign it to the developer who wrote the code","Classify severity and priority","Find Defect","Triage"], correct:1, exp:"Classification happens right after documenting the defect, before triage."},
       {q:"Where does 'Retest' fall in the complete workflow?", opts:["First","Immediately after finding the defect","Last, after the fix and communication steps","It isn't part of the workflow"], correct:2, exp:"Retest confirms the fix works, closing out the full cycle."},
-      {q:"Under simulated time pressure, the safest default is to...", opts:["Skip documentation to move faster","Favor more evidence and precision, even if it takes slightly longer","Guess the root cause to save time","Skip triage entirely"], correct:1, exp:"Under-documentation is costlier in the long run than the extra time precision takes."}
+      {q:"Under simulated time pressure, the safest default is to...", opts:["Skip documentation to move faster","Keep the evidence precise, even if it is slower","Guess the root cause to save time","File everything as Critical, and lower the severity after the release"], correct:1, exp:"Under-documentation is costlier in the long run than the extra time precision takes."}
     ]
   }
 ];
@@ -515,7 +515,7 @@ const BOSS_STAGES = [
 
 return {
   lead: "Your fourth assignment as a QA OPS recruit. Learn to find, document, classify, and track defects like a working QA Engineer at a real software company.",
-  brief: "by the end of this case file you'll be able to find defects through close observation, write complete professional bug reports, classify severity and priority under pressure, navigate the full defect life cycle, contribute to triage, and communicate with developers like a real teammate.",
+  brief: "by the end of this module you'll be able to find defects through close observation, write complete professional bug reports, classify severity and priority under pressure, navigate the full defect life cycle, contribute to triage, and communicate with developers like a real teammate.",
   outcomes: ["15 hands-on chapters, each with a unique interactive exercise","A full interactive Bug Report Simulator with itemized feedback","A realistic Final Boss investigation into NimbusCart's Edit Profile page, ending in a release decision"],
   chapters: CHAPTERS,
   final: { title: "The NimbusCart Edit Profile Investigation", stages: BOSS_STAGES,

@@ -1,10 +1,10 @@
-/* Case File 05. Content only: the engine lives in js/lesson.js and js/widgets.js. */
+/* m05. Content only: the engine lives in js/lesson.js and js/widgets.js. */
 QA.module("m05", function (h) {
 const CHAPTERS = [
   {
     id:"c1", num:1, title:"Why Agile Exists", eyebrow:"Sector: Agile Foundations",
     badge:"Agile Recruit",
-    story:"The Handler opens Case File 05. <b>\u201cEvery team you'll ever join runs some flavor of Agile. Time to understand why it won.\u201d</b>",
+    story:"The Handler opens the Agile module. <b>\u201cEvery team you'll ever join runs some flavor of Agile. Time to understand why it won.\u201d</b>",
     objectives:["Understand the pain points that traditional heavyweight processes caused","Explain why Agile emerged as a response","Recognize what Agile actually optimizes for"],
     explainHTML:`
       <p>Before Agile, most software followed rigid, sequential processes: gather all requirements, design everything, build everything, then test everything at the end. Problems discovered late — often months in — were extremely expensive to fix, and by the time software shipped, business needs had often already changed.</p>
@@ -23,7 +23,7 @@ const CHAPTERS = [
         {label:"Issues get caught early because feedback loops are short", bucket:1}
       ]},
     quiz:[
-      {q:"What core problem did Agile emerge to solve?", opts:["Teams writing too much code","Late, expensive discovery of problems due to long feedback loops","Too many meetings","Excessive automation"], correct:1, exp:"Agile shortens feedback loops so problems surface (and get fixed) while still cheap."},
+      {q:"What core problem did Agile emerge to solve?", opts:["Teams writing too much code","Problems were discovered late, at high cost","Teams could not agree on which programming language to use","Excessive automation"], correct:1, exp:"Agile shortens feedback loops so problems surface (and get fixed) while still cheap."},
       {q:"Agile primarily optimizes for...", opts:["Working without any plan at all","Fast feedback and adaptability","Eliminating all documentation","Skipping testing"], correct:1, exp:"Agile favors short, adaptive cycles over rigid, all-upfront planning."},
       {q:"Which is a myth about Agile?", opts:["It uses short iterative cycles","It welcomes changing requirements","It means no planning or documentation at all","It emphasizes working software and feedback"], correct:2, exp:"Agile still plans and documents — just continuously, in smaller increments, not all upfront."}
     ]
@@ -47,9 +47,9 @@ const CHAPTERS = [
         {label:"Working software is delivered incrementally, with regular feedback", answer:"s2"}
       ]},
     quiz:[
-      {q:"Waterfall's defining characteristic is...", opts:["Short, repeating iterative cycles","Fixed sequential phases, each completed before the next begins","No structure at all","Constant requirement changes"], correct:1, exp:"Waterfall is strictly sequential — phase by phase."},
+      {q:"Waterfall's defining characteristic is...", opts:["Short, repeating iterative cycles","Each phase finishes before the next begins","Requirements are reviewed again at the end of every iteration","Constant requirement changes"], correct:1, exp:"Waterfall is strictly sequential — phase by phase."},
       {q:"Agile is best suited to projects where...", opts:["Requirements are perfectly fixed and will never change","Requirements are likely to evolve and benefit from regular feedback","No planning is wanted at all","Regulatory sign-off happens only once, at the very end"], correct:1, exp:"Agile's adaptability shines when requirements evolve based on real feedback."},
-      {q:"Does Agile have structure?", opts:["No, it's completely unstructured","Yes — frameworks like Scrum have clearly defined roles, events, and artifacts","Only if a team chooses to add some","Structure is only found in Waterfall"], correct:1, exp:"Agile frameworks like Scrum are highly structured, just structured differently than Waterfall."}
+      {q:"Does Agile have structure?", opts:["Yes, but only the daily meeting is defined and the rest is left open","Yes, frameworks define roles, events and artifacts","Only if a team chooses to add some","Structure is only found in Waterfall"], correct:1, exp:"Agile frameworks like Scrum are highly structured, just structured differently than Waterfall."}
     ]
   },
   {
@@ -71,8 +71,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"'Working software over comprehensive documentation' means...", opts:["Documentation should never be written","Proof the software actually works is valued more than exhaustive paperwork, though documentation still has value","Only demos matter, nothing else","Comprehensive documentation is required before any code is written"], correct:1, exp:"The value is a relative priority, not an absolute rejection of documentation."},
-      {q:"The Agile values describe...", opts:["Absolute rules with zero exceptions","Relative priorities — the left item is valued more when the two are in tension","A complete replacement for all processes","A legal contract"], correct:1, exp:"Each value states a preference, not an outright rejection of the other side."},
-      {q:"'Responding to change over following a plan' emphasizes...", opts:["Never planning at all","Adapting to new information rather than rigidly sticking to an outdated plan","Ignoring the customer","Following the original plan no matter what"], correct:1, exp:"Plans still exist in Agile — they're just expected to adapt as new information arrives."}
+      {q:"The Agile values describe...", opts:["Absolute rules with zero exceptions","What to favor when two things are in tension","A complete replacement for all processes","Which documents and tools a team must remove before it starts"], correct:1, exp:"Each value states a preference, not an outright rejection of the other side."},
+      {q:"'Responding to change over following a plan' emphasizes...", opts:["Accepting every request as soon as a stakeholder makes it","Adjusting when new information arrives","Ignoring the customer","Following the original plan no matter what"], correct:1, exp:"Plans still exist in Agile — they're just expected to adapt as new information arrives."}
     ]
   },
   {
@@ -97,7 +97,7 @@ const CHAPTERS = [
     quiz:[
       {q:"Scrum's central heartbeat is...", opts:["The annual planning meeting","The Sprint — a fixed, short, repeating time-box","The Product Backlog alone","A single one-time kickoff meeting"], correct:1, exp:"Everything in Scrum revolves around the repeating Sprint cycle."},
       {q:"Scrum's three pillars are...", opts:["Speed, Cost, Quality","Roles, Events, Artifacts","Design, Development, Testing","Planning, Building, Shipping"], correct:1, exp:"Scrum is structured around Roles, Events, and Artifacts."},
-      {q:"Is 'Scrum' a synonym for 'Agile'?", opts:["Yes, they're identical terms","No — Scrum is one specific framework for putting Agile values into practice","No — Scrum came before Agile","Yes, but only for small teams"], correct:1, exp:"Agile is a set of values/principles; Scrum is one specific framework implementing them."}
+      {q:"Is 'Scrum' a synonym for 'Agile'?", opts:["No, Agile is a lighter version of Scrum meant for smaller teams","No, Scrum is one framework for Agile values","No — Scrum came before Agile","Yes, but only for small teams"], correct:1, exp:"Agile is a set of values/principles; Scrum is one specific framework implementing them."}
     ]
   },
   {
@@ -138,7 +138,7 @@ const CHAPTERS = [
     quiz:[
       {q:"Which event happens every single day of the Sprint?", opts:["Sprint Review","Sprint Retrospective","Daily Scrum","Sprint Planning"], correct:2, exp:"Daily Scrum is a short daily sync, repeated throughout the Sprint."},
       {q:"Sprint Review is mainly about...", opts:["The team reflecting on their own process","Demoing completed work and gathering external stakeholder feedback","Assigning next Sprint's tasks","Filing bug reports"], correct:1, exp:"Sprint Review looks outward, toward the product and stakeholders."},
-      {q:"Sprint Retrospective is mainly about...", opts:["Demoing the product to customers","The team reflecting on how they worked and improving their own process","Planning the next Sprint's backlog","Writing test cases"], correct:1, exp:"Retrospective looks inward, at the team's own working process."}
+      {q:"Sprint Retrospective is mainly about...", opts:["Demoing the product to customers","Improving how the team works together","Planning the next Sprint's backlog","Reviewing the finished product with stakeholders and users"], correct:1, exp:"Retrospective looks inward, at the team's own working process."}
     ]
   },
   {
@@ -158,9 +158,9 @@ const CHAPTERS = [
         {term:"Increment", def:"The working, tested product resulting from the Sprint"}
       ]},
     quiz:[
-      {q:"The Product Backlog is...", opts:["Only this Sprint's committed work","The full, ordered list of everything that could ever be built","A synonym for the Increment","Owned by the Scrum Master"], correct:1, exp:"Product Backlog is the complete, ever-evolving wishlist for the product."},
+      {q:"The Product Backlog is...", opts:["Only this Sprint's committed work","The ordered list of all possible work","A synonym for the Increment","The list of defects that were left open by earlier Sprints"], correct:1, exp:"Product Backlog is the complete, ever-evolving wishlist for the product."},
       {q:"The Increment must always be...", opts:["Released to customers immediately, no exceptions","In a usable, tested state, meeting the Definition of Done","Only a design mockup","Documentation only, no working code"], correct:1, exp:"The Increment is real, working, tested software — release timing is a separate decision."},
-      {q:"The Sprint Backlog differs from the Product Backlog because it's...", opts:["Exactly the same thing","This Sprint's specific committed slice, plus the delivery plan","Only used by the Product Owner","A list of bugs only"], correct:1, exp:"Sprint Backlog is the focused, committed subset for the current cycle."}
+      {q:"The Sprint Backlog differs from the Product Backlog because it's...", opts:["Exactly the same thing","The items chosen for this Sprint, with a plan","Only used by the Product Owner","A copy of the Product Backlog that also has estimates in hours"], correct:1, exp:"Sprint Backlog is the focused, committed subset for the current cycle."}
     ]
   },
   {
@@ -179,7 +179,7 @@ const CHAPTERS = [
       answers:{BLANK1:"returning shopper", BLANK2:"see my saved payment methods at checkout", BLANK3:"complete my purchase faster next time"}},
     quiz:[
       {q:"In INVEST, the 'S' stands for...", opts:["Specific","Small","Scheduled","Simple"], correct:1, exp:"Small means the story fits comfortably within a single Sprint."},
-      {q:"Why split a large story into smaller ones?", opts:["To make it harder to estimate","To keep each piece independently valuable and completable within a Sprint","Splitting is never necessary","To hide scope from the Product Owner"], correct:1, exp:"Splitting keeps stories Sprint-sized while preserving value in each piece."},
+      {q:"Why split a large story into smaller ones?", opts:["To make it harder to estimate","So each part delivers value within one Sprint","So that every developer on the team gets the same number of tasks","To hide scope from the Product Owner"], correct:1, exp:"Splitting keeps stories Sprint-sized while preserving value in each piece."},
       {q:"'Testable' in INVEST means...", opts:["The story can be verified against a clear pass/fail condition","The story must include automated tests","Only QA can read the story","The story has no acceptance criteria"], correct:0, exp:"Testable means there's a clear way to confirm the story is done correctly."}
     ]
   },
@@ -254,8 +254,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Sprint Planning weighs backlog items by...", opts:["Alphabetical order only","Value against effort, including testing effort","Only the loudest stakeholder's opinion","Random selection"], correct:1, exp:"Value vs effort (including QA effort) guides what's realistic to commit to."},
-      {q:"Why should QA speak up during Sprint Planning?", opts:["QA has no relevant input at this stage","Testing effort is real effort that affects whether the Sprint's commitment is realistic","Only developers should discuss effort","Sprint Planning doesn't involve QA at all"], correct:1, exp:"Ignoring testing effort risks an unrealistic, undeliverable Sprint plan."},
-      {q:"A high-value, high-effort item like a payment provider migration is...", opts:["Automatically rejected","A legitimate candidate, but its size should be carefully planned for", "Never worth doing","Always low priority"], correct:1, exp:"High value can justify high effort, as long as the team plans for it realistically."}
+      {q:"Why should QA speak up during Sprint Planning?", opts:["QA has no relevant input at this stage","Testing effort affects what the team can commit to","QA has to approve the plan before the Sprint is allowed to begin","Sprint Planning doesn't involve QA at all"], correct:1, exp:"Ignoring testing effort risks an unrealistic, undeliverable Sprint plan."},
+      {q:"A high-value, high-effort item like a payment provider migration is...", opts:["Automatically rejected","Worth doing, with its size planned for", "Best split between two teams that work in separate Sprints","Always low priority"], correct:1, exp:"High value can justify high effort, as long as the team plans for it realistically."}
     ]
   },
   {
@@ -276,7 +276,7 @@ const CHAPTERS = [
         {label:"Give a long explanation of every test case you were going to run today", correct:false, feedback:"Too much detail for a 15-minute sync — state the blocker concisely instead."}
       ]},
     quiz:[
-      {q:"Daily Scrum's real purpose is...", opts:["A formal status report to a manager","A quick team sync to plan the next 24 hours and surface blockers","A place to demo finished work","A retrospective on the whole Sprint"], correct:1, exp:"It's the team coordinating with itself, not reporting up a hierarchy."},
+      {q:"Daily Scrum's real purpose is...", opts:["A formal status report to a manager","Plan the next 24 hours and surface blockers","Report progress to the Scrum Master, who then updates the plan","A retrospective on the whole Sprint"], correct:1, exp:"It's the team coordinating with itself, not reporting up a hierarchy."},
       {q:"How should a blocker be handled in Daily Scrum?", opts:["Kept quiet until it resolves itself","Stated clearly and immediately so the team can help","Only mentioned in Sprint Review","Emailed privately to the Product Owner instead"], correct:1, exp:"Immediate, clear surfacing lets the team act on it right away."},
       {q:"A good Daily Scrum update is...", opts:["Long and highly detailed","Short, specific, and focused on progress and blockers","Only about what you plan to do next week","Optional if you're busy"], correct:1, exp:"Concise, relevant updates keep the sync fast and useful for everyone."}
     ]
@@ -301,7 +301,7 @@ const CHAPTERS = [
     quiz:[
       {q:"Sprint Review's purpose is to...", opts:["Assign blame for missed work","Demo the Increment and gather stakeholder feedback","Plan next Sprint's backlog in detail","Replace the need for testing"], correct:1, exp:"It's a feedback-gathering demo, focused outward on the product."},
       {q:"QA's contribution to Sprint Review should include...", opts:["Only silence — QA doesn't participate","Transparency about what was tested and what known issues remain","Hiding all bugs to make the demo look perfect","Only discussing future Sprint plans"], correct:1, exp:"Honest transparency about testing coverage builds stakeholder trust."},
-      {q:"Why is hiding known issues during a demo harmful?", opts:["It isn't harmful at all","It erodes trust once stakeholders discover the issues later","It speeds up the Sprint Review","It's required practice"], correct:1, exp:"A falsely rosy picture damages trust when reality surfaces later."}
+      {q:"Why is hiding known issues during a demo harmful?", opts:["It isn't harmful at all","Trust is lost when stakeholders find out later","It speeds up the Sprint Review","The Sprint must be cancelled when an issue is found after the demo"], correct:1, exp:"A falsely rosy picture damages trust when reality surfaces later."}
     ]
   },
   {
@@ -326,8 +326,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Sprint Retrospective focuses on...", opts:["What was built","How the team worked, and how to improve the process","Stakeholder feedback on the product","Assigning next Sprint's story points"], correct:1, exp:"Retrospective looks inward at the team's own working process."},
-      {q:"Effective retrospective feedback is...", opts:["Vague and general","Specific, actionable, and focused on process, not personal attacks","Best kept private and never shared","Only about things that went wrong"], correct:1, exp:"Specific, actionable, process-focused feedback drives real improvement."},
-      {q:"Why speak up in Retrospective even with minor feedback?", opts:["It's required by law","Staying silent lets the same process problems keep recurring","Retrospective doesn't matter","Only the Scrum Master should talk"], correct:1, exp:"Unvoiced issues tend to repeat Sprint after Sprint."}
+      {q:"Effective retrospective feedback is...", opts:["Detailed enough to show who caused each delay","Specific and about the process","Best kept private and never shared","Only about things that went wrong"], correct:1, exp:"Specific, actionable, process-focused feedback drives real improvement."},
+      {q:"Why speak up in Retrospective even with minor feedback?", opts:["The Scrum Master must record a comment from each person","Silence lets the same problems return","Retrospective doesn't matter","Only the Scrum Master should talk"], correct:1, exp:"Unvoiced issues tend to repeat Sprint after Sprint."}
     ]
   },
   {
@@ -373,8 +373,8 @@ const CHAPTERS = [
         {term:"Sub-task", def:"A smaller piece of a larger issue"}
       ]},
     quiz:[
-      {q:"An Epic is best described as...", opts:["A single small bug fix","A large body of work spanning multiple related stories","A daily standup note","A type of Sprint"], correct:1, exp:"Epics group multiple related stories under one larger initiative."},
-      {q:"Why does choosing the correct issue type matter?", opts:["It doesn't matter at all","Incorrect types can quietly break reporting, like bug-tracking metrics","It only affects the issue's color","Jira requires payment per issue type"], correct:1, exp:"Reporting and metrics rely on issues being categorized correctly."},
+      {q:"An Epic is best described as...", opts:["A single small bug fix","A large body of work made of related stories","A daily standup note","A story that could not be finished within a single Sprint"], correct:1, exp:"Epics group multiple related stories under one larger initiative."},
+      {q:"Why does choosing the correct issue type matter?", opts:["The issue type decides who is allowed to comment on it","Wrong types distort reports and metrics","It only affects the issue's color","Jira requires payment per issue type"], correct:1, exp:"Reporting and metrics rely on issues being categorized correctly."},
       {q:"A defect where actual behavior doesn't match expected behavior should be filed as a...", opts:["Epic","Task","Bug","Sub-task"], correct:2, exp:"That's the definition of a Bug issue type."}
     ]
   },
@@ -397,9 +397,9 @@ const CHAPTERS = [
         {label:"Done", detail:"The issue meets the Definition of Done and is fully complete."}
       ]},
     quiz:[
-      {q:"A Jira workflow defines...", opts:["The company's org chart","The states an issue can move through and the allowed transitions","Only who can view an issue","The color scheme of the board"], correct:1, exp:"Workflows define valid states and transitions for issues."},
+      {q:"A Jira workflow defines...", opts:["The order in which the team should pick issues from the backlog","The states of an issue and the moves between them","Only who can view an issue","The color scheme of the board"], correct:1, exp:"Workflows define valid states and transitions for issues."},
       {q:"The 'Blocked' state typically means...", opts:["The issue is finished","Work has stopped due to an external dependency","The issue was rejected permanently","The issue is ready to start"], correct:1, exp:"Blocked signals an external obstacle is preventing progress."},
-      {q:"Why keep workflow status current?", opts:["It doesn't matter","A stale status misleads the team about the issue's real state, just like a stale bug status would","Only managers look at status","Jira updates it automatically regardless"], correct:1, exp:"Accurate, current status keeps the whole team correctly informed."}
+      {q:"Why keep workflow status current?", opts:["Jira locks an issue when its status has not changed for a Sprint","An old status misleads the rest of the team","Only managers look at status","Jira updates it automatically regardless"], correct:1, exp:"Accurate, current status keeps the whole team correctly informed."}
     ]
   },
   {
@@ -408,7 +408,7 @@ const CHAPTERS = [
     story:"The Handler: <b>\u201cEverything you learned about professional bug reports — now file it exactly like this, inside Jira.\u201d</b>",
     objectives:["Create a complete Jira bug issue with all key fields","Apply Priority correctly within Jira","Use Assignee and Labels appropriately"],
     explainHTML:`
-      <p>A well-formed Jira bug issue includes a specific <strong>Summary</strong>, the correct <strong>Issue Type</strong> (Bug), a <strong>Priority</strong>, an <strong>Assignee</strong> when known, and a clear <strong>Description</strong> with reproduction steps, expected, and actual results — everything you already practiced in Case File 04, now inside real tooling.</p>`,
+      <p>A well-formed Jira bug issue includes a specific <strong>Summary</strong>, the correct <strong>Issue Type</strong> (Bug), a <strong>Priority</strong>, an <strong>Assignee</strong> when known, and a clear <strong>Description</strong> with reproduction steps, expected, and actual results — everything you already practiced in the bug reporting module, now inside real tooling.</p>`,
     tip:"Use Labels consistently (like 'checkout' or 'regression') — they make filtering and dashboards genuinely useful later, but only if the whole team applies them the same way.",
     mistake:"Filing a bug in Jira with a vague Summary and no Priority set, forcing someone else to triage it from scratch before anyone can act on it.",
     example:"A well-formed Jira bug: Summary 'Checkout: SAVE10 discount code does not reduce order total', Priority High, Assignee unset until triaged, Description with full repro steps.",
@@ -441,9 +441,9 @@ const CHAPTERS = [
           ]}
       ]},
     quiz:[
-      {q:"Why does Issue Type matter when filing a bug in Jira?", opts:["It doesn't matter at all","Choosing 'Bug' correctly keeps it visible in defect-tracking metrics and reports","It only changes the issue's color","It's purely cosmetic"], correct:1, exp:"Correct issue typing keeps reporting and metrics accurate."},
+      {q:"Why does Issue Type matter when filing a bug in Jira?", opts:["It doesn't matter at all","It keeps the bug visible in defect reports","It only changes the issue's color","It gives the bug a higher priority than any other open work"], correct:1, exp:"Correct issue typing keeps reporting and metrics accurate."},
       {q:"Labels in Jira are most useful when...", opts:["Used randomly by each person differently","Applied consistently across the team, enabling reliable filtering later","Never used at all","Only used by the Product Owner"], correct:1, exp:"Consistent labeling is what makes filters and dashboards actually useful."},
-      {q:"A complete Jira bug Description should include...", opts:["Just a one-word summary of the feeling","Reproduction steps and both expected and actual results","Only the assignee's name","Nothing — the Summary field is enough"], correct:1, exp:"A full Description carries the same professional bug report standards from Case File 04."}
+      {q:"A complete Jira bug Description should include...", opts:["Just a one-word summary of the feeling","Reproduction steps and both expected and actual results","Only the assignee's name","Nothing — the Summary field is enough"], correct:1, exp:"A full Description carries the same professional bug report standards from the bug reporting module."}
     ]
   },
   {
@@ -452,7 +452,7 @@ const CHAPTERS = [
     story:"The Handler: <b>\u201cHundreds of issues pile up fast. Learn to surface exactly what matters, when it matters.\u201d</b>",
     objectives:["Understand the purpose of filters and dashboards","See how test management connects to Jira tracking","Reinforce the RTM concept inside a tracked, tooled workflow"],
     explainHTML:`
-      <p><strong>Filters</strong> let a team query issues by criteria (assignee, status, label, priority). <strong>Dashboards</strong> combine multiple filtered views into an at-a-glance summary. <strong>Test management</strong> tools and practices — including the Requirement Traceability Matrix from Case File 03 — often connect directly to Jira issues, linking test cases to the stories and bugs they verify.</p>`,
+      <p><strong>Filters</strong> let a team query issues by criteria (assignee, status, label, priority). <strong>Dashboards</strong> combine multiple filtered views into an at-a-glance summary. <strong>Test management</strong> tools and practices — including the Requirement Traceability Matrix from the test design module — often connect directly to Jira issues, linking test cases to the stories and bugs they verify.</p>`,
     tip:"A well-built dashboard should answer a real question at a glance — like 'how many High priority bugs are still open this Sprint?' — not just look busy.",
     mistake:"Building filters and dashboards nobody actually checks regularly — a dashboard only has value if it answers a question the team actually needs answered.",
     example:"A 'This Sprint's Open Bugs by Priority' filter lets the whole team instantly see if any High priority defects are still blocking Sprint completion.",
@@ -464,7 +464,7 @@ const CHAPTERS = [
         {term:"Traceability Link", def:"A connection between a test case and the requirement it verifies"}
       ]},
     quiz:[
-      {q:"A Jira filter's main purpose is to...", opts:["Delete old issues automatically","Surface issues matching specific criteria, like assignee or priority","Change an issue's type permanently","Replace the need for a Sprint Board"], correct:1, exp:"Filters query and surface issues based on chosen criteria."},
+      {q:"A Jira filter's main purpose is to...", opts:["Hide issues from people outside the project team","Find issues that match set criteria","Change an issue's type permanently","Replace the need for a Sprint Board"], correct:1, exp:"Filters query and surface issues based on chosen criteria."},
       {q:"A dashboard should...", opts:["Look impressive but answer no real question","Answer a real, actionable question the team needs at a glance","Only be viewed once, at project kickoff","Replace individual issue tracking entirely"], correct:1, exp:"Useful dashboards exist to answer specific, real, recurring questions."},
       {q:"How does test management connect to Jira?", opts:["It doesn't — they're unrelated","Test cases and traceability links can connect directly to tracked Jira issues","Only developers use test management tools","Test management replaces the Product Backlog"], correct:1, exp:"Test management practices like traceability link naturally into issue tracking."}
     ]
@@ -473,7 +473,7 @@ const CHAPTERS = [
     id:"c20", num:20, title:"Mini Sprint Simulation", eyebrow:"Sector: Practice Run",
     badge:"Sprint Veteran",
     story:"The Handler: <b>\u201cOne more practice run before the real Sprint. Show me you know the shape of the whole cycle.\u201d</b>",
-    objectives:["Sequence a complete Sprint workflow from refinement to retrospective","Connect every concept from this case file into one coherent cycle","Prepare for the full Final Boss Sprint simulation"],
+    objectives:["Sequence a complete Sprint workflow from refinement to retrospective","Connect every concept from this module into one coherent cycle","Prepare for the full Final Boss Sprint simulation"],
     explainHTML:`
       <p>The complete cycle you've learned: <strong>Backlog Refinement \u2192 Sprint Planning \u2192 Daily Scrum \u2192 Testing \u2192 Bug Reporting \u2192 Retest \u2192 Sprint Review \u2192 Sprint Retrospective</strong>.</p>`,
     tip:"When a real Sprint feels chaotic, this sequence is your anchor — it tells you what should be happening right now, and what comes next.",
@@ -484,7 +484,7 @@ const CHAPTERS = [
     quiz:[
       {q:"What typically happens right before Sprint Planning?", opts:["Sprint Retrospective of the same Sprint","Backlog Refinement","Sprint Review of the same Sprint","Retest"], correct:1, exp:"Refinement prepares and clarifies backlog items before they're planned into a Sprint."},
       {q:"Where does 'Retest' fall in the cycle?", opts:["Before any bugs are found","After Bug Reporting, once a fix is ready to verify","At the very start of the Sprint","It isn't part of the cycle"], correct:1, exp:"Retest verifies a fix after a bug has been reported and addressed."},
-      {q:"Why does Daily Scrum happen throughout the Sprint, not just once?", opts:["It's optional filler","The Sprint is a continuous process needing ongoing daily coordination, not just two isolated bookend events","It replaces Sprint Review","It only matters in the first week"], correct:1, exp:"Daily coordination keeps the whole team aligned throughout the entire Sprint, not just at its edges."}
+      {q:"Why does Daily Scrum happen throughout the Sprint, not just once?", opts:["Each event in Scrum has to be repeated at least once every 24 hours","Work changes daily, so the plan needs daily checks","It replaces Sprint Review","It only matters in the first week"], correct:1, exp:"Daily coordination keeps the whole team aligned throughout the entire Sprint, not just at its edges."}
     ]
   }
 ];
@@ -582,7 +582,7 @@ const BOSS_STAGES = [
 
 return {
   lead: "Your fifth assignment as a QA OPS recruit. Learn how real Agile teams work, and how to operate confidently inside Jira as a Junior QA Engineer.",
-  brief: "by the end of this case file you'll understand why Agile works, how Scrum's roles/events/artifacts fit together, how QA contributes at every Scrum event, and how to track backlogs, Sprints, and bugs professionally inside Jira.",
+  brief: "by the end of this module you'll understand why Agile works, how Scrum's roles/events/artifacts fit together, how QA contributes at every Scrum event, and how to track backlogs, Sprints, and bugs professionally inside Jira.",
   outcomes: ["20 hands-on chapters, each with a unique interactive exercise","A full interactive Jira-style bug filing exercise","A realistic Final Boss mission running an entire Sprint as the team's QA Engineer"],
   chapters: CHAPTERS,
   final: { title: "NimbusCart Sprint 14 — Full QA Simulation", stages: BOSS_STAGES,

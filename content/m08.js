@@ -1,16 +1,16 @@
-/* Case File 08. Content only: the engine lives in js/lesson.js and js/widgets.js. */
+/* m08. Content only: the engine lives in js/lesson.js and js/widgets.js. */
 QA.module("m08", function (h) {
 const CHAPTERS = [
   {
     id:"c1", num:1, title:"Introduction to Databases", eyebrow:"Sector: Database Foundations",
     badge:"Database Recruit",
-    story:"The Handler opens Case File 08. <b>\u201cEvery bit of data you've tested through this API actually lives somewhere, recruit. Time to go underneath.\u201d</b>",
+    story:"The Handler opens the SQL module. <b>\u201cEvery bit of data you've tested through this API actually lives somewhere, recruit. Time to go underneath.\u201d</b>",
     objectives:["Define what a database is","Understand why applications need one","Recognize the database as the source of truth"],
     explainHTML:`
-      <p>A <strong>database</strong> is an organized system for storing, retrieving, and managing data reliably — far beyond what a simple file could handle safely for many users at once. Every product, order, and user account you tested through NimbusCart's API in Case File 07 is actually stored in a real database underneath it.</p>`,
+      <p>A <strong>database</strong> is an organized system for storing, retrieving, and managing data reliably — far beyond what a simple file could handle safely for many users at once. Every product, order, and user account you tested through NimbusCart's API in the API module is actually stored in a real database underneath it.</p>`,
     tip:"When in doubt about whether the API is lying or the UI is lying, the database is your tiebreaker — it's the actual source of truth.",
     mistake:"Trusting only what the UI or API shows without ever checking the underlying data — surface layers can have bugs that hide what's really stored.",
-    example:"NimbusCart's real backend (built in Case File 07) stores every product, cart item, and order in a real SQLite database, not in memory.",
+    example:"NimbusCart's real backend (built in the API module) stores every product, cart item, and order in a real SQLite database, not in memory.",
     activity:{ type:"matching", instructions:"Click a term, then click its correct definition.",
       pairs:[
         {term:"Database", def:"An organized system for storing, retrieving, and managing data reliably"},
@@ -19,8 +19,8 @@ const CHAPTERS = [
         {term:"Table", def:"A structured collection of related data, organized into rows and columns"}
       ]},
     quiz:[
-      {q:"A database is best described as...", opts:["A single file with no structure","An organized system for storing, retrieving, and managing data reliably","A type of API","A user interface"], correct:1, exp:"Databases provide organized, reliable data storage and retrieval."},
-      {q:"Why is the database considered the 'source of truth'?", opts:["It's always visible to users","It's where the real, authoritative data actually lives, beneath the UI and API","It's the fastest layer","It never contains bugs"], correct:1, exp:"UI and API layers can have bugs; the database holds the actual stored data."},
+      {q:"A database is best described as...", opts:["A single file with no structure","An organized system for storing and finding data","A set of files that only one program at a time can open and change","A user interface"], correct:1, exp:"Databases provide organized, reliable data storage and retrieval."},
+      {q:"Why is the database considered the 'source of truth'?", opts:["It's always visible to users","The UI and the API only show what is stored there","It always holds a newer version of the data than the API returns","It never contains bugs"], correct:1, exp:"UI and API layers can have bugs; the database holds the actual stored data."},
       {q:"Why might a tester check the database directly instead of trusting only the UI?", opts:["It's never necessary","The UI or API could have bugs that hide what's actually stored", "Databases are always wrong","It replaces the need for any other testing"], correct:1, exp:"Direct database checks catch bugs that surface layers might hide."}
     ]
   },
@@ -44,7 +44,7 @@ const CHAPTERS = [
     quiz:[
       {q:"A relational database organizes data into...", opts:["One giant table","Separate, related tables","Plain text files only","A single spreadsheet"], correct:1, exp:"Relational databases split data into focused, related tables."},
       {q:"A row in a table represents...", opts:["A single attribute","A single record","An entire table","A database connection"], correct:1, exp:"Each row is one individual record."},
-      {q:"Why does NimbusCart use separate tables for users, products, and orders?", opts:["It's required by law","Each table stays focused on one kind of data, which keeps the design clean and related tables can be connected","There's no reason, it's arbitrary","To make queries slower"], correct:1, exp:"Focused, separate tables are the core relational design principle."}
+      {q:"Why does NimbusCart use separate tables for users, products, and orders?", opts:["SQL allows only a limited number of columns in each table","Each table describes one kind of thing","There's no reason, it's arbitrary","To make queries slower"], correct:1, exp:"Focused, separate tables are the core relational design principle."}
     ]
   },
   {
@@ -88,9 +88,9 @@ const CHAPTERS = [
         {label:"order_id has no real meaning — it's just a coincidence in naming", correct:false, feedback:"Incorrect — a foreign key is a real, enforced relationship, not a naming coincidence."}
       ]},
     quiz:[
-      {q:"A foreign key is...", opts:["A random unrelated column","A column referencing the primary key of another table, creating a relationship","Always the same as a primary key","Only used for text data"], correct:1, exp:"Foreign keys are how relational databases connect tables together."},
+      {q:"A foreign key is...", opts:["A random unrelated column","A column that points to another table's primary key","Always the same as a primary key","A second primary key that is used when the first one is empty"], correct:1, exp:"Foreign keys are how relational databases connect tables together."},
       {q:"orders.user_id being a foreign key to users.id means...", opts:["Nothing meaningful","Each order is linked to exactly one specific user","Users can't place orders","Orders and users are unrelated"], correct:1, exp:"This is the classic one-to-many relationship: one user, many orders."},
-      {q:"Why trace foreign keys when investigating a data problem?", opts:["It's not useful","They map exactly how tables actually connect to each other","Foreign keys are decorative only","It only matters for developers"], correct:1, exp:"Foreign keys reveal the real structural connections in the data."}
+      {q:"Why trace foreign keys when investigating a data problem?", opts:["They show which user changed a row last, and at what time","They show how the tables really connect","Foreign keys are decorative only","It only matters for developers"], correct:1, exp:"Foreign keys reveal the real structural connections in the data."}
     ]
   },
   {
@@ -107,8 +107,8 @@ const CHAPTERS = [
       minTables:4 },
     quiz:[
       {q:"An ER diagram visually represents...", opts:["Only the API's endpoints","A database's tables and how they relate to each other","The frontend's component structure","Server uptime"], correct:1, exp:"ER diagrams map tables and their relationships."},
-      {q:"Why might exploring the live schema directly beat relying on an old diagram?", opts:["Diagrams are always more accurate","A live schema reflects the current real structure, while old diagrams can go stale","Diagrams are required by law","Live exploration is never useful"], correct:1, exp:"Schemas evolve — a live look is more trustworthy than a stale document."},
-      {q:"A foreign key shown in the Database Explorer represents...", opts:["A column with no real purpose","A real, enforced relationship connecting to another table's primary key","A type of index only","A deleted column"], correct:1, exp:"The Explorer surfaces real foreign key relationships from the live schema."}
+      {q:"Why might exploring the live schema directly beat relying on an old diagram?", opts:["Diagrams are always more accurate","A diagram can be out of date","A diagram cannot show how two tables are related","Live exploration is never useful"], correct:1, exp:"Schemas evolve — a live look is more trustworthy than a stale document."},
+      {q:"A foreign key shown in the Database Explorer represents...", opts:["A column with no real purpose","An enforced link to another table's primary key","A type of index only","A copy of a column, kept so that searches in the table run faster"], correct:1, exp:"The Explorer surfaces real foreign key relationships from the live schema."}
     ]
   },
   {
@@ -156,7 +156,7 @@ const CHAPTERS = [
         return {ok:true, msg:"Correct — found the 3 real products priced under $50."};
       }},
     quiz:[
-      {q:"WHERE is used to...", opts:["Sort results","Filter which rows are returned, based on a condition","Join two tables","Rename a column"], correct:1, exp:"WHERE filters rows based on a condition."},
+      {q:"WHERE is used to...", opts:["Choose which columns are returned","Choose which rows are returned","Join two tables","Rename a column"], correct:1, exp:"WHERE filters rows based on a condition."},
       {q:"To compare against a NULL value in SQL, you should use...", opts:["= NULL","IS NULL","== NULL","!NULL"], correct:1, exp:"NULL comparisons require IS NULL / IS NOT NULL, not =."},
       {q:"A precise WHERE clause is especially useful for QA because...", opts:["It's never useful","It lets you target the exact row relevant to a specific bug report quickly","It always returns every row","It replaces the need for a database entirely"], correct:1, exp:"Targeted filtering speeds up focused investigation significantly."}
     ]
@@ -170,7 +170,7 @@ const CHAPTERS = [
       <p><strong>ORDER BY</strong> sorts results by a column, ascending (<code>ASC</code>, the default) or descending (<code>DESC</code>). <strong>LIMIT</strong> caps how many rows come back. Together, <code>ORDER BY price ASC LIMIT 3</code> answers 'what are the 3 cheapest products?' directly.</p>`,
     tip:"Testing pagination? ORDER BY combined with LIMIT and OFFSET is exactly how the API itself likely implements it — understanding this helps you verify pagination correctness at the database level too.",
     mistake:"Forgetting ORDER BY before LIMIT — without an explicit sort, 'the first 3 rows' is not a reliable or meaningful result.",
-    example:"NimbusCart's product search API's sortBy=price&limit=3 (from Case File 07) is doing essentially this exact SQL under the hood.",
+    example:"NimbusCart's product search API's sortBy=price&limit=3 (from the API module) is doing essentially this exact SQL under the hood.",
     activity:{ type:"sqllab", instructions:"Write a query that retrieves the 3 cheapest products, sorted from cheapest to most expensive.",
       task:"Retrieve the 3 cheapest products, sorted cheapest first.",
       starter:"", hint:"SELECT * FROM products ORDER BY price ASC LIMIT 3;",
@@ -186,7 +186,7 @@ const CHAPTERS = [
     quiz:[
       {q:"ORDER BY price DESC sorts...", opts:["Cheapest first","Most expensive first","Alphabetically","Randomly"], correct:1, exp:"DESC means descending — highest values first."},
       {q:"LIMIT is used to...", opts:["Sort results","Cap the number of rows returned","Filter by a condition","Rename a table"], correct:1, exp:"LIMIT restricts how many rows come back."},
-      {q:"Why is ORDER BY important before using LIMIT?", opts:["It isn't important","Without an explicit sort, 'the first N rows' isn't a meaningful or reliable result","LIMIT doesn't work without ORDER BY","ORDER BY is required by SQL syntax"], correct:1, exp:"An unsorted LIMIT gives an arbitrary, unreliable subset."}
+      {q:"Why is ORDER BY important before using LIMIT?", opts:["LIMIT counts from the last row that was inserted into the table","Without it, the first N rows can be any rows","LIMIT doesn't work without ORDER BY","ORDER BY is required by SQL syntax"], correct:1, exp:"An unsorted LIMIT gives an arbitrary, unreliable subset."}
     ]
   },
   {
@@ -211,7 +211,7 @@ const CHAPTERS = [
     quiz:[
       {q:"Which statement adds a brand-new row to a table?", opts:["SELECT","UPDATE","INSERT","DELETE"], correct:2, exp:"INSERT creates new rows."},
       {q:"An UPDATE or DELETE with no WHERE clause affects...", opts:["Nothing at all","Every single row in the table","Only the first row","Only rows created today"], correct:1, exp:"Without a WHERE clause, the statement applies to the entire table — a common, serious mistake."},
-      {q:"Why does this module's SQL Lab run against an isolated database?", opts:["It doesn't — it uses the live app data","So real INSERT/UPDATE/DELETE practice never risks NimbusCart's actual live application data","Isolated databases are faster","There's no real reason"], correct:1, exp:"Isolation lets students safely practice real, permanent data changes."}
+      {q:"You need to practise DELETE statements. Where should you run them?", opts:["On production, inside a transaction that you plan to roll back","On a separate copy of the data","On the shared test database, late in the day when it is quiet","On production, after you make a backup of the affected table"], correct:1, exp:"A separate copy means that a mistake costs nothing. The SQL lab in this course works the same way."}
     ]
   },
   {
@@ -240,7 +240,7 @@ const CHAPTERS = [
     quiz:[
       {q:"COUNT(*) returns...", opts:["The sum of a column","The number of rows","The average of a column","The largest value in a column"], correct:1, exp:"COUNT(*) counts rows."},
       {q:"Aggregate functions by default...", opts:["Include NULL values in the calculation","Ignore NULL values, which can skew results if unaccounted for","Always return zero","Only work on text columns"], correct:1, exp:"NULLs are excluded by default from most aggregate calculations."},
-      {q:"SUM(quantity * unit_price) across order_items is useful for...", opts:["Nothing testing-related","Verifying an order's stored total actually matches its real line items","Sorting products","Deleting old orders"], correct:1, exp:"This is a classic data-integrity reconciliation check."}
+      {q:"SUM(quantity * unit_price) across order_items is useful for...", opts:["Nothing testing-related","Checking a stored order total against its lines","Finding the products that have not been ordered since the last sale","Deleting old orders"], correct:1, exp:"This is a classic data-integrity reconciliation check."}
     ]
   },
   {
@@ -264,9 +264,9 @@ const CHAPTERS = [
         return {ok:true, msg:"Correct — found the 2 categories with more than one product."};
       }},
     quiz:[
-      {q:"GROUP BY is used to...", opts:["Sort individual rows","Group rows sharing a value so you can aggregate within each group","Filter rows before grouping","Delete duplicate rows"], correct:1, exp:"GROUP BY enables per-group aggregation."},
-      {q:"Why can't WHERE filter on COUNT(*) > 1?", opts:["It actually can","WHERE filters rows before grouping happens, so the aggregate doesn't exist yet at that point","COUNT(*) is invalid in SQL","WHERE only works on text columns"], correct:1, exp:"HAVING exists specifically because WHERE runs too early for aggregate filtering."},
-      {q:"HAVING is used to...", opts:["Sort grouped results","Filter grouped results based on an aggregate value","Rename a table","Create an index"], correct:1, exp:"HAVING filters after grouping/aggregation, unlike WHERE."}
+      {q:"GROUP BY is used to...", opts:["Sort the rows by a value before they are shown","Collect rows that share a value","Filter rows before grouping","Delete duplicate rows"], correct:1, exp:"GROUP BY enables per-group aggregation."},
+      {q:"Why can't WHERE filter on COUNT(*) > 1?", opts:["COUNT(*) returns text, and WHERE can only compare numbers and dates","The count does not exist until rows are grouped","COUNT(*) is invalid in SQL","WHERE only works on text columns"], correct:1, exp:"HAVING exists specifically because WHERE runs too early for aggregate filtering."},
+      {q:"HAVING is used to...", opts:["Sort grouped results","Filter groups by an aggregate","Filter single rows before they are put in groups","Create an index"], correct:1, exp:"HAVING filters after grouping/aggregation, unlike WHERE."}
     ]
   },
   {
@@ -278,7 +278,7 @@ const CHAPTERS = [
       <p>An <strong>INNER JOIN</strong> combines rows from two tables based on a matching column — typically a foreign key matching a primary key. It only returns rows where a match exists on <em>both</em> sides. <code>order_items INNER JOIN products ON products.id = order_items.product_id</code> lets you see each order item alongside its actual product title.</p>`,
     tip:"If a JOIN unexpectedly returns fewer rows than you'd expect, check for rows on either side with no matching counterpart — INNER JOIN silently excludes them.",
     mistake:"Forgetting the ON clause, which usually produces a confusing 'cross join' — every row from one table matched with every row from the other.",
-    example:"NimbusCart's own GET /api/orders/:id endpoint (from Case File 07) performs essentially this exact JOIN internally.",
+    example:"NimbusCart's own GET /api/orders/:id endpoint (from the API module) performs essentially this exact JOIN internally.",
     activity:{ type:"sqllab", instructions:"List each order item together with the product's title, using an INNER JOIN.",
       task:"Join order_items to products to show each order item's quantity, unit_price, and the product's title.",
       starter:"", hint:"SELECT order_items.*, products.title FROM order_items INNER JOIN products ON products.id = order_items.product_id;",
@@ -290,8 +290,8 @@ const CHAPTERS = [
       }},
     quiz:[
       {q:"INNER JOIN returns...", opts:["Every row from both tables regardless of a match","Only rows where a match exists on both sides","Only rows from the first table","Only rows from the second table"], correct:1, exp:"INNER JOIN requires a match on both sides to include a row."},
-      {q:"What commonly happens if you forget the ON clause in a JOIN?", opts:["The query fails to run entirely","A confusing 'cross join' pairing every row from one table with every row from the other","It silently returns zero rows","Nothing changes"], correct:1, exp:"A missing ON clause typically produces a full cross join of every combination."},
-      {q:"Why might a JOIN return fewer rows than expected?", opts:["JOINs always return every row","Rows on either side with no matching counterpart get silently excluded by INNER JOIN","JOINs are randomized","It's always a bug"], correct:1, exp:"Unmatched rows are exactly what INNER JOIN leaves out."}
+      {q:"What commonly happens if you forget the ON clause in a JOIN?", opts:["The query fails to run entirely","Every row is paired with every other row","It silently returns zero rows","The database matches the two tables by their first column instead"], correct:1, exp:"A missing ON clause typically produces a full cross join of every combination."},
+      {q:"Why might a JOIN return fewer rows than expected?", opts:["JOINs always return every row","INNER JOIN drops rows that have no match","JOINs are randomized","INNER JOIN removes rows that hold the same value more than once"], correct:1, exp:"Unmatched rows are exactly what INNER JOIN leaves out."}
     ]
   },
   {
@@ -315,7 +315,7 @@ const CHAPTERS = [
     quiz:[
       {q:"A LEFT JOIN guarantees...", opts:["Only matched rows appear","Every row from the left table appears, matched or not","Every row from the right table appears","No rows appear if there's any mismatch"], correct:1, exp:"LEFT JOIN preserves every left-table row regardless of a match."},
       {q:"An unmatched row in a LEFT JOIN shows what for the right table's columns?", opts:["Zero","An empty string","NULL","The word 'missing'"], correct:2, exp:"Unmatched columns from the right table appear as NULL."},
-      {q:"LEFT JOIN + WHERE right.id IS NULL is a classic pattern for...", opts:["Sorting data","Finding orphaned or missing related records","Deleting duplicate rows","Creating an index"], correct:1, exp:"This pattern surfaces exactly the rows with no matching counterpart."}
+      {q:"LEFT JOIN + WHERE right.id IS NULL is a classic pattern for...", opts:["Finding records that appear in both tables at once","Finding records with a missing partner","Deleting duplicate rows","Creating an index"], correct:1, exp:"This pattern surfaces exactly the rows with no matching counterpart."}
     ]
   },
   {
@@ -338,7 +338,7 @@ const CHAPTERS = [
       }},
     quiz:[
       {q:"A subquery is...", opts:["A query that never returns results","A query nested inside another query","A type of table","A syntax error"], correct:1, exp:"Subqueries are nested queries used within a larger query."},
-      {q:"Why use a subquery instead of a hardcoded average value?", opts:["Hardcoded values are always better","A subquery recalculates automatically, so it never goes stale as data changes","Subqueries are always faster","There's no real difference"], correct:1, exp:"Subqueries stay accurate automatically; hardcoded values can silently go stale."},
+      {q:"Why use a subquery instead of a hardcoded average value?", opts:["Hardcoded values are always better","It is calculated again each time you run it","Subqueries are always faster","It is calculated once and saved, so later runs of the query are faster"], correct:1, exp:"Subqueries stay accurate automatically; hardcoded values can silently go stale."},
       {q:"WHERE price > (SELECT AVG(price) FROM products) finds...", opts:["The cheapest product only","Products priced above the catalog's own average","Every product in the catalog","Products with a NULL price"], correct:1, exp:"The subquery calculates the average, then the outer query filters against it."}
     ]
   },
@@ -365,9 +365,9 @@ const CHAPTERS = [
         return {ok:true, msg:"Correct — every product labeled with the right price tier."};
       }},
     quiz:[
-      {q:"A CASE statement in SQL is best compared to...", opts:["A loop","If/else conditional logic, evaluated per row","A JOIN","A subquery only"], correct:1, exp:"CASE brings conditional branching logic directly into a query."},
-      {q:"Forgetting the ELSE branch in a CASE statement causes...", opts:["A syntax error every time","Rows matching no WHEN condition to return NULL instead of a clear label","The query to return no rows at all","Nothing — ELSE is never needed"], correct:1, exp:"Without ELSE, unmatched rows fall through to NULL."},
-      {q:"CASE statements are especially useful for...", opts:["Deleting rows","Turning raw data into human-readable labels directly in a query","Creating new tables","Enforcing foreign keys"], correct:1, exp:"CASE lets you generate readable categorical labels straight from SQL."}
+      {q:"A CASE statement in SQL is best compared to...", opts:["A filter that removes rows before sorting","If/else logic for each row","A JOIN","A subquery only"], correct:1, exp:"CASE brings conditional branching logic directly into a query."},
+      {q:"Forgetting the ELSE branch in a CASE statement causes...", opts:["The label of the last WHEN for all of the remaining rows","NULL for rows that match no condition","The query to return no rows at all","Nothing — ELSE is never needed"], correct:1, exp:"Without ELSE, unmatched rows fall through to NULL."},
+      {q:"CASE statements are especially useful for...", opts:["Combining rows from two tables that have no key in common","Turning raw values into readable labels","Creating new tables","Enforcing foreign keys"], correct:1, exp:"CASE lets you generate readable categorical labels straight from SQL."}
     ]
   },
   {
@@ -393,7 +393,7 @@ const CHAPTERS = [
     quiz:[
       {q:"A View is best described as...", opts:["A temporary table that disappears after one query","A saved, named query you can select from like a table","A type of index","A backup of a table"], correct:1, exp:"Views are saved, reusable named queries."},
       {q:"A CTE (WITH ... AS) differs from a View because it's...", opts:["Permanent and saved to the database","Temporary and scoped to just the one query it's used in","Identical to a View in every way","Only usable in DELETE statements"], correct:1, exp:"CTEs exist only for the duration of the single query using them."},
-      {q:"Why create a View for a frequently-repeated complex query?", opts:["It's never worth the effort","It standardizes the definition so the whole team uses the exact same logic","Views make queries slower","Views replace the need for tables"], correct:1, exp:"A shared View avoids subtly inconsistent, hand-copied query logic across a team."}
+      {q:"Why create a View for a frequently-repeated complex query?", opts:["It's never worth the effort","Everyone uses the same definition","The database keeps older results for comparison","Views replace the need for tables"], correct:1, exp:"A shared View avoids subtly inconsistent, hand-copied query logic across a team."}
     ]
   },
   {
@@ -416,7 +416,7 @@ const CHAPTERS = [
     quiz:[
       {q:"A transaction groups operations so that...", opts:["Each operation is independent of the others","They all succeed together, or all roll back together","Only the first operation matters","They run in a random order"], correct:1, exp:"Transactions provide all-or-nothing guarantees across grouped operations."},
       {q:"In ACID, the 'A' stands for...", opts:["Availability","Atomicity","Accuracy","Authorization"], correct:1, exp:"Atomicity means all-or-nothing execution."},
-      {q:"Why does checkout specifically need transactional safety?", opts:["It doesn't — checkout is simple","It touches multiple tables at once, and a partial failure could corrupt the data if not handled atomically","Transactions only matter for reads","Checkout never fails"], correct:1, exp:"Multi-table operations are exactly where transactions matter most."}
+      {q:"Why does checkout specifically need transactional safety?", opts:["It doesn't — checkout is simple","It changes several tables that must agree","Transactions only matter for reads","It is the slowest query, so other users have to wait until it is done"], correct:1, exp:"Multi-table operations are exactly where transactions matter most."}
     ]
   },
   {
@@ -438,8 +438,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"An index primarily exists to...", opts:["Prevent duplicate data","Speed up lookups on a column","Enforce relationships between tables","Encrypt sensitive data"], correct:1, exp:"Indexes speed up queries, much like a book's index."},
-      {q:"A UNIQUE constraint on users.email means...", opts:["Emails can repeat freely","No two users can share the same email value, enforced by the database itself","Email is optional","Email must always be lowercase"], correct:1, exp:"UNIQUE prevents duplicate values in that column, guaranteed by the database."},
-      {q:"Why not rely on application-level validation alone?", opts:["Application validation is always sufficient","Database-level constraints are a real, unbypassable backstop no application bug can skip", "Constraints slow down every query significantly","There's no meaningful difference"], correct:1, exp:"Constraints enforce rules at the database level regardless of application bugs."}
+      {q:"A UNIQUE constraint on users.email means...", opts:["Emails can repeat freely","The database refuses a repeated email","The database replaces the old row when an email is repeated","Email must always be lowercase"], correct:1, exp:"UNIQUE prevents duplicate values in that column, guaranteed by the database."},
+      {q:"Why not rely on application-level validation alone?", opts:["Application validation is always sufficient","A bug in the application can skip its checks", "Constraints slow down every query significantly","The application cannot read the data types of the database columns"], correct:1, exp:"Constraints enforce rules at the database level regardless of application bugs."}
     ]
   },
   {
@@ -460,9 +460,9 @@ const CHAPTERS = [
         {label:"Assume it worked since no error appeared anywhere", correct:false, feedback:"Incorrect — absence of a visible error is not the same as confirmed correct data."}
       ]},
     quiz:[
-      {q:"Database testing primarily means...", opts:["Only testing the UI","Directly validating data in storage, not just trusting the UI or API's claims","Never using SQL","Testing only performance"], correct:1, exp:"Database testing confirms the real, stored effect of an action."},
-      {q:"Why isn't a 201 Created API response alone sufficient proof of correct data?", opts:["It's always sufficient","The response could be wrong or incomplete; direct database confirmation is more reliable","201 responses never happen","API responses are irrelevant to testing"], correct:1, exp:"Direct data confirmation catches bugs a response alone might miss."},
-      {q:"After testing checkout, the most thorough validation approach is to...", opts:["Only check the UI's success message","Query the actual orders and order_items tables to confirm correct real records","Do nothing further","Restart the application"], correct:1, exp:"Direct SQL validation confirms the real underlying effect."}
+      {q:"Database testing primarily means...", opts:["Only testing the UI","Checking the stored data directly","Checking that the database server restarts after a failure","Testing only performance"], correct:1, exp:"Database testing confirms the real, stored effect of an action."},
+      {q:"Why isn't a 201 Created API response alone sufficient proof of correct data?", opts:["A 201 only means that the request is waiting in a queue on the server","The response can be wrong about what was saved","201 responses never happen","API responses are irrelevant to testing"], correct:1, exp:"Direct data confirmation catches bugs a response alone might miss."},
+      {q:"After testing checkout, the most thorough validation approach is to...", opts:["Only check the UI's success message","Look up the new rows in orders and order_items","Repeat the same order twice and compare both of the success messages","Restart the application"], correct:1, exp:"Direct SQL validation confirms the real underlying effect."}
     ]
   },
   {
@@ -487,7 +487,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"UI validation primarily confirms...", opts:["What's stored in the database","What the user actually sees and can do","The HTTP status code","Nothing useful"], correct:1, exp:"UI validation checks the user-facing experience."},
-      {q:"API validation primarily confirms...", opts:["The visual design","The contract between client and server — status codes and response shape","Only database structure","Nothing measurable"], correct:1, exp:"API validation checks the client-server contract."},
+      {q:"API validation primarily confirms...", opts:["The stored rows and the constraints that protect them","The status codes and the shape of the response","Only database structure","Nothing measurable"], correct:1, exp:"API validation checks the client-server contract."},
       {q:"Why check all three layers when investigating a hard-to-pin-down bug?", opts:["It's unnecessary — one layer is always enough","A bug can hide in any single layer while the others look completely fine","Checking multiple layers always wastes time","UI, API, and database always fail together"], correct:1, exp:"Layer-by-layer checking is exactly how you isolate which layer actually has the bug."}
     ]
   }
@@ -579,7 +579,7 @@ const BOSS_STAGES = [
 
 return {
   lead: "Your eighth assignment as a QA OPS recruit. Learn relational databases and professional SQL, using a real SQL Lab against a real, isolated database.",
-  brief: "by the end of this case file you'll understand relational database design, be able to write real professional SQL — SELECT, JOIN, GROUP BY, subqueries, and more — and know exactly when and how to validate data directly against a database during QA work.",
+  brief: "by the end of this module you'll understand relational database design, be able to write real professional SQL — SELECT, JOIN, GROUP BY, subqueries, and more — and know exactly when and how to validate data directly against a database during QA work.",
   outcomes: ["20 hands-on chapters, most practiced in a real SQL Lab against a real database","A live Database Explorer for inspecting NimbusCart's real schema and data","A realistic Final Boss investigation: \"customers report that completed orders sometimes disappear\""],
   chapters: CHAPTERS,
   final: { title: "The Case of the Disappearing Orders", stages: BOSS_STAGES,

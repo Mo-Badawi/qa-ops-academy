@@ -14,7 +14,7 @@
   document.addEventListener("qa:xp", xp);
 
   QA.go = async () => {
-    const h = decodeURIComponent(location.hash.slice(1)) || "map", my = ++token; if (stop) { try { stop(); } catch (e) { /* page already gone */ } stop = null; } if (QA.packs && QA.packs.dsa) QA.packs.dsa.stop();
+    let h = location.hash.slice(1) || "map"; const my = ++token; try { h = decodeURIComponent(h); } catch (e) { /* a broken address shows the "No such stop" page */ } theme(); if (stop) { try { stop(); } catch (e) { /* page already gone */ } stop = null; } if (QA.packs && QA.packs.dsa) QA.packs.dsa.stop();
     view.onclick = null; view.className = ""; const box = document.createElement("div"); view.replaceChildren(box);
     const lab = /^lab-(\w+)$/.exec(h), fin = /^(m\d\d)-final$/.exec(h), top = NAV.some((n) => n[0] === h) ? h : lab ? "practice" : "map"; chrome(top); let r;
     try {
@@ -42,5 +42,10 @@
 
   theme(); const got = QA.maybeImport(); QA.go(); if (got) QA.toast(T(`Imported ${got} finished lessons from the earlier versions`, `استوردنا ${got} درس من النسخ السابقة`), "big");
   // Offline support, only where the course is served as its own site.
+  // An answer button is disabled once it is used. For keyboard users, focus then moves to the next thing they can use, not to the top of the page.
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("#view button"); if (!b || e.detail || !b.matches(".opt,.qopt,.pair,.hot,.log button")) return;
+    setTimeout(() => { if (!b.disabled || (document.activeElement && document.activeElement !== document.body && document.activeElement !== b)) return; const all = [...document.querySelectorAll("#view button,#view a[href],#view input,#view textarea,#view select")].filter((x) => x === b || (!x.disabled && x.offsetParent)), box = b.closest(".q,.quiz-q,.pairs,.log,.opts"), in_ = box && all.find((x) => x !== b && box.contains(x) && !x.disabled), n = in_ || all[all.indexOf(b) + 1]; if (n) n.focus(); });
+  });
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && document.querySelector("link[rel=manifest]") && window.top === window) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();

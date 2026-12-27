@@ -24,3 +24,10 @@ test("every exercise can be solved", () => {
 });
 test("the sample solution of every code exercise passes its own checks", () => { const bad = []; each((t, a, w) => { if (t !== "codelab") return; (a.requiredPatterns || []).forEach((p) => { if (!p.regex.test(a.hint)) bad.push(`${w}: "${p.label}"`); }); (a.forbiddenPatterns || []).forEach((p) => { if (p.regex.test(a.hint)) bad.push(`${w}: forbidden "${p.label}"`); }); if ((a.requiredPatterns || []).every((p) => p.regex.test(a.starterCode || ""))) bad.push(w + ": already solved by its starter"); }); assert.deepEqual(bad, []); });
 test("no file loads scripts, styles or pictures from other sites, except the fonts", () => { for (const f of ["index.html", ...fs.readdirSync(path.join(__dirname, "../content")).map((x) => "content/" + x)]) for (const m of fs.readFileSync(path.join(__dirname, "..", f), "utf8").matchAll(/<(?:script|img|link|iframe)[^>]+(?:src|href)="(https?:[^"]+)"/g)) assert.match(m[1], /^https:\/\/fonts\./, f); });
+test("the right answer cannot be guessed from its length", () => {
+  const longest = BANK.filter((b) => { const L = b[2].map((o) => o.length), rest = L.filter((_, i) => i !== b[3]); return L[b[3]] > Math.max(...rest); }), odd = longest.filter((b) => b[2][b[3]].length > 1.8 * Math.max(...b[2].filter((_, i) => i !== b[3]).map((o) => o.length)));
+  assert.deepEqual(odd.map((b) => b[0]), []); assert.ok(longest.length / BANK.length < 0.42, `the longest option is right in ${Math.round((longest.length / BANK.length) * 100)}% of the questions`);
+});
+test("every question stands on its own: explained, not repeated, no old course names", () => {
+  const seen = new Set(); BANK.forEach((b) => { const k = b[1].toLowerCase().replace(/\W+/g, " ").trim(); assert.ok(!seen.has(k), b[0] + " repeats a question"); seen.add(k); assert.ok(b[4].length > 8, b[0] + " has no explanation"); if (b[5]) assert.ok(b[5][2], b[0] + " has no Arabic explanation"); assert.doesNotMatch(b.slice(1, 5).flat().join(" "), /case file|\bmount[A-Z]/i, b[0]); assert.ok(b[1].length > 10, b[0] + " is too short to understand in an exam"); });
+});

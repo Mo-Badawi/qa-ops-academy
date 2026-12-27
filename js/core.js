@@ -34,18 +34,63 @@
   const fresh = () => ({ v: 1, xp: 0, earned: {}, done: {}, finals: {}, ex: {}, srs: {}, days: {}, badges: {}, notes: {}, marks: {},
     evidence: [], exams: [], labs: {}, name: "", last: "", lang: "", theme: "auto", sound: true, resume: null, packs: {} });
   function read(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
-  const saved = read(KEY);
-  const S = (QA.S = Object.assign(fresh(), saved || {}));
-  let saveT = 0;
-  QA.saveNow = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode: keep going in memory */ } };
+  // Saved progress can be damaged, edited by hand or come from someone else's file. Every value is forced to the type
+  // the pages expect, so bad data can neither break a page nor carry markup into one.
+  const isObj = (o) => !!o && typeof o === "object" && !Array.isArray(o);
+  const num = (x) => (Number.isFinite(+x) && x !== null && typeof x !== "object" ? Math.max(0, +x) : 0), str = (x) => (typeof x === "string" ? x : typeof x === "number" ? String(x) : "");
+  const date = (x) => (/^\d{4}-\d\d-\d\d$/.test(x) ? x : QA.day());
+  const map = (o, f) => { const r = {}; if (isObj(o)) Object.keys(o).forEach((k) => { if (/^[\w.-]{1,80}$/.test(k) && k !== "__proto__") { const v = f(o[k]); if (v !== undefined) r[k] = v; } }); return r; };
+  const rows = (a, f) => (Array.isArray(a) ? a.filter(isObj).map(f) : []);
+  const tidy = (o) => {
+    const l = isObj(o.labs) ? o.labs : {}, h = isObj(l.hunt) ? l.hunt : {}, a = isObj(l.arena) ? l.arena : {}, x = o.exam, r = Object.assign(fresh(), {
+      xp: Math.round(num(o.xp)), earned: map(o.earned, () => 1), done: map(o.done, date), ex: map(o.ex, () => 1), days: map(o.days, num), badges: map(o.badges, () => 1), notes: map(o.notes, (v) => str(v) || undefined), marks: map(o.marks, () => 1), packs: map(o.packs, (v) => v),
+      finals: map(o.finals, (v) => (isObj(v) ? Object.assign({ at: date(v.at), clean: num(v.clean) }, v.total ? { total: num(v.total) } : {}, v.imported ? { imported: true } : {}) : undefined)),
+      srs: map(o.srs, (v) => (isObj(v) ? { b: Math.min(5, Math.round(num(v.b))), n: num(v.n), w: num(v.w), d: date(v.d) } : undefined)),
+      evidence: rows(o.evidence, (e) => ({ id: str(e.id), kind: str(e.kind), title: str(e.title), detail: str(e.detail), at: date(e.at) })), exams: rows(o.exams, (e) => ({ id: str(e.id), pct: num(e.pct), ok: num(e.ok), n: num(e.n), at: date(e.at) })),
+      name: str(o.name).slice(0, 60), last: str(o.last), lang: o.lang === "ar" ? "ar" : "", theme: /^(light|dark)$/.test(o.theme) ? o.theme : "auto", sound: o.sound !== false, resume: isObj(o.resume) ? { summary: str(o.resume.summary), bullet: str(o.resume.bullet) } : null, labs: {}
+    });
+    if (l.dojo) r.labs.dojo = map(l.dojo, (v) => str(v) || undefined); if (l.arena) r.labs.arena = { code: map(a.code, (v) => str(v) || undefined), best: map(a.best, num) };
+    if (l.hunt) r.labs.hunt = { total: num(h.total), runs: rows(h.runs, (e) => ({ seed: num(e.seed), lv: str(e.lv), found: num(e.found), n: num(e.n), fp: num(e.fp), call: !!e.call, score: num(e.score), at: date(e.at) })).filter((e) => /^(warm|std|rel)$/.test(e.lv)) };
+    Object.keys(l).forEach((k) => { if (!(k in r.labs) && !/^(hunt|arena|dojo)$/.test(k)) r.labs[k] = map(l[k], (v) => (typeof v === "object" ? undefined : v)); });
+    if (o.imported) r.imported = true; if (o.epoch) r.epoch = num(o.epoch); if (o.reviews) r.reviews = num(o.reviews); r.exam = null;
+    if (isObj(x) && Array.isArray(x.ids) && x.ids.length && Number.isFinite(x.end)) r.exam = { id: str(x.id), ids: x.ids.map(str), ans: map(x.ans, num), flag: map(x.flag, () => 1), end: x.end, at: Math.min(x.ids.length - 1, Math.round(num(x.at))), seed: num(x.seed) };
+    return r;
+  };
+  const text = (() => { try { return localStorage.getItem(KEY); } catch (e) { return null; } })(), raw = read(KEY), saved = isObj(raw) ? raw : null;
+  const S = (QA.S = tidy(saved || {}));
+  // Unreadable progress is set aside, not overwritten, so it can still be rescued by hand.
+  if (text && !saved) { try { localStorage.setItem(KEY + ".damaged", text); } catch (e) { /* storage is full */ } }
+
+  /* Two tabs share one saved copy. Each save adds only what this tab changed since it last looked, so neither erases the other.
+     Finished work is never removed by a merge. Only a reset or a restore replaces everything, and it carries a newer epoch. */
+  const copy = (o) => (o === undefined ? undefined : JSON.parse(JSON.stringify(o))), same = (a, b) => JSON.stringify(a) === JSON.stringify(b); let seen = copy(S);
+  const blend = (mine, base, theirs, path) => {
+    new Set([...Object.keys(mine), ...Object.keys(theirs)]).forEach((k) => {
+      const m = mine[k], b = isObj(base) ? base[k] : undefined, t = theirs[k]; if (same(m, t) || same(t, b)) return;
+      if (isObj(m) && isObj(t)) { blend(m, b, t, path + "." + k); return; }
+      if (same(m, b)) { if (t === undefined && /^\.(done|earned|finals)\./.test(path + "." + k)) return; if (t === undefined) delete mine[k]; else mine[k] = copy(t); return; }
+      if (Array.isArray(m) && Array.isArray(t)) { const old = (b || []).map((x) => JSON.stringify(x)); mine[k] = m.filter((x) => !old.includes(JSON.stringify(x))).concat(copy(t)); return; }
+      if (typeof m === "number" && typeof t === "number" && /^\.(xp|reviews|days\.|labs\.hunt\.total)/.test(path + "." + k)) mine[k] = Math.max(0, t + m - (b || 0));
+    });
+  };
+  const sync = () => { const now = read(KEY); if (isObj(now)) { const t = tidy(now); if ((t.epoch || 0) > (S.epoch || 0)) { Object.keys(S).forEach((k) => delete S[k]); Object.assign(S, copy(t)); } else if ((t.epoch || 0) === (S.epoch || 0) && !same(t, seen)) blend(S, seen, t, ""); seen = t; return t; } };
+  addEventListener("storage", (e) => { if (e.key === KEY && e.newValue) { if (!same(sync(), S)) QA.save(); document.dispatchEvent(new Event("qa:xp")); } });
+  let saveT = 0, warned = false;
+  QA.saveNow = () => {
+    try { sync(); localStorage.setItem(KEY, JSON.stringify(S)); seen = copy(S); } catch (e) {
+      if (warned) return; warned = true; setTimeout(() => QA.toast(QA.T("This browser is not saving your progress. Download a progress file from the passport before you close the page.", "المتصفح ما عم يحفظ تقدمك. نزّل ملف التقدم من صفحة الجواز قبل ما تسكّر."), "big"), 0);
+    }
+  };
   QA.save = () => { clearTimeout(saveT); saveT = setTimeout(QA.saveNow, 120); };
   addEventListener("pagehide", QA.saveNow);
-  QA.reset = () => { const keep = { lang: S.lang, theme: S.theme, sound: S.sound }; Object.keys(S).forEach((k) => delete S[k]); Object.assign(S, fresh(), keep); QA.saveNow(); };
+  QA.reset = () => { const keep = { lang: S.lang, theme: S.theme, sound: S.sound }; put(Object.assign(fresh(), keep)); };
+  // Replaces everything on purpose, so it skips the merge with other tabs. The language and theme follow the new state.
+  const put = (o) => { Object.keys(S).forEach((k) => delete S[k]); Object.assign(S, o, { imported: true, epoch: Date.now() }); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* kept in memory */ } seen = copy(S); };
   QA.exportState = () => JSON.stringify(S);
   QA.importState = (text) => {
     const o = JSON.parse(text);
-    if (!o || o.v !== 1 || typeof o.xp !== "number" || typeof o.done !== "object") throw new Error("Not a QA OPS progress file");
-    Object.assign(S, fresh(), o); QA.saveNow();
+    if (!isObj(o) || o.v !== 1 || typeof o.xp !== "number" || !isObj(o.done)) throw new Error("Not a QA OPS progress file");
+    put(tidy(o));
   };
 
   /* ---------- one-time import of progress from the four original projects ---------- */

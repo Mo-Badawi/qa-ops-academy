@@ -11,9 +11,9 @@ L(1, "What Playwright changed", {
   activity: { type: "sorting", instructions: "Put each property with the tool it describes best.", buckets: ["Playwright", "Selenium"], items: [
     { label: "Trace viewer that replays a failed run", bucket: 0 }, { label: "Waits for an element to be ready before every click", bucket: 0 }, { label: "Can answer network requests itself, with no extra tool", bucket: 0 },
     { label: "Official bindings for Java, Python, C#, Ruby and JavaScript, on a W3C standard", bucket: 1 }, { label: "You choose and wire up the test runner yourself", bucket: 1 }, { label: "Drives the real Safari on macOS", bucket: 1 }] },
-  quiz: [q("What does Playwright check before it clicks a button?", ["That the page has no console errors", "That it is visible, stable, enabled and able to receive the click", "That two seconds have passed", "That the button has a test id"], 1, "These are the actionability checks. They remove most hand-written waits."),
+  quiz: [q("What does Playwright check before it clicks a button?", ["That the page has no console errors", "That it is visible, stable and enabled", "That every image and font on the page has been loaded", "That the button has a test id"], 1, "These are the actionability checks. They remove most hand-written waits."),
     q("A team has 900 stable Selenium tests. What is the sensible first step with Playwright?", ["Convert all 900 before writing anything new", "Delete the Selenium suite", "Avoid Playwright completely", "Write new coverage in it and leave the healthy tests alone"], 3, "Migration has to pay for itself. New work is where a new tool earns its place."),
-    q("Which statement about WebKit in Playwright is accurate?", ["It is a WebKit build, close to Safari but not the Safari app itself", "It is the same Safari your users run", "It needs an iPhone", "It cannot run on Linux"], 0, "It catches most Safari-type problems. For final sign-off on real Safari you still need a Mac or a device cloud.")]
+    q("Which statement about WebKit in Playwright is accurate?", ["It is close to Safari, but not Safari itself", "It is the same Safari your users run", "It is Chromium with Safari's user agent and the size of its window", "It cannot run on Linux"], 0, "It catches most Safari-type problems. For final sign-off on real Safari you still need a Mac or a device cloud.")]
 }),
 L(2, "Your first test, against a live page", {
   objectives: ["Read the shape of a Playwright test", "Sign in and assert the result", "Prove a test can fail"],
@@ -40,7 +40,7 @@ L(2, "Your first test, against a live page", {
   await expect(page.getByRole('heading', { name: 'Products' })).toBeVisible();
 });`, broken: [["signin", "Sign in does nothing"]] },
   quiz: [q("A test finishes green in 20 ms although it should open a page. What is the likeliest cause?", ["The site is very fast", "Playwright cached the page", "An await is missing, so the test ended early", "The browser is headless"], 2, "Without await the promise is never waited for and the test ends with nothing checked."),
-    q("Why does the lab also run your test on a broken build?", ["To slow it down", "To show the test detects the failure it was written for", "To check the browser version", "Because Playwright requires it"], 1, "Passing on good code is half the job. Detecting bad code is the other half."),
+    q("Why does the lab also run your test on a broken build?", ["To measure how much slower the broken build responds", "To show that the test can fail", "To check the browser version", "Because Playwright requires it"], 1, "Passing on good code is half the job. Detecting bad code is the other half."),
     q("What does each Playwright test get by default?", ["A new, isolated browser context", "The previous test's cookies", "A shared logged-in page", "A new computer"], 0, "Isolation means order does not matter and tests can run in parallel.")]
 }),
 L(3, "Locators that survive a redesign", {
@@ -63,7 +63,7 @@ L(3, "Locators that survive a redesign", {
 });`, alsoPass: [["next", "Next release: classes and ids renamed"]], broken: [["badge", "The cart count never updates"]] },
   quiz: [q("Which locator is most likely to survive a visual redesign?", ["locator('.btn.btn-lg.mt-3')", "locator('div:nth-child(4) > button')", "locator('//div[2]/button[1]')", "getByRole('button', { name: 'Place order' })"], 3, "The label and role change only when the product's meaning changes."),
     q("A click fails with 'strict mode violation: resolved to 3 elements'. What should you do?", ["Narrow the locator to the one you mean", "Add .first() and move on", "Turn strict mode off", "Add a two-second wait"], 0, "The error is telling you the test is ambiguous."),
-    q("When is getByTestId a reasonable choice?", ["Always, before anything else", "When no visible text or role identifies the element", "Never", "Only for buttons"], 1, "Test ids are stable but invisible to users, so they prove less.")]
+    q("When is getByTestId a reasonable choice?", ["Always, before anything else", "When no role or text identifies the element", "When the element has a role and a name but the text is translated", "Only for buttons"], 1, "Test ids are stable but invisible to users, so they prove less.")]
 }),
 L(4, "Assertions that wait", {
   objectives: ["Use web-first assertions", "Tell a retrying assertion from a snapshot of a value", "Remove fixed waits"],
@@ -105,7 +105,7 @@ function cartTotal(items: Product[]): number {
     { label: "interface User is declared", regex: /interface\s+User\s*\{/ }, { label: "email and password are strings", regex: /email\s*:\s*string[\s\S]*password\s*:\s*string/ }, { label: "role is optional", regex: /role\s*\?\s*:\s*string/ }, { label: "makeUser takes Partial<User>", regex: /makeUser\s*\([^)]*Partial\s*<\s*User\s*>/ }, { label: "makeUser returns User", regex: /\)\s*:\s*User\b/ }, { label: "overrides are spread last", regex: /\.\.\.\s*overrides\s*,?\s*\}/ }], forbiddenPatterns: [{ label: "No any", regex: /:\s*any\b/ }],
     hint: "interface User { email: string; password: string; role?: string }\n\nfunction makeUser(overrides: Partial<User> = {}): User {\n  return { email: `qa+${Date.now()}@nimbuscart.test`, password: 'nimbus123', ...overrides };\n}" },
   quiz: [q("What does role?: string mean?", ["role is a question", "role must be empty", "role may be a string or missing", "role is any type"], 2, "The question mark marks an optional field."),
-    q("Why spread overrides last in a factory?", ["It runs faster", "So a test's own values win over the defaults", "TypeScript requires it", "To copy the function"], 1, "Later keys replace earlier ones."),
+    q("Why spread overrides last in a factory?", ["So the defaults replace the values that a test forgot", "So the test's own values win", "TypeScript requires it", "To copy the function"], 1, "Later keys replace earlier ones."),
     q("When does TypeScript catch a wrong type?", ["Before the test runs", "Only in production", "After the test fails", "When the browser opens"], 0, "The checker reads the source, so mistakes surface in the editor or in CI.")]
 }),
 L(6, "Fixtures and page objects", {
@@ -138,8 +138,8 @@ use: { storageState: 'auth/shopper.json' }</pre>`,
   example: "NimbusCart's checkout tests went from 40 seconds to 9 each once sign-in and cart setup moved to the API.",
   activity: { type: "order", instructions: "Put the steps of a fast, independent checkout test in order.", items: ["Create a unique user through the API", "Add a product to that user's cart through the API", "Open the checkout page with the saved session", "Pay in the browser, as a shopper would", "Assert the confirmation on screen", "Check through the API that the order was stored"] },
   quiz: [q("Why create test data through the API?", ["The interface cannot create data", "It is faster and unrelated screens cannot break the test", "It avoids needing assertions", "APIs have no bugs"], 1, "A failure then points at the thing under test."),
-    q("Where should auth/shopper.json live?", ["In the README", "In a public bucket", "In Git, so everyone has it", "Outside version control, created during the run"], 3, "It holds a live session."),
-    q("Two parallel tests fail only when they run together. What do you suspect first?", ["Shared data, such as one account", "The monitor size", "TypeScript", "The trace viewer"], 0, "Failures that depend on company usually mean shared state.")]
+    q("Where should auth/shopper.json live?", ["In Git, encrypted with a key that the team shares", "In a public bucket", "In Git, so everyone has it", "Outside Git, created during the run"], 3, "It holds a live session."),
+    q("Two parallel tests fail only when they run together. What do you suspect first?", ["Shared data, such as one account", "The monitor size", "A locator that matches more than one element on the page", "The trace viewer"], 0, "Failures that depend on company usually mean shared state.")]
 }),
 L(8, "Control the network", {
   objectives: ["Simulate failures you cannot cause on demand", "Know what a mocked test does not prove", "Assert on a request"],
@@ -152,8 +152,8 @@ L(8, "Control the network", {
     { label: "The orders request is intercepted", regex: /page\.route\(\s*['"`][^'"`]*orders/ }, { label: "It answers with status 500", regex: /fulfill\(\s*\{[\s\S]*status\s*:\s*500/ }, { label: "The route is registered before the click", regex: /page\.route[\s\S]*\.click\(\)/ }, { label: "An awaited assertion on the alert", regex: /await\s+expect\(\s*page\.getByRole\(\s*['"]alert['"]/ }], forbiddenPatterns: [{ label: "No fixed waits", regex: /waitForTimeout/ }],
     hint: "test('payment failure is explained', async ({ page }) => {\n  await page.route('**/api/orders', route =>\n    route.fulfill({ status: 500, json: { error: 'down' } }));\n  await page.goto('/checkout');\n  await page.getByRole('button', { name: 'Place order' }).click();\n  await expect(page.getByRole('alert')).toContainText('payment did not go through');\n});" },
   quiz: [q("What does a test with a mocked 500 prove?", ["The server returns 500 correctly", "Payments are safe", "The page handles a 500 well", "The network is slow"], 2, "The mock replaces the server, so nothing about the server is tested."),
-    q("Your route handler never runs. What do you check first?", ["Whether it was registered before the request was sent", "The screen size", "The number of workers", "The browser's language"], 0, "Order matters: route first, then act."),
-    q("Every front-end test is mocked and green, and production is broken. What was missing?", ["More mocks", "A few tests or contracts against the real API", "Longer timeouts", "Screenshots"], 1, "Something has to check that the mock still tells the truth.")]
+    q("Your route handler never runs. What do you check first?", ["Whether it was registered before the request", "Whether the mocked answer has the same headers as the real one", "The number of workers", "The browser's language"], 0, "Order matters: route first, then act."),
+    q("Every front-end test is mocked and green, and production is broken. What was missing?", ["A mock for every error code that the API can return", "A few tests against the real API", "Longer timeouts", "Screenshots"], 1, "Something has to check that the mock still tells the truth.")]
 }),
 L(9, "Flaky tests: find the cause", {
   objectives: ["Define flaky", "Match a symptom to its cause", "Use retries without hiding problems"],
@@ -175,8 +175,8 @@ L(10, "Playwright in CI", {
   example: "This course runs its own Playwright kit in GitHub Actions with smoke, four shards and a merged report. The file is .github/workflows/kits.yml.",
   activity: { type: "diagram", instructions: "Open each stage of the pull request pipeline.", nodes: [
     { label: "Install", detail: "npm ci uses the lock file, so CI gets exactly the versions you tested with. The browsers come from the same Playwright version." }, { label: "Lint and types", detail: "tsc --noEmit fails in seconds. There is no reason to open a browser if the tests do not compile." }, { label: "Smoke", detail: "Tests tagged @smoke cover sign-in, search and checkout. Required before merge." }, { label: "Shards", detail: "After merge, four machines each run a quarter of the full suite at the same time." }, { label: "Report", detail: "The partial reports are merged into one, with traces attached to every retried test." }] },
-  quiz: [q("Why use trace: 'on-first-retry'?", ["It makes failures rarer", "Passing runs stay fast and failing ones leave a recording", "It is required for sharding", "It records video of every test"], 1, "Tracing everything costs time. Tracing the retry costs almost nothing."),
-    q("What does --shard=2/4 do?", ["Runs two tests", "Retries four times", "Runs the second quarter of the suite", "Uses four browsers"], 2, "Each machine takes one slice."),
+  quiz: [q("Why use trace: 'on-first-retry'?", ["The first attempt of a test is skipped to save time", "A recording exists when a test fails", "It is required for sharding", "It records video of every test"], 1, "Tracing everything costs time. Tracing the retry costs almost nothing."),
+    q("What does --shard=2/4 do?", ["Runs the suite twice on four different machines", "Retries four times", "Runs the second quarter of the suite", "Uses four browsers"], 2, "Each machine takes one slice."),
     q("The report is missing exactly when the job fails. What is the fix?", ["Upload it with if: always()", "Increase the timeout", "Print the report to the log", "Run fewer tests"], 0, "By default later steps are skipped after a failure.")]
 })];
 return {

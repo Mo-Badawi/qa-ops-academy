@@ -1,11 +1,11 @@
-/* Case File 12. Content only: the engine lives in js/lesson.js and js/widgets.js. */
+/* m12. Content only: the engine lives in js/lesson.js and js/widgets.js. */
 QA.module("m12", function (h) {
 const API_BASE = h.API_BASE;
 const CHAPTERS = [
   {
     id:"c1", num:1, title:"Introduction to Security Testing", eyebrow:"Sector: Security Foundations",
     badge:"Security Recruit",
-    story:"The Handler opens Case File 12. <b>\u201cEvery bug you've found so far cost the business money or trust. A security bug can cost both, all at once, recruit.\u201d</b>",
+    story:"The Handler opens the security module. <b>\u201cEvery bug you've found so far cost the business money or trust. A security bug can cost both, all at once, recruit.\u201d</b>",
     objectives:["Define security testing as a QA discipline","Understand security testing as defensive verification, not offense","Recognize QA's role in a security-conscious team"],
     explainHTML:`<p><strong>Security testing</strong> verifies that an application's security controls actually work as intended — authentication rejects bad credentials, authorization blocks unauthorized actions, sensitive data stays protected. QA's role is <strong>defensive</strong>: verifying controls and documenting gaps, not performing offensive attacks.</p>`,
     tip:"Think of security testing the same way you think of any other requirement verification — does the control behave exactly as specified, including every negative case?",
@@ -20,8 +20,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Security testing for QA is best framed as...", opts:["Learning offensive hacking techniques","Defensively verifying security controls work as intended", "Something only developers do","Irrelevant to QA"], correct:1, exp:"QA's security role is verification-focused, not offensive."},
-      {q:"Verifying a request with no auth token is correctly rejected is an example of...", opts:["Offensive hacking","A standard negative test case, applied to a security control","Something outside QA's role","Unnecessary testing"], correct:1, exp:"This is the same negative-testing discipline used throughout the course, applied to security."},
-      {q:"Why does a security bug potentially cost both money and trust?", opts:["It never does","Security failures can cause direct financial loss and damage customer trust simultaneously","Only trust is ever at risk","Only money is ever at risk"], correct:1, exp:"Security incidents often carry both financial and reputational consequences."}
+      {q:"Verifying a request with no auth token is correctly rejected is an example of...", opts:["A penetration test that needs a contract with the owner","A negative test for a security control","Something outside QA's role","Unnecessary testing"], correct:1, exp:"This is the same negative-testing discipline used throughout the course, applied to security."},
+      {q:"Why does a security bug potentially cost both money and trust?", opts:["Security tools cost more than all of the other testing tools together","Customers leave after a breach that also costs money","Only trust is ever at risk","Only money is ever at risk"], correct:1, exp:"Security incidents often carry both financial and reputational consequences."}
     ]
   },
   {
@@ -49,7 +49,7 @@ const CHAPTERS = [
   {
     id:"c3", num:3, title:"Authentication vs Authorization, Revisited", eyebrow:"Sector: Access Control",
     badge:"Access Control Analyst",
-    story:"The Handler: <b>\u201cYou learned this in Case File 07. Now look at it through a security lens specifically.\u201d</b>",
+    story:"The Handler: <b>\u201cYou learned this in the API module. Now look at it through a security lens specifically.\u201d</b>",
     objectives:["Reinforce authentication (identity) vs authorization (permission)","Understand both as security controls with distinct failure modes","Recognize testing implications for each"],
     explainHTML:`<p><strong>Authentication</strong> verifies identity ('who are you'). <strong>Authorization</strong> verifies permission ('what are you allowed to do'). From a security lens: a broken authentication control lets an attacker impersonate someone; a broken authorization control lets a legitimate, authenticated user do something they shouldn't.</p>`,
     tip:"Test authorization with a REAL, valid, authenticated account that simply lacks the right role or permission — that's the scenario broken authorization actually protects against.",
@@ -63,9 +63,9 @@ const CHAPTERS = [
         {label:"Send the request with a deliberately malformed token", correct:false, feedback:"Incorrect — this also tests authentication (token validity), not authorization."}
       ]},
     quiz:[
-      {q:"A broken authentication control most directly risks...", opts:["Nothing security-related","An attacker being able to impersonate someone else's identity","Only performance issues","Only visual bugs"], correct:1, exp:"Authentication failures compromise identity verification itself."},
-      {q:"A broken authorization control most directly risks...", opts:["Nothing security-related","A legitimate, authenticated user doing something they shouldn't be allowed to do","Only unauthenticated users being affected","Server crashes only"], correct:1, exp:"Authorization failures let valid users exceed their actual permissions."},
-      {q:"To test authorization specifically (not authentication), you should use...", opts:["No token at all","A valid, authenticated account that lacks the specific needed permission","A deliberately expired token","No account at all"], correct:1, exp:"Isolating authorization requires a genuinely valid identity with insufficient permission."}
+      {q:"A broken authentication control most directly risks...", opts:["Nothing security-related","An attacker acting as somebody else","Only performance issues","A signed-in user opening a page that is meant for admins"], correct:1, exp:"Authentication failures compromise identity verification itself."},
+      {q:"A broken authorization control most directly risks...", opts:["Nothing security-related","A signed-in user doing what they should not","Only unauthenticated users being affected","An attacker guessing the password of a customer's account"], correct:1, exp:"Authorization failures let valid users exceed their actual permissions."},
+      {q:"To test authorization specifically (not authentication), you should use...", opts:["A valid account whose password was changed a moment ago","A valid account without that permission","A deliberately expired token","No account at all"], correct:1, exp:"Isolating authorization requires a genuinely valid identity with insufficient permission."}
     ]
   },
   {
@@ -86,14 +86,14 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Why is client-side-only logout verification insufficient?", opts:["It's actually sufficient on its own","The server might still accept a captured token even after the client 'logs out'","Client-side checks are always more reliable","Logout doesn't need server-side verification"], correct:1, exp:"Real logout security requires the server to actually reject the old token."},
-      {q:"HttpOnly on a cookie primarily protects against...", opts:["Network eavesdropping","JavaScript-based reading/theft of the cookie value","Server crashes","Slow page loads"], correct:1, exp:"HttpOnly blocks client-side script access to the cookie."},
-      {q:"NimbusCart's real logout gap (found during this module's development) was that...", opts:["Logout deleted the user's account","A database flag was set but never actually checked, so tokens remained valid after logout","Logout crashed the server","There was no logout endpoint at all"], correct:1, exp:"This is exactly the real gap found and fixed while building this module."}
+      {q:"HttpOnly on a cookie primarily protects against...", opts:["Network eavesdropping","Scripts reading the cookie","The cookie being sent to the server over HTTP","Slow page loads"], correct:1, exp:"HttpOnly blocks client-side script access to the cookie."},
+      {q:"A user signs out, but the old token still works. What is the defect?", opts:["The browser kept the page in its history after signing out","The server never checks for revoked tokens","The token was signed with the wrong algorithm by the server","The logout button sends a POST request and it should send a GET"], correct:1, exp:"Signing out has to matter on the server. Test it by sending the old token again after logout."}
     ]
   },
   {
     id:"c5", num:5, title:"JWT Security", eyebrow:"Sector: Access Control",
     badge:"Token Security Analyst",
-    story:"The Handler: <b>\u201cYou've used JWTs since Case File 07. Now look at them specifically for security gaps.\u201d</b>",
+    story:"The Handler: <b>\u201cYou've used JWTs since the API module. Now look at them specifically for security gaps.\u201d</b>",
     objectives:["Reinforce JWT structure and signing","Understand JWT-specific security concerns","Recognize the importance of proper expiry and revocation"],
     explainHTML:`<p>A JWT is signed, not encrypted — its payload is readable by anyone who has it (never put secrets inside one). Key security concerns: a strong signing secret (never a guessable default in production), reasonable expiry (short-lived tokens limit the damage window if one is compromised), and a real revocation mechanism for cases like logout or a suspected compromise.</p>`,
     tip:"A signed-but-not-encrypted JWT means anyone can read its contents (like the user's role or email) even without the signing secret — they just can't forge a NEW valid token without it.",
@@ -107,9 +107,9 @@ const CHAPTERS = [
         {label:"No — JWTs shouldn't be used for authentication at all", correct:false, feedback:"Incorrect — JWTs are a legitimate, widely-used authentication mechanism; the issue is specifically about payload confidentiality."}
       ]},
     quiz:[
-      {q:"A JWT's signature primarily proves...", opts:["The payload is encrypted and private","The token wasn't tampered with (authenticity), not that it's confidential","Nothing meaningful","The user's password"], correct:1, exp:"Signing verifies integrity/authenticity, not confidentiality."},
+      {q:"A JWT's signature primarily proves...", opts:["The payload is encrypted and private","The token was not changed","The content of the token can be read only by the server","The user's password"], correct:1, exp:"Signing verifies integrity/authenticity, not confidentiality."},
       {q:"Why should a JWT never contain a plaintext password or other secret?", opts:["It's actually fine to include secrets","Anyone holding the token can read its payload contents directly","JWTs are always encrypted","Passwords are required in every JWT"], correct:1, exp:"The payload is readable without needing the signing secret."},
-      {q:"Why does reasonable token expiry matter for security?", opts:["It doesn't matter","Shorter-lived tokens limit the damage window if a token is ever compromised","Longer expiry is always more secure","Expiry only affects performance"], correct:1, exp:"Limiting a token's lifetime reduces the impact of a potential compromise."}
+      {q:"Why does reasonable token expiry matter for security?", opts:["A token that expires cannot be copied from one device to another","A stolen token is useful for less time","Longer expiry is always more secure","Expiry only affects performance"], correct:1, exp:"Limiting a token's lifetime reduces the impact of a potential compromise."}
     ]
   },
   {
@@ -130,7 +130,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"HTTPS primarily protects...", opts:["Data stored in the database","Data in transit between client and server","Application logic bugs","Nothing meaningful"], correct:1, exp:"HTTPS encrypts the network transmission itself."},
-      {q:"The Strict-Transport-Security header instructs browsers to...", opts:["Ignore HTTPS entirely","Always use HTTPS for future requests to this site","Delete all cookies","Disable JavaScript"], correct:1, exp:"HSTS enforces HTTPS preference going forward."},
+      {q:"The Strict-Transport-Security header instructs browsers to...", opts:["Ignore HTTPS entirely","Always use HTTPS for this site","Show a warning before the user leaves for another site","Disable JavaScript"], correct:1, exp:"HSTS enforces HTTPS preference going forward."},
       {q:"Is 'we use HTTPS' sufficient to call an application fully secure?", opts:["Yes, HTTPS alone is sufficient","No — HTTPS is necessary but far from sufficient on its own","No, HTTPS is actually irrelevant to security","Yes, but only for login pages"], correct:1, exp:"HTTPS is one important layer among many needed defenses."}
     ]
   },
@@ -161,7 +161,7 @@ const CHAPTERS = [
     badge:"MFA Analyst",
     story:"The Handler: <b>\u201cA password alone is one lock. MFA adds a second, independent one.\u201d</b>",
     objectives:["Understand MFA as an additional independent verification factor","Recognize common MFA factor types","Understand what QA verifies about MFA flows"],
-    explainHTML:`<p><strong>Multi-Factor Authentication (MFA)</strong> requires a second, independent proof of identity beyond just a password — something you know (password), something you have (a phone/authenticator app), or something you are (biometrics, from Case File 10). QA verifies the full flow: MFA prompts correctly, a wrong code is rejected, and backup/recovery options work.</p>`,
+    explainHTML:`<p><strong>Multi-Factor Authentication (MFA)</strong> requires a second, independent proof of identity beyond just a password — something you know (password), something you have (a phone/authenticator app), or something you are (biometrics, from the mobile module). QA verifies the full flow: MFA prompts correctly, a wrong code is rejected, and backup/recovery options work.</p>`,
     tip:"Test MFA's failure path deliberately — an expired or incorrect MFA code should be clearly rejected, not silently accepted or bypassed.",
     mistake:"Only testing the MFA happy path (correct code entered) and never verifying that an incorrect or expired code is actually, correctly rejected.",
     example:"A hypothetical NimbusCart MFA flow should reject an expired 6-digit code just as reliably as it accepts a valid, current one.",
@@ -173,9 +173,9 @@ const CHAPTERS = [
         {term:"MFA's core purpose", def:"Requiring a second, independent factor beyond just a password"}
       ]},
     quiz:[
-      {q:"MFA's core security benefit is...", opts:["Making login slower for no reason","Requiring a second, independent factor, so a compromised password alone isn't enough","Replacing passwords entirely","Only relevant to biometrics"], correct:1, exp:"MFA adds a genuinely independent second layer of verification."},
-      {q:"Why deliberately test an incorrect MFA code?", opts:["It's unnecessary","To verify the failure path correctly rejects it, not just the success path","Incorrect codes never occur in practice","MFA doesn't need failure testing"], correct:1, exp:"The rejection path is just as important to verify as the acceptance path."},
-      {q:"'Something you have' as an MFA factor refers to...", opts:["A password","A physical device like a phone receiving a one-time code","A fingerprint","Nothing specific"], correct:1, exp:"Possession-based factors are a distinct MFA category from knowledge or biometrics."}
+      {q:"MFA's core security benefit is...", opts:["Making login slower for no reason","A stolen password alone is not enough","Replacing passwords entirely","A long password is not needed any more when a code is sent"], correct:1, exp:"MFA adds a genuinely independent second layer of verification."},
+      {q:"Why deliberately test an incorrect MFA code?", opts:["To find out how long the server needs to send a new one","To check that it is rejected","Incorrect codes never occur in practice","MFA doesn't need failure testing"], correct:1, exp:"The rejection path is just as important to verify as the acceptance path."},
+      {q:"'Something you have' as an MFA factor refers to...", opts:["A secret question that only you can answer","A phone that receives a code","A fingerprint","Nothing specific"], correct:1, exp:"Possession-based factors are a distinct MFA category from knowledge or biometrics."}
     ]
   },
   {
@@ -195,8 +195,8 @@ const CHAPTERS = [
         {label:"Yes — this information isn't sensitive in any way", correct:false, feedback:"Incorrect — account enumeration IS a real, recognized security concern."}
       ]},
     quiz:[
-      {q:"Why avoid a login error that distinguishes 'no such account' from 'wrong password'?", opts:["It doesn't matter either way","It reveals whether a specific email is registered, a real information disclosure risk","Specific errors are always required","Generic errors are never appropriate"], correct:1, exp:"This is the classic account-enumeration risk in error message design."},
-      {q:"Exposing a raw stack trace or database error directly to end users is...", opts:["A security best practice","A real information disclosure risk, revealing internal implementation details","Required for good UX","Irrelevant to security"], correct:1, exp:"Detailed internal errors can reveal exploitable implementation details."},
+      {q:"Why avoid a login error that distinguishes 'no such account' from 'wrong password'?", opts:["It tells the attacker how many characters the password has","It reveals which emails are registered","Specific errors are always required","Generic errors are never appropriate"], correct:1, exp:"This is the classic account-enumeration risk in error message design."},
+      {q:"Exposing a raw stack trace or database error directly to end users is...", opts:["A security best practice","A leak of internal details","Acceptable, as long as the page also shows a support contact","Irrelevant to security"], correct:1, exp:"Detailed internal errors can reveal exploitable implementation details."},
       {q:"The right balance for error messages is...", opts:["Maximally detailed, always","Maximally vague, always, with zero useful information","Helpful enough for legitimate users without leaking sensitive details to a probing attacker","Random, inconsistent messaging"], correct:2, exp:"Good error design balances usability against information disclosure risk."}
     ]
   },
@@ -218,8 +218,8 @@ const CHAPTERS = [
         {label:"Referrer-Policy header is present", check:(r)=> r.headers && r.headers.get && !!r.headers.get("referrer-policy")}
       ]},
     quiz:[
-      {q:"X-Frame-Options primarily defends against...", opts:["SQL injection","Clickjacking, by preventing the page from being embedded in a malicious iframe","Slow response times","Password guessing"], correct:1, exp:"X-Frame-Options is a clickjacking defense."},
-      {q:"Are security headers sent automatically by frameworks like Express by default?", opts:["Yes, always automatically","No — they typically require explicit configuration, like adding helmet middleware","Only in production mode","Only for HTTPS requests"], correct:1, exp:"Security headers usually need deliberate setup, not automatic defaults."},
+      {q:"X-Frame-Options primarily defends against...", opts:["A script reading the session cookie","Clickjacking","Slow response times","Password guessing"], correct:1, exp:"X-Frame-Options is a clickjacking defense."},
+      {q:"Are security headers sent automatically by frameworks like Express by default?", opts:["Yes, always automatically","No, they have to be configured","Yes, but only after the first request from a browser","Only for HTTPS requests"], correct:1, exp:"Security headers usually need deliberate setup, not automatic defaults."},
       {q:"Why is header inspection a valuable routine QA habit?", opts:["It's not valuable","It's a fast, easy, real check that catches a real category of missing defenses","Headers never actually matter","Only security specialists should check headers"], correct:1, exp:"Quick and valuable — exactly the kind of check worth routinely including."}
     ]
   },
@@ -227,12 +227,12 @@ const CHAPTERS = [
     id:"c11", num:11, title:"OWASP Top 10 Overview", eyebrow:"Sector: OWASP",
     badge:"OWASP Navigator",
     story:"The Handler: <b>\u201cThe OWASP Top 10 is the industry's shared map of the most critical web application security risks. Learn the territory.\u201d</b>",
-    objectives:["Understand OWASP as an industry security standards body","Recognize the OWASP Top 10 as a shared risk reference","Preview the categories covered in this case file"],
+    objectives:["Understand OWASP as an industry security standards body","Recognize the OWASP Top 10 as a shared risk reference","Preview the categories covered in this module"],
     explainHTML:`<p>The <strong>OWASP Top 10</strong> is a regularly updated, industry-standard list of the most critical web application security risks, maintained by the Open Web Application Security Project. It gives teams (and QA specifically) a shared, well-understood vocabulary and checklist for security-focused testing.</p>`,
     tip:"You don't need to memorize every technical detail of all ten categories — recognizing each category's SYMPTOMS and knowing how to verify the relevant control is what matters most for QA.",
     mistake:"Treating the OWASP Top 10 as a fixed, complete checklist that guarantees security once fully covered — it's a critical baseline, not an exhaustive security guarantee.",
-    example:"This case file's remaining chapters walk through the OWASP Top 10 categories most relevant to QA verification, grounded in NimbusCart's real, running application.",
-    activity:{ type:"diagram", instructions:"Click through the OWASP Top 10 categories this case file covers.",
+    example:"This module's remaining chapters walk through the OWASP Top 10 categories most relevant to QA verification, grounded in NimbusCart's real, running application.",
+    activity:{ type:"diagram", instructions:"Click through the OWASP Top 10 categories this module covers.",
       nodes:[
         {label:"Broken Access Control", detail:"Users can act outside their intended permissions."},
         {label:"Cryptographic Failures", detail:"Sensitive data isn't properly protected, in transit or at rest."},
@@ -246,9 +246,9 @@ const CHAPTERS = [
         {label:"SSRF", detail:"A server tricked into making unintended requests on an attacker's behalf (conceptual)."}
       ]},
     quiz:[
-      {q:"The OWASP Top 10 is maintained by...", opts:["A single private company","The Open Web Application Security Project, an industry standards body","A government agency exclusively","No formal organization"], correct:1, exp:"OWASP is a well-known, respected open security standards organization."},
+      {q:"The OWASP Top 10 is maintained by...", opts:["A single private company","An open, non-profit security community","A government agency exclusively","A group of browser makers who agree on the list each year"], correct:1, exp:"OWASP is a well-known, respected open security standards organization."},
       {q:"Does covering the OWASP Top 10 guarantee an application is fully secure?", opts:["Yes, completely","No — it's a critical baseline, not an exhaustive guarantee","OWASP guarantees nothing useful","Security is guaranteed only by OWASP certification"], correct:1, exp:"OWASP Top 10 is foundational, not a complete security guarantee on its own."},
-      {q:"For QA, what matters most about each OWASP category?", opts:["Memorizing exploit code","Recognizing symptoms and knowing how to verify the relevant defensive control","Nothing — OWASP is only for developers","Only the category names, not their meaning"], correct:1, exp:"QA's job is recognizing risk patterns and verifying real controls."}
+      {q:"For QA, what matters most about each OWASP category?", opts:["Knowing how many companies were affected in the last year","Knowing how to verify the defense","Nothing — OWASP is only for developers","Only the category names, not their meaning"], correct:1, exp:"QA's job is recognizing risk patterns and verifying real controls."}
     ]
   },
   {
@@ -281,8 +281,8 @@ const CHAPTERS = [
         {label:"A token is returned for use in the next check", check:(r)=> !!(r.json && r.json.token)}
       ]},
     quiz:[
-      {q:"Broken Access Control most commonly means...", opts:["The server crashed","A user performing an action or seeing data outside their intended permissions","A slow response time","A missing security header"], correct:1, exp:"This is the core definition of the OWASP category."},
-      {q:"Why is testing with a real, authenticated-but-unprivileged account more valuable than testing with no auth at all?", opts:["It isn't more valuable","It reflects the actual, more common real-world risk of a valid user exceeding their permissions","Unauthenticated testing is always sufficient","Authenticated testing is never necessary"], correct:1, exp:"Broken Access Control specifically concerns authenticated users, not anonymous ones."},
+      {q:"Broken Access Control most commonly means...", opts:["A user signing in from two devices at the same moment","A user acting outside their permissions","A slow response time","A missing security header"], correct:1, exp:"This is the core definition of the OWASP category."},
+      {q:"Why is testing with a real, authenticated-but-unprivileged account more valuable than testing with no auth at all?", opts:["Requests without a token are blocked by the browser and never arrive","Real attackers often have a valid account","Unauthenticated testing is always sufficient","Authenticated testing is never necessary"], correct:1, exp:"Broken Access Control specifically concerns authenticated users, not anonymous ones."},
       {q:"NimbusCart's real customer account attempting to create a product should correctly receive...", opts:["200 OK, since any user can create products","403 Forbidden, since this requires admin privileges","500 Internal Server Error","404 Not Found"], correct:1, exp:"A correctly enforced access control returns 403 for this exact scenario."}
     ]
   },
@@ -312,11 +312,11 @@ const CHAPTERS = [
     id:"c14", num:14, title:"Injection (Conceptual)", eyebrow:"Sector: OWASP",
     badge:"Injection Risk Analyst",
     story:"The Handler: <b>\u201cInjection is about understanding the risk pattern and verifying defenses, recruit — never about crafting real attack payloads.\u201d</b>",
-    objectives:["Understand injection as untrusted input being interpreted as code/commands","Recognize why parameterized queries prevent SQL injection","Connect this to Case File 08's SQL Lab safety design"],
+    objectives:["Understand injection as untrusted input being interpreted as code/commands","Recognize why parameterized queries prevent SQL injection","Connect this to the SQL module's Lab safety design"],
     explainHTML:`<p><strong>Injection</strong> happens when untrusted user input is interpreted as executable code or commands instead of pure data — classically, SQL injection, where malicious input alters a database query's actual logic. The defense is <strong>parameterized queries</strong> (binding user input as data, never concatenating it directly into query text) — exactly the pattern used throughout NimbusCart's real backend.</p>`,
     tip:"As a QA engineer, your job regarding injection is recognizing the risk pattern and verifying the defense (like confirming parameterized queries are used) — not crafting and running actual injection payloads.",
     mistake:"Concatenating user input directly into a SQL query string instead of using parameterized queries — this is exactly the pattern that enables SQL injection.",
-    example:"Every query in NimbusCart's real backend (built across Case Files 07-08) uses parameterized queries with ? placeholders — the correct, safe pattern, verifiable by reviewing the actual route source code.",
+    example:"Every query in NimbusCart's real backend (built across the earlier modules) uses parameterized queries with ? placeholders — the correct, safe pattern, verifiable by reviewing the actual route source code.",
     activity:{ type:"decision", instructions:"Decide which query pattern correctly defends against SQL injection.",
       scenario:"Reviewing a new feature's database code, you see it builds a query using: `SELECT * FROM users WHERE email = '` + userInput + `'`. Is this a safe pattern?",
       options:[
@@ -325,9 +325,9 @@ const CHAPTERS = [
         {label:"Yes, as long as the input is trimmed of whitespace first", correct:false, feedback:"Incorrect — trimming whitespace does nothing to prevent injection; only parameterization actually defends against it."}
       ]},
     quiz:[
-      {q:"Injection vulnerabilities occur when...", opts:["A server runs slowly","Untrusted input is interpreted as executable code/commands instead of pure data","A page fails to load","A password is too short"], correct:1, exp:"This is the core definition of injection risk."},
-      {q:"The standard defense against SQL injection is...", opts:["Trimming whitespace from input","Using parameterized queries that bind input as data, never as query logic","Using longer passwords","Disabling the database"], correct:1, exp:"Parameterized queries are the well-established, correct defense."},
-      {q:"What is QA's appropriate role regarding injection risks?", opts:["Crafting and testing real injection attack payloads","Recognizing the risk pattern and verifying the defensive pattern (like parameterized queries) is actually used","Ignoring injection entirely","Only developers should ever think about injection"], correct:1, exp:"QA's role here is defensive recognition and verification, not offensive testing."}
+      {q:"Injection vulnerabilities occur when...", opts:["Input is longer than the database column allows","Input is run as a command","A page fails to load","A password is too short"], correct:1, exp:"This is the core definition of injection risk."},
+      {q:"The standard defense against SQL injection is...", opts:["Trimming whitespace from input","Parameterized queries","Removing quotation marks from everything a user types","Disabling the database"], correct:1, exp:"Parameterized queries are the well-established, correct defense."},
+      {q:"What is QA's appropriate role regarding injection risks?", opts:["Crafting and testing real injection attack payloads","Verify that the defense is really in place","Leave it to the yearly audit, because it needs special permission","Only developers should ever think about injection"], correct:1, exp:"QA's role here is defensive recognition and verification, not offensive testing."}
     ]
   },
   {
@@ -350,8 +350,8 @@ const CHAPTERS = [
         {label:"Verbose error messages with stack traces were left enabled in the production environment", bucket:1}
       ]},
     quiz:[
-      {q:"Insecure Design differs from Security Misconfiguration because it's...", opts:["Identical to misconfiguration","A flaw in the architecture itself, not fixable by just correcting a setting","Always less serious","Only relevant to frontend code"], correct:1, exp:"Design flaws require rethinking the approach, not just reconfiguring."},
-      {q:"Why is Insecure Design ideally caught during design review, not later QA testing?", opts:["It doesn't matter when it's caught","Fixing a fundamental design flaw becomes much more expensive the later it's discovered","Design review is unnecessary","QA can always fix design flaws easily"], correct:1, exp:"Earlier intervention is significantly cheaper for architectural issues."},
+      {q:"Insecure Design differs from Security Misconfiguration because it's...", opts:["Identical to misconfiguration","A flaw in the plan, not in a setting","A mistake in the server settings that appears after a release","Only relevant to frontend code"], correct:1, exp:"Design flaws require rethinking the approach, not just reconfiguring."},
+      {q:"Why is Insecure Design ideally caught during design review, not later QA testing?", opts:["It doesn't matter when it's caught","Changing a design costs more the later you do it","After the design review, nobody is allowed to change the architecture","QA can always fix design flaws easily"], correct:1, exp:"Earlier intervention is significantly cheaper for architectural issues."},
       {q:"Leaving default admin credentials unchanged after deployment is an example of...", opts:["Insecure Design","Security Misconfiguration","A performance issue","Correct, secure behavior"], correct:1, exp:"This is a deployment/configuration gap, not an architectural flaw."}
     ]
   },
@@ -372,7 +372,7 @@ const CHAPTERS = [
         {term:"Attack Surface", def:"Everything (including dependencies) that could potentially be exploited"}
       ]},
     quiz:[
-      {q:"Vulnerable Components risk comes from...", opts:["Only code the team wrote themselves","Outdated or known-vulnerable third-party dependencies the application relies on","Only frontend code","Only the database"], correct:1, exp:"Dependencies are a real, often-overlooked part of the attack surface."},
+      {q:"Vulnerable Components risk comes from...", opts:["Only code the team wrote themselves","Outdated third-party dependencies","Only frontend code","Parts of the interface that use different style rules"], correct:1, exp:"Dependencies are a real, often-overlooked part of the attack surface."},
       {q:"A Software Integrity Failure example is...", opts:["Using the latest version of a library","Installing an unsigned, unverified software update","Using strong password hashing","Enforcing HTTPS"], correct:1, exp:"Unverified updates are a classic integrity failure pattern."},
       {q:"Is a widely-used, popular library automatically safe from vulnerabilities?", opts:["Yes, popularity guarantees safety","No — popularity doesn't prevent known, unpatched vulnerabilities from existing","Only unpopular libraries have vulnerabilities","Popularity is the only safety factor that matters"], correct:1, exp:"Even popular libraries can have real, disclosed vulnerabilities."}
     ]
@@ -397,7 +397,7 @@ const CHAPTERS = [
         {label:"This attempt returns 401 (wrong password) or 423 (already locked from a previous run)", check:(r)=> r.status===401 || r.status===423}
       ]},
     quiz:[
-      {q:"Missing account lockout most directly enables...", opts:["Faster page loads","Unlimited password guessing against an account","Better error messages","Stronger encryption"], correct:1, exp:"Without lockout, an attacker can attempt unlimited password guesses."},
+      {q:"Missing account lockout most directly enables...", opts:["Reading another user's orders by changing an id","Unlimited password guessing","Better error messages","Stronger encryption"], correct:1, exp:"Without lockout, an attacker can attempt unlimited password guesses."},
       {q:"NimbusCart's real account lockout (verified in this lab) engages after...", opts:["1 failed attempt","5 failed attempts within a time window","Unlimited attempts — there's no real limit","Only after a successful login"], correct:1, exp:"The real, implemented threshold is 5 failed attempts."},
       {q:"A locked account correctly returns which status code?", opts:["200 OK","401 Unauthorized only","423 Locked","404 Not Found"], correct:2, exp:"423 Locked is the correct, specific status for this real condition."}
     ]
@@ -410,7 +410,7 @@ const CHAPTERS = [
     explainHTML:`<p><strong>Security Logging & Monitoring Failures</strong> means security-relevant events (failed logins, permission denials, account lockouts) aren't logged or monitored — so a real attack or incident could go completely undetected. QA can verify that these events are actually recorded, not just that the immediate user-facing response is correct.</p>`,
     tip:"When testing a security control, also check whether the triggering event was actually logged — a correct block with no record of it happening is a real, separate gap.",
     mistake:"Verifying only that a security control blocks the bad action correctly, without ever checking whether that event was actually recorded anywhere for later review.",
-    example:"NimbusCart's real audit_logs table (from Case File 08's schema) exists specifically to record security- and business-relevant events like this for later review.",
+    example:"NimbusCart's real audit_logs table (from the SQL module's schema) exists specifically to record security- and business-relevant events like this for later review.",
     activity:{ type:"decision", instructions:"Decide the correct expectation for security logging.",
       scenario:"An account gets locked out after 5 failed login attempts, and the 6th request correctly receives a 423 Locked response. Is this alone sufficient security logging?",
       options:[
@@ -419,9 +419,9 @@ const CHAPTERS = [
         {label:"Yes — logging security events is never actually necessary", correct:false, feedback:"Incorrect — logging is exactly what enables detecting patterns and responding to real incidents."}
       ]},
     quiz:[
-      {q:"Security Logging & Monitoring Failures mean...", opts:["The application runs slowly","Security-relevant events aren't recorded/monitored, so incidents can go undetected","Passwords aren't hashed","HTTPS isn't used"], correct:1, exp:"This category is specifically about detection and visibility, not the initial defense itself."},
-      {q:"Why check whether a security event was logged, not just whether it was correctly blocked?", opts:["Logging is irrelevant if blocking worked","A correct real-time block without any log leaves the team unable to notice patterns or investigate later", "Logging replaces the need for blocking","Both checks are identical"], correct:1, exp:"Blocking and logging are separate, both-necessary concerns."},
-      {q:"What kind of events are worth security logging?", opts:["Only successful actions","Failed logins, permission denials, and account lockouts, among other security-relevant events","Nothing — logging is unnecessary","Only page load times"], correct:1, exp:"Security-relevant events, especially failures and denials, are prime logging candidates."}
+      {q:"Security Logging & Monitoring Failures mean...", opts:["The application runs slowly","Attacks can go unnoticed","Passwords aren't hashed","Users cannot see when they last signed in to the account"], correct:1, exp:"This category is specifically about detection and visibility, not the initial defense itself."},
+      {q:"Why check whether a security event was logged, not just whether it was correctly blocked?", opts:["Logging is irrelevant if blocking worked","Without a log, nobody can see a pattern of attacks", "Logging replaces the need for blocking","Without a log, the attacker can try the same request again right away"], correct:1, exp:"Blocking and logging are separate, both-necessary concerns."},
+      {q:"What kind of events are worth security logging?", opts:["Only successful actions","Failed logins and denied requests","Nothing — logging is unnecessary","Each page view, together with the password that was used"], correct:1, exp:"Security-relevant events, especially failures and denials, are prime logging candidates."}
     ]
   },
   {
@@ -459,25 +459,25 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"A properly secure logout should result in...", opts:["The old token continuing to work normally","The server correctly rejecting the old token if it's reused", "No change in server behavior at all","The user's account being deleted"], correct:1, exp:"True logout security means server-side rejection of the old token."},
-      {q:"Why is 'the UI shows the login screen' insufficient to verify secure logout?", opts:["It's actually fully sufficient","It only confirms client-side behavior, not whether the server would still accept the old token if reused","UI behavior is the only thing that matters","This check is unnecessary"], correct:1, exp:"Server-side verification is the real security-relevant check."},
-      {q:"This lab's check mirrors...", opts:["A purely hypothetical scenario with no real basis","The exact real gap found and fixed in NimbusCart's backend during this module's development","An OWASP category unrelated to logout","A check that's impossible to actually perform"], correct:1, exp:"This is grounded in a genuine, real finding from this project."}
+      {q:"Why is 'the UI shows the login screen' insufficient to verify secure logout?", opts:["It's actually fully sufficient","The server may still accept the old token","UI behavior is the only thing that matters","The browser needs a restart before the screen shows the real state"], correct:1, exp:"Server-side verification is the real security-relevant check."},
+      {q:"How do you prove that a logout works on the server?", opts:["Check that the login page appears after you press the button","Send the old token again and expect a 401","Delete the browser's cookies, and then reload the profile page","Wait until the token expires, and then try to sign in again"], correct:1, exp:"Only a request with the old token tells you what the server does. The page can look signed out either way."}
     ]
   },
   {
     id:"c20", num:20, title:"Security Testing Checklist &amp; Bug Reports", eyebrow:"Sector: Security Practice",
     badge:"Security Practitioner",
     story:"The Handler: <b>\u201cOne more practice run before your final assessment. Put a full security review together.\u201d</b>",
-    objectives:["Sequence a complete security testing checklist","Apply Case File 04's bug reporting discipline to security findings specifically","Prepare for the Final Boss production-readiness assessment"],
+    objectives:["Sequence a complete security testing checklist","Apply the bug reporting module's discipline to security findings specifically","Prepare for the Final Boss production-readiness assessment"],
     explainHTML:`<p>A practical security testing checklist: <strong>verify authentication controls \u2192 verify authorization/RBAC \u2192 verify session/logout handling \u2192 check security headers \u2192 verify account lockout \u2192 review error message disclosure \u2192 check for outdated dependencies \u2192 document findings professionally \u2192 prioritize by real risk \u2192 communicate to the team</strong>.</p>`,
-    tip:"Security bug reports need the exact same rigor as any other bug report from Case File 04 — clear reproduction steps, expected vs actual, and severity — plus a clear-eyed sense of real-world impact.",
+    tip:"Security bug reports need the exact same rigor as any other bug report from the bug reporting module — clear reproduction steps, expected vs actual, and severity — plus a clear-eyed sense of real-world impact.",
     mistake:"Writing a vague, alarming security finding ('this is a huge vulnerability!') without the same clear reproduction steps and evidence any other professional bug report requires.",
-    example:"This case file's own real findings (the logout gap, missing lockout, missing headers) were each documented with exact reproduction steps and then verifiably fixed — the complete, professional cycle.",
+    example:"This module's own real findings (the logout gap, missing lockout, missing headers) were each documented with exact reproduction steps and then verifiably fixed — the complete, professional cycle.",
     activity:{ type:"order", instructions:"Arrange the complete security testing checklist in the correct order.",
       items:["Verify authentication controls","Verify authorization and role-based access control","Verify session and logout handling","Check security-related response headers","Verify account lockout behavior","Review error messages for information disclosure","Check for outdated dependencies","Document findings with clear reproduction steps","Prioritize findings by real-world risk","Communicate findings to the development team"]},
     quiz:[
       {q:"Security bug reports should be held to...", opts:["A lower standard than other bug reports, since urgency matters more than clarity","The exact same rigor as any other bug report — clear steps, expected vs actual, severity","No particular standard at all","Only verbal communication, never written"], correct:1, exp:"Security findings need the same professional documentation discipline."},
-      {q:"Why avoid vague, alarmist security findings without clear reproduction steps?", opts:["Alarm is always more effective than clarity","Without clear evidence and steps, the finding isn't actually actionable for the development team","Vague findings are always taken more seriously","Reproduction steps don't matter for security bugs"], correct:1, exp:"Actionable evidence matters as much for security bugs as any other."},
-      {q:"This case file's own real findings (logout gap, missing lockout, missing headers) demonstrate...", opts:["A hypothetical example with no real basis","The complete, professional cycle: verify, document, fix, and re-verify", "That security testing is purely theoretical","That these issues can never actually be found in real applications"], correct:1, exp:"These were genuine findings in this exact project, fixed and re-verified."}
+      {q:"Why avoid vague, alarmist security findings without clear reproduction steps?", opts:["Developers will fix it at once and skip their other work","Developers cannot act on it","Vague findings are always taken more seriously","Reproduction steps don't matter for security bugs"], correct:1, exp:"Actionable evidence matters as much for security bugs as any other."},
+      {q:"A security defect was fixed. What closes the loop?", opts:["Lower the severity, because the code has been changed","Repeat the original test and add it to regression", "Ask the developer to confirm in the ticket that it works now","Remove the report, so that nobody can copy the attack"], correct:1, exp:"Verify, document, fix, verify again. The last check also protects you when the code changes later."}
     ]
   }
 ];
@@ -571,7 +571,7 @@ const BOSS_STAGES = [
 
 return {
   lead: "Your twelfth assignment as a QA OPS recruit. Learn OWASP Top 10 and defensive security QA — verifying real controls against a real, hardened backend, never attacking one.",
-  brief: "by the end of this case file you'll understand the OWASP Top 10, know how to verify authentication, authorization, session, and header defenses as a QA engineer, and be able to document security findings professionally.",
+  brief: "by the end of this module you'll understand the OWASP Top 10, know how to verify authentication, authorization, session, and header defenses as a QA engineer, and be able to document security findings professionally.",
   outcomes: ["20 hands-on chapters, including real security verification against a real, hardened backend","Full OWASP Top 10 coverage, focused on recognition and verification, not exploitation","A Final Boss production-readiness assessment across authentication, access control, and reporting"],
   chapters: CHAPTERS,
   final: { title: "NimbusCart — Security QA Production Readiness Assessment", stages: BOSS_STAGES,

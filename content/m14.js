@@ -1,4 +1,4 @@
-/* Case File 14. Content only: the engine lives in js/lesson.js and js/widgets.js. */
+/* m14. Content only: the engine lives in js/lesson.js and js/widgets.js. */
 QA.module("m14", function (h) {
 const API_BASE = h.API_BASE;
 const TEAM = [
@@ -21,9 +21,9 @@ const CHAPTERS = [
   {
     id:"c1", num:1, title:"Welcome to NimbusCart", eyebrow:"Onboarding",
     badge:"NimbusCart Intern",
-    story:"You walk into the NimbusCart office for your first day. Thirteen case files got you here — now it's the real thing. <b>Nadia Farouk, QA Manager:</b> \u201cWelcome aboard. You're not a student anymore — you're on the team. Let's meet everyone.\u201d",
-    objectives:["Meet the NimbusCart team","Understand your role as a Junior QA Engineer within it","Recognize how prior case files map to real team responsibilities"],
-    explainHTML:`<p>You're joining a real, cross-functional team: a Product Owner who defines what to build, a Scrum Master who runs the process, developers across frontend/backend/mobile, a DevOps engineer, a UX designer, a Security engineer, and your manager, Nadia. Every skill from Case Files 01-13 — manual testing, API/SQL validation, automation, mobile, performance, security, CI/CD — is what makes you useful to this specific team, today.</p>
+    story:"You walk into the NimbusCart office for your first day. Thirteen modules got you here — now it's the real thing. <b>Nadia Farouk, QA Manager:</b> \u201cWelcome aboard. You're not a student anymore — you're on the team. Let's meet everyone.\u201d",
+    objectives:["Meet the NimbusCart team","Understand your role as a Junior QA Engineer within it","Recognize how prior modules map to real team responsibilities"],
+    explainHTML:`<p>You're joining a real, cross-functional team: a Product Owner who defines what to build, a Scrum Master who runs the process, developers across frontend/backend/mobile, a DevOps engineer, a UX designer, a Security engineer, and your manager, Nadia. Every skill from the earlier modules — manual testing, API/SQL validation, automation, mobile, performance, security, CI/CD — is what makes you useful to this specific team, today.</p>
     <div class="team-grid">${TEAM.map(t=>`<div class="team-card"><div class="role-icon">${t.initials}</div><div class="name">${t.name}</div><div class="role">${t.role}</div></div>`).join("")}</div>`,
     tip:"Spend your first real day learning who owns what — knowing whether a question belongs to Omar (backend) or Dana (frontend) saves everyone time later.",
     mistake:"Treating teammates as interchangeable — each role has a distinct perspective and distinct information you'll need at different points.",
@@ -36,9 +36,9 @@ const CHAPTERS = [
         {term:"Tariq Khoury", def:"Security Engineer — vulnerability and hardening questions"}
       ]},
     quiz:[
-      {q:"Why does it matter who you consult first about a bug?", opts:["It never matters","Different roles hold different relevant information, and asking the right person saves time","Only the QA Manager can answer questions","Developers never have useful context"], correct:1, exp:"Directing questions to the right role is a real efficiency skill."},
+      {q:"Why does it matter who you consult first about a bug?", opts:["The first person you ask becomes responsible for the bug","Different people know different things","Only the QA Manager can answer questions","Developers never have useful context"], correct:1, exp:"Directing questions to the right role is a real efficiency skill."},
       {q:"Which teammate would you consult about a CI pipeline failure?", opts:["Sofia (UX Designer)","Chen (DevOps Engineer)","Layla (Product Owner)","Priya (Mobile Developer)"], correct:1, exp:"DevOps ownership makes Chen the right first contact for pipeline issues."},
-      {q:"What makes you immediately useful to this team on day one?", opts:["Nothing yet — you need years of experience first","The real skills built across Case Files 01-13 — manual, API, SQL, automation, mobile, performance, security, CI/CD","Only your manual testing skills matter","Only automation skills matter"], correct:1, exp:"The whole course's skill set is exactly what this role draws on."}
+      {q:"It is your first day in a team. What makes you useful soonest?", opts:["Suggesting a new automation framework before lunch","Testing something small and reporting it clearly","Waiting until someone gives you a complete introduction","Reading all of the old test cases from beginning to end"], correct:1, exp:"A clear report shows how you think, and it teaches you the product at the same time."}
     ]
   },
   {
@@ -49,7 +49,7 @@ const CHAPTERS = [
     explainHTML:`<p>Layla's requirement sounds simple but leaves real questions unanswered: what happens to the fee if the customer removes an item after selecting gift wrap? Does the flat fee apply per order or per item? Good requirement analysis means finding these gaps BEFORE test cases get written around a wrong assumption.</p>`,
     tip:"A requirement that sounds simple in one sentence often hides real edge cases — the earlier these surface, the cheaper they are to resolve.",
     mistake:"Writing test cases immediately from a requirement's first reading, without questioning ambiguous edge cases first.",
-    example:"This is the exact same requirement-analysis skill from Case File 03, now applied under real sprint time pressure.",
+    example:"This is the exact same requirement-analysis skill from the test design module, now applied under real sprint time pressure.",
     activity:{ type:"decision", instructions:"Decide the best clarifying question to ask Layla before test design begins.",
       scenario:"Given the requirement above, which question most effectively closes a real, testable gap?",
       options:[
@@ -58,9 +58,9 @@ const CHAPTERS = [
         {label:"\"Can we skip testing this since it's a small feature?\"", correct:false, feedback:"Incorrect — feature size doesn't determine whether requirement ambiguity needs resolving."}
       ]},
     quiz:[
-      {q:"Why question an ambiguous requirement before writing test cases?", opts:["It's unnecessary busywork","Gaps found early are far cheaper to resolve than gaps found after testing has already begun","Requirements are always complete as written","Only developers should question requirements"], correct:1, exp:"Early clarification avoids wasted test design effort."},
+      {q:"Why question an ambiguous requirement before writing test cases?", opts:["Test cases can be written only by the person who asked first","Gaps are cheaper to fix early","Requirements are always complete as written","Only developers should question requirements"], correct:1, exp:"Early clarification avoids wasted test design effort."},
       {q:"The gift-wrap fee's behavior when items change after selection is an example of...", opts:["An irrelevant detail","A real functional edge case worth clarifying before test design","A visual design question only","Something QA shouldn't concern itself with"], correct:1, exp:"This is exactly the kind of functional ambiguity worth surfacing early."},
-      {q:"This chapter's skill directly extends which earlier case file?", opts:["Case File 11 (Performance)","Case File 03 (Test Design & Documentation)","Case File 10 (Mobile)","Case File 06 (Git)"], correct:1, exp:"Requirement analysis was a core Case File 03 skill, now applied in a real sprint."}
+      {q:"\"Gift wrap costs $3.\" Which test idea comes from a gap in that sentence?", opts:["The gift wrap option is shown on the checkout page","Two items in one order: $3 or $6?","The price of the gift wrap is written with a dollar sign","The order total is larger after gift wrap was selected"], correct:1, exp:"The sentence does not say whether the fee is per item or per order. Ask before you write the case."}
     ]
   },
   {
@@ -71,11 +71,11 @@ const CHAPTERS = [
     explainHTML:`<p>A realistic sprint test plan prioritizes: functional correctness first, then edge cases (the ones surfaced in requirement analysis), then integration with checkout's existing flow, then a light regression pass on checkout overall — not an exhaustive test of the entire application for one small feature.</p>`,
     tip:"Scope your test plan to the actual size and risk of the change — a small feature addition needs focused testing plus light regression, not a full application re-test.",
     mistake:"Proposing an exhaustive test plan disconnected from the sprint's actual time budget, guaranteeing it won't be followed.",
-    example:"This mirrors Case File 05's sprint-based test planning, now applied to a specific, real feature.",
+    example:"This mirrors the Agile module's sprint-based test planning, now applied to a specific, real feature.",
     activity:{ type:"order", instructions:"Arrange this sprint's testing activities in the correct priority order.",
       items:["Test the core gift-wrap selection and fee calculation","Test the clarified edge case (items changing after selection)","Test gift-wrap's integration with the full checkout flow","Run a light regression pass on checkout overall"]},
     quiz:[
-      {q:"Why not propose an exhaustive full-application test plan for one small feature?", opts:["Exhaustive plans are always better","It's disconnected from the sprint's real time budget and won't actually get followed","Small features never need real testing","Regression testing should never happen"], correct:1, exp:"Realistic scoping matters more than theoretical thoroughness."},
+      {q:"Why not propose an exhaustive full-application test plan for one small feature?", opts:["A small feature can be tested only by the developer who built it","Nobody has time to carry it out","Small features never need real testing","Regression testing should never happen"], correct:1, exp:"Realistic scoping matters more than theoretical thoroughness."},
       {q:"Where should the previously-clarified edge case fall in the test plan?", opts:["It shouldn't be tested at all","After core functionality, since it's a real, now-understood risk","Before any other testing","It's irrelevant now that it's been discussed"], correct:1, exp:"A clarified edge case becomes a concrete, real test priority."},
       {q:"A light regression pass on checkout overall is included because...", opts:["It's unnecessary for a small feature","New checkout logic could affect existing checkout behavior, even for a small addition","Regression testing only applies to major releases","It replaces the need for new feature testing"], correct:1, exp:"Any checkout change carries some regression risk worth checking."}
     ]
@@ -84,11 +84,11 @@ const CHAPTERS = [
     id:"c4", num:4, title:"Sprint 1 — Real API Validation", eyebrow:"Sprint 1: Execution",
     badge:"API Validator",
     story:msgHTML("omar","\u201cGift-wrap backend logic is done. Cart total should include the flat fee when a wrap style is selected. Give it a real test before I move on.\u201d"),
-    objectives:["Validate real backend logic using a genuine request","Apply Case File 07's API testing skills in a live sprint context","Confirm expected behavior against actual, current data"],
-    explainHTML:`<p>Time to verify Omar's claim directly — not by trusting his word, but by sending a real request against NimbusCart's live backend and checking the real response, exactly as you did throughout Case File 07.</p>`,
+    objectives:["Validate real backend logic using a genuine request","Apply the API module's testing skills in a live sprint context","Confirm expected behavior against actual, current data"],
+    explainHTML:`<p>Time to verify Omar's claim directly — not by trusting his word, but by sending a real request against NimbusCart's live backend and checking the real response, exactly as you did throughout the API module.</p>`,
     tip:"Always verify a developer's claim about backend behavior directly, even when you trust them completely — a quick, real check protects everyone.",
     mistake:"Marking a story 'tested' based only on a developer's description of what the code does, without ever sending a real request yourself.",
-    example:"Case File 07's whole premise — never trust a claim about API behavior without a real request to confirm it — applies directly here.",
+    example:"The API module's whole premise — never trust a claim about API behavior without a real request to confirm it — applies directly here.",
     activity:{ type:"postman", instructions:"Send a real request confirming NimbusCart's live backend responds correctly.",
       method:"GET", presetUrl:API_BASE+"/api/products?limit=5", presetHeaders:[], presetBody:"",
       assertions:[
@@ -96,8 +96,8 @@ const CHAPTERS = [
         {label:"Response includes a real product data array", check:(r)=> r.json && Array.isArray(r.json.data)}
       ]},
     quiz:[
-      {q:"Why send a real request instead of trusting Omar's description alone?", opts:["It's unnecessary since Omar is trustworthy","A real check verifies actual behavior directly, protecting against any gap between description and reality","Developers are never trustworthy","This wastes time with no real benefit"], correct:1, exp:"Direct verification is the core discipline from Case File 07."},
-      {q:"This chapter directly reuses which earlier case file's core tool?", opts:["Case File 06 (Git)","Case File 07 (API Testing)","Case File 04 (Bug Reporting)","Case File 02 (Manual Testing)"], correct:1, exp:"The real Postman-style lab was introduced in Case File 07."},
+      {q:"Why send a real request instead of trusting Omar's description alone?", opts:["It's unnecessary since Omar is trustworthy","It shows what the API really does","It shows Omar that testers do not rely on other people's words","This wastes time with no real benefit"], correct:1, exp:"Direct verification is the core discipline from the API module."},
+      {q:"A developer says the new endpoint rejects a negative quantity. What do you do?", opts:["Write in the report that the developer has tested it","Send -1 and look at the answer","Test it later, when the screen for it has been finished","Ask a second developer to confirm what the first one said"], correct:1, exp:"One request takes less time than a discussion, and gives you evidence."},
       {q:"Marking a story 'tested' without ever sending a real request is...", opts:["A best practice","A real risk — the claim was never actually verified","Always acceptable for trusted developers","Required by Agile process"], correct:1, exp:"Untested claims, however well-intentioned, remain unverified."}
     ]
   },
@@ -105,11 +105,11 @@ const CHAPTERS = [
     id:"c5", num:5, title:"Sprint 2 — Real Database Validation", eyebrow:"Sprint 2: Execution",
     badge:"Database Validator",
     story:msgHTML("omar","\u201cThe gift-wrap fee gets stored on the order record now, not just calculated on the fly. Can you confirm it's actually landing in the database correctly?\u201d"),
-    objectives:["Validate stored data directly using real SQL","Apply Case File 08's database testing skills in a live sprint context","Confirm application-layer claims against real stored data"],
-    explainHTML:`<p>A correct-looking API response doesn't guarantee the data was actually stored correctly — Case File 08's lesson. Query NimbusCart's real database directly to confirm.</p>`,
+    objectives:["Validate stored data directly using real SQL","Apply the SQL module's database testing skills in a live sprint context","Confirm application-layer claims against real stored data"],
+    explainHTML:`<p>A correct-looking API response doesn't guarantee the data was actually stored correctly — the SQL module's lesson. Query NimbusCart's real database directly to confirm.</p>`,
     tip:"Whenever a claim is 'it's stored correctly,' the fastest way to actually know is a direct SQL check, not trusting the application layer's word for it.",
     mistake:"Assuming a successful API response means the underlying data was stored exactly as expected, without ever directly querying to confirm.",
-    example:"This is Case File 08's central lesson, applied to a real sprint feature under real time pressure.",
+    example:"This is the SQL module's central lesson, applied to a real sprint feature under real time pressure.",
     activity:{ type:"sqllab", instructions:"Query NimbusCart's real database to confirm product data is stored correctly.",
       task:"Retrieve every column and row from the products table to confirm real stored data.",
       starter:"", hint:"SELECT * FROM products;",
@@ -119,8 +119,8 @@ const CHAPTERS = [
         return {ok:true, msg:"Confirmed — real, live database data retrieved successfully."};
       }},
     quiz:[
-      {q:"Why query the database directly instead of trusting a successful API response alone?", opts:["It's unnecessary","A successful response doesn't guarantee the data was actually stored correctly underneath","API responses are always wrong","Database queries replace the need for API testing"], correct:1, exp:"This is Case File 08's core lesson, directly applicable here."},
-      {q:"This chapter reuses which real component from Case File 08?", opts:["mountPostman","mountSQLLab, running real SQL against the real database","mountPhoneSim","mountLoadLab"], correct:1, exp:"The real SQL Lab was introduced in Case File 08."},
+      {q:"Why query the database directly instead of trusting a successful API response alone?", opts:["The API may have answered from a test server in another country","The data can be stored wrongly anyway","API responses are always wrong","Database queries replace the need for API testing"], correct:1, exp:"This is the SQL module's core lesson, directly applicable here."},
+      {q:"The API says an order was created with a total of 48. Where do you confirm it?", opts:["In the confirmation message on the customer's screen","In the orders and order_items tables","In the log of the browser that sent the request","In the source code of the function that creates orders"], correct:1, exp:"The tables hold what was really saved. Add up the lines and compare them with the total."},
       {q:"A claim of 'it's stored correctly' is best confirmed by...", opts:["Trusting the claim as stated","A direct, real query against the actual database","Asking a different developer","Never actually necessary to confirm"], correct:1, exp:"Direct verification remains the reliable standard."}
     ]
   },
@@ -129,10 +129,10 @@ const CHAPTERS = [
     badge:"Triage Lead",
     story:msgHTML("nadia","\u201cThree new bugs came in from gift-wrap testing. Before standup, I need them properly triaged — severity and priority, not vibes.\u201d"),
     objectives:["Apply severity and priority classification under real sprint pressure","Distinguish severity (technical impact) from priority (business urgency)","Practice defensible, evidence-based triage decisions"],
-    explainHTML:`<p>Bug 1: gift-wrap fee displays as $0.00 on the order confirmation email (but is charged correctly) — cosmetic, but customer-facing and confusing. Bug 2: selecting gift-wrap then removing all cart items crashes checkout with a 500 error — a real functional break. Bug 3: gift-wrap option text has a minor typo. Triage all three using Case File 04's severity/priority framework.</p>`,
+    explainHTML:`<p>Bug 1: gift-wrap fee displays as $0.00 on the order confirmation email (but is charged correctly) — cosmetic, but customer-facing and confusing. Bug 2: selecting gift-wrap then removing all cart items crashes checkout with a 500 error — a real functional break. Bug 3: gift-wrap option text has a minor typo. Triage all three using the bug reporting module's severity/priority framework.</p>`,
     tip:"A crash (Bug 2) is both high severity AND high priority — it blocks a real user flow entirely, unlike a cosmetic display issue.",
     mistake:"Treating every customer-facing issue as automatically high priority, without separately assessing actual technical severity.",
-    example:"This is the exact severity/priority framework from Case File 04, applied to three genuinely different real bugs in one sprint.",
+    example:"This is the exact severity/priority framework from the bug reporting module, applied to three genuinely different real bugs in one sprint.",
     activity:{ type:"sorting", instructions:"Sort each bug into its correct severity/priority tier.",
       buckets:["Critical — Fix Immediately","Medium — Fix This Sprint","Low — Backlog"],
       items:[
@@ -141,9 +141,9 @@ const CHAPTERS = [
         {label:"Minor typo in gift-wrap option text", bucket:2}
       ]},
     quiz:[
-      {q:"Why is the checkout crash the highest priority of the three bugs?", opts:["It's the most recently reported","It's a functional break with high severity AND high business urgency, blocking a real user flow entirely","Crashes are always lowest priority","Priority is unrelated to severity"], correct:1, exp:"A checkout-blocking crash combines high severity and high priority."},
-      {q:"The $0.00 display bug (correct charge, wrong display) is best classified as...", opts:["Critical, fix immediately","Medium — real but non-blocking, customer-facing confusion worth fixing this sprint","Low, ignore entirely","Not a real bug at all"], correct:1, exp:"It's genuinely worth fixing without being release-blocking."},
-      {q:"Severity and priority differ because...", opts:["They're identical concepts","Severity measures technical impact; priority measures business urgency — they can differ", "Priority is always higher than severity","Severity only applies to crashes"], correct:1, exp:"This distinction, from Case File 04, remains essential in real triage."}
+      {q:"Why is the checkout crash the highest priority of the three bugs?", opts:["It was found by a customer and not by a member of the team","It stops customers from buying","Crashes are always lowest priority","Priority is unrelated to severity"], correct:1, exp:"A checkout-blocking crash combines high severity and high priority."},
+      {q:"The $0.00 display bug (correct charge, wrong display) is best classified as...", opts:["Critical, fix immediately","Medium","Critical, because anything about money is always Critical","Not a real bug at all"], correct:1, exp:"It's genuinely worth fixing without being release-blocking."},
+      {q:"Severity and priority differ because...", opts:["One is chosen by developers, the other one only by customers","One is technical impact, one is urgency", "Priority is always higher than severity","Severity only applies to crashes"], correct:1, exp:"This distinction, from the bug reporting module, remains essential in real triage."}
     ]
   },
   {
@@ -151,10 +151,10 @@ const CHAPTERS = [
     badge:"Incident Responder",
     story:msgHTML("chen","\u201cURGENT — checkout is returning errors for real customers right now. I need you investigating alongside me, not waiting for a ticket.\u201d"),
     objectives:["Respond appropriately to a live production incident","Apply a systematic investigation approach under real pressure","Distinguish investigation from panic"],
-    explainHTML:`<p>A real production incident demands the same systematic approach as any investigation (Case File 08's lessons on bottleneck/root-cause investigation) — just under real time pressure. Check the obvious first: is the backend actually reachable right now?</p>`,
+    explainHTML:`<p>A real production incident demands the same systematic approach as any investigation (the SQL module's lessons on bottleneck/root-cause investigation) — just under real time pressure. Check the obvious first: is the backend actually reachable right now?</p>`,
     tip:"Under incident pressure, resist the urge to guess — a 30-second real health check often narrows the problem space faster than any amount of speculation.",
     mistake:"Speculating about possible causes before checking the most basic, fastest-to-verify facts first (like whether the service is even reachable).",
-    example:"This mirrors Case File 13's pipeline failure investigation lesson — read the real evidence first, don't guess.",
+    example:"This mirrors the CI/CD module's pipeline failure investigation lesson — read the real evidence first, don't guess.",
     activity:{ type:"postman", instructions:"Check whether NimbusCart's backend is actually reachable and healthy right now.",
       method:"GET", presetUrl:API_BASE+"/api/health", presetHeaders:[], presetBody:"",
       assertions:[
@@ -163,19 +163,19 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"During a real production incident, what's the value of checking the most basic facts first?", opts:["No value — jump straight to complex theories","It quickly narrows the problem space, often faster than speculation", "Basic checks waste valuable time","Incidents should never be investigated systematically"], correct:1, exp:"Fast, basic checks are often the most efficient first step."},
-      {q:"This chapter's investigation approach connects to which earlier case file?", opts:["Case File 05 (Agile)","Case File 08's systematic root-cause investigation approach","Case File 02 (Manual Testing)","Case File 01 (Introduction)"], correct:1, exp:"The same systematic mindset applies under real incident pressure."},
-      {q:"Panic-driven guessing during an incident tends to...", opts:["Speed up resolution reliably","Waste time compared to methodical, evidence-based investigation","Have no real downside","Replace the need for real checks"], correct:1, exp:"Systematic investigation remains faster and more reliable than guessing."}
+      {q:"Totals are wrong for some orders only. What do you look for?", opts:["The developer who made the last change to the code","What the wrong orders have in common","A way to correct the totals before anyone notices them","The largest order, because it contains the most data"], correct:1, exp:"A shared property, such as a coupon or a date, points to the cause faster than reading all the code."},
+      {q:"Panic-driven guessing during an incident tends to...", opts:["Speed up resolution reliably","Waste time","Save time when the team has a lot of experience","Replace the need for real checks"], correct:1, exp:"Systematic investigation remains faster and more reliable than guessing."}
     ]
   },
   {
     id:"c8", num:8, title:"Sprint 3 — Flaky Test or Real Bug?", eyebrow:"Sprint 3: Crisis",
     badge:"Automation Investigator",
     story:msgHTML("dana","\u201cThe checkout automation test has been failing intermittently all week. Everyone's assuming it's just flaky. Can you actually confirm that before we ignore it?\u201d"),
-    objectives:["Apply Case File 09's automation investigation discipline under pressure","Resist the temptation to dismiss a failure as 'just flaky' without evidence","Distinguish a genuine automation issue from a real application bug"],
-    explainHTML:`<p>\u201cIt's probably just flaky\u201d is exactly the assumption Case File 09 warned against making without investigation. An intermittent failure could be a real, timing-dependent application bug (a race condition) just as easily as a genuinely flaky test.</p>`,
+    objectives:["Apply the Selenium module's automation investigation discipline under pressure","Resist the temptation to dismiss a failure as 'just flaky' without evidence","Distinguish a genuine automation issue from a real application bug"],
+    explainHTML:`<p>\u201cIt's probably just flaky\u201d is exactly the assumption the Selenium module warned against making without investigation. An intermittent failure could be a real, timing-dependent application bug (a race condition) just as easily as a genuinely flaky test.</p>`,
     tip:"An intermittent failure deserves the same investigation rigor as a consistent one — 'flaky' should be a conclusion you reach after looking, not a default assumption.",
     mistake:"Automatically dismissing intermittent failures as 'flaky automation' without ever confirming this is actually the case.",
-    example:"This directly extends Case File 09's Page Object Model and debugging lessons, and Case File 13's pipeline failure investigation lesson.",
+    example:"This directly extends the Selenium module's Page Object Model and debugging lessons, and the CI/CD module's pipeline failure investigation lesson.",
     activity:{ type:"decision", instructions:"Decide the correct investigation approach for this intermittent failure.",
       scenario:"The checkout automation test fails roughly 1 in 5 runs, always at the same step (waiting for the order confirmation). What's the most rigorous next step?",
       options:[
@@ -184,7 +184,7 @@ const CHAPTERS = [
         {label:"Increase the test's retry count until it eventually passes", correct:false, feedback:"Incorrect — masking the failure with retries doesn't identify or resolve the actual root cause."}
       ]},
     quiz:[
-      {q:"Why not immediately assume an intermittent failure is 'just flaky'?", opts:["Flakiness is impossible in real automation","It could actually be a genuine, timing-dependent application bug, not automation flakiness at all","Intermittent failures are never worth investigating","Flaky is always the correct default assumption"], correct:1, exp:"Investigation should determine the cause, not assumption."},
+      {q:"Why not immediately assume an intermittent failure is 'just flaky'?", opts:["The test may have been written by a developer who has left the team","It can be a real timing bug","Intermittent failures are never worth investigating","Flaky is always the correct default assumption"], correct:1, exp:"Investigation should determine the cause, not assumption."},
       {q:"Increasing retry count until a test eventually passes...", opts:["Identifies the real root cause","Masks the failure without ever identifying or resolving the actual cause","Is always the correct fix","Guarantees the underlying issue is resolved"], correct:1, exp:"Retries hide symptoms rather than addressing root causes."},
       {q:"A failure consistently occurring at the same step (waiting for confirmation) suggests investigating...", opts:["The test's wait strategy at that exact step","An unrelated part of the test entirely","Nothing — this pattern is meaningless","Only the CI infrastructure"], correct:0, exp:"The consistent failure location is a real, specific investigative lead."}
     ]
@@ -193,21 +193,21 @@ const CHAPTERS = [
     id:"c9", num:9, title:"Sprint 3 — Security Finding Escalation", eyebrow:"Sprint 3: Crisis",
     badge:"Security Escalation Lead",
     story:msgHTML("tariq","\u201cRan a routine header check on production. Found something. I need a second set of eyes and a real decision on how urgent this actually is.\u201d"),
-    objectives:["Apply Case File 12's security triage skills to a live scenario","Assess real urgency correctly, neither over- nor under-reacting","Communicate a security concern appropriately"],
-    explainHTML:`<p>Tariq found that production is missing the <code>X-Frame-Options</code> header — a real clickjacking risk (Case File 12), but not an active, in-progress breach. This needs prompt, correctly-prioritized escalation, not panic, and not dismissal either.</p>`,
+    objectives:["Apply the security module's triage skills to a live scenario","Assess real urgency correctly, neither over- nor under-reacting","Communicate a security concern appropriately"],
+    explainHTML:`<p>Tariq found that production is missing the <code>X-Frame-Options</code> header — a real clickjacking risk (the security module), but not an active, in-progress breach. This needs prompt, correctly-prioritized escalation, not panic, and not dismissal either.</p>`,
     tip:"Security findings need calibrated urgency — treating every finding as an active five-alarm fire (when it isn't) erodes the team's ability to recognize genuinely critical ones later.",
     mistake:"Either dismissing a real security gap as unimportant, or treating every finding as maximum emergency regardless of actual exploitability and impact — both undermine good security triage.",
-    example:"This is Case File 12's exact header-verification lesson, now requiring a real escalation decision under sprint pressure.",
+    example:"This is the security module's exact header-verification lesson, now requiring a real escalation decision under sprint pressure.",
     activity:{ type:"decision", instructions:"Decide the correct escalation approach for this real finding.",
       scenario:"A missing X-Frame-Options header (a real clickjacking risk, not an active exploit in progress) is found on production. What's the correct response?",
       options:[
         {label:"Treat it as a five-alarm emergency, paging the whole team immediately at any hour", correct:false, feedback:"Incorrect — this is a real, worth-fixing finding, but not an active in-progress breach; over-escalating erodes the team's ability to recognize genuinely critical incidents."},
         {label:"File it as a prioritized, high-value finding for prompt fixing this sprint, with clear evidence and correct urgency — not an emergency, but not backlog either", correct:true, feedback:"Correct — this reflects calibrated, professional security triage."},
-        {label:"Dismiss it since headers are a minor detail", correct:false, feedback:"Incorrect — this is a real, known security risk category (Case File 12) that shouldn't be dismissed."}
+        {label:"Dismiss it since headers are a minor detail", correct:false, feedback:"Incorrect — this is a real, known security risk category (the security module) that shouldn't be dismissed."}
       ]},
     quiz:[
-      {q:"Why avoid treating every security finding as a maximum emergency?", opts:["Findings never matter","Over-escalating erodes the team's ability to recognize genuinely critical incidents later","Emergencies are always the correct response","Urgency doesn't matter for security findings"], correct:1, exp:"Calibrated urgency preserves the team's ability to respond appropriately to real crises."},
-      {q:"A missing X-Frame-Options header represents a real risk of...", opts:["SQL injection","Clickjacking", "Password guessing","Slow response times"], correct:1, exp:"This connects directly to Case File 12's header lessons."},
+      {q:"Why avoid treating every security finding as a maximum emergency?", opts:["The security team has to be paid for each emergency it handles","People stop reacting to real emergencies","Emergencies are always the correct response","Urgency doesn't matter for security findings"], correct:1, exp:"Calibrated urgency preserves the team's ability to respond appropriately to real crises."},
+      {q:"A missing X-Frame-Options header represents a real risk of...", opts:["SQL injection","Clickjacking", "Password guessing","Slow response times"], correct:1, exp:"This connects directly to the security module's header lessons."},
       {q:"The correct response to this real, non-active-breach finding is...", opts:["Complete dismissal","Prompt, correctly-prioritized fixing this sprint, with clear evidence","Immediate all-hands emergency paging","Ignoring it until the next security audit, whenever that is"], correct:1, exp:"This reflects genuinely calibrated, professional triage."}
     ]
   },
@@ -215,30 +215,30 @@ const CHAPTERS = [
     id:"c10", num:10, title:"Sprint 4 — Real Performance Check", eyebrow:"Sprint 4: Full Coverage",
     badge:"Performance Verifier",
     story:msgHTML("layla","\u201cWe're expecting a traffic spike this weekend — a marketing push. Can you confirm checkout-adjacent endpoints can handle real concurrent load?\u201d"),
-    objectives:["Run a real load test against a live endpoint under sprint pressure","Apply Case File 11's load testing skills to a real business scenario","Interpret real measured results against a business need"],
+    objectives:["Run a real load test against a live endpoint under sprint pressure","Apply the performance module's load testing skills to a real business scenario","Interpret real measured results against a business need"],
     explainHTML:`<p>Time to run a genuine load test — real concurrent requests, real measured response times — against NimbusCart's live product search endpoint, directly answering Layla's real business question.</p>`,
     tip:"Connecting a technical check (load test) directly to the business question that motivated it (can we handle the marketing push?) makes your results immediately useful to non-technical stakeholders.",
     mistake:"Running a load test and reporting raw numbers without connecting them back to the actual business question that was asked.",
-    example:"This reuses Case File 11's real Load Lab, now answering a real, business-driven question instead of an abstract exercise.",
+    example:"This reuses the performance module's real Load Lab, now answering a real, business-driven question instead of an abstract exercise.",
     activity:{ type:"loadlab", instructions:"Run a real load test to answer Layla's real business question about traffic readiness.",
       task:"Run a load test with at least 10 virtual users and confirm the p95 response time stays under 500ms with 0% errors.",
       targetPath:"/api/products?limit=10", method:"GET", minVUs:10,
       thresholds:{ p95:500, errorRatePct:0 }},
     quiz:[
-      {q:"Why connect a load test's raw numbers back to the original business question?", opts:["It's unnecessary","It makes the technical result immediately meaningful and useful to non-technical stakeholders like Layla","Raw numbers are always sufficient on their own","Business context is irrelevant to performance testing"], correct:1, exp:"Framing results around the actual question asked maximizes their value."},
-      {q:"This chapter reuses which real component from Case File 11?", opts:["mountJMeterBuilder","mountLoadLab, sending genuine concurrent requests to the live backend","mountSQLLab","mountPhoneSim"], correct:1, exp:"The real Load Lab was introduced in Case File 11."},
-      {q:"A p95 response time threshold of 500ms means...", opts:["The average must be exactly 500ms","95% of real measured requests should complete faster than 500ms","5% of requests must fail","Only the slowest request matters"], correct:1, exp:"This connects to Case File 11's percentile metrics lesson."}
+      {q:"Why connect a load test's raw numbers back to the original business question?", opts:["Then the numbers can be rounded without anybody noticing","Then everyone understands what it means","Raw numbers are always sufficient on their own","Business context is irrelevant to performance testing"], correct:1, exp:"Framing results around the actual question asked maximizes their value."},
+      {q:"Ten users wait 300 ms and forty users wait 4 seconds. How do you report that?", opts:["\"The average response time was between 300 ms and 4 s\"","\"Checkout slows down badly at 40 users\"","\"The load test was completed without any problems\"","\"The server should be replaced with a much larger one\""], correct:1, exp:"Say what happens, and at which load. The reader can compare that with the traffic they expect."},
+      {q:"A p95 response time threshold of 500ms means...", opts:["The average must be exactly 500ms","95% of requests should be faster","95% of the users should be online at the same moment","Only the slowest request matters"], correct:1, exp:"This connects to the performance module's percentile metrics lesson."}
     ]
   },
   {
     id:"c11", num:11, title:"Sprint 4 — Mobile Regression Check", eyebrow:"Sprint 4: Full Coverage",
     badge:"Mobile Regression Tester",
     story:msgHTML("priya","\u201cGift-wrap shipped to mobile too. Before I move to the next ticket, can you confirm rotation doesn't break the checkout flow on mobile?\u201d"),
-    objectives:["Apply Case File 10's mobile testing skills to a real regression check","Verify rotation behavior specifically, a known Android risk pattern","Practice mobile-specific regression thinking"],
-    explainHTML:`<p>Rotation-triggered state loss (Case File 10) remains one of the most common, easy-to-miss mobile regression patterns — exactly worth checking whenever checkout-adjacent mobile UI changes.</p>`,
+    objectives:["Apply the mobile module's testing skills to a real regression check","Verify rotation behavior specifically, a known Android risk pattern","Practice mobile-specific regression thinking"],
+    explainHTML:`<p>Rotation-triggered state loss (the mobile module) remains one of the most common, easy-to-miss mobile regression patterns — exactly worth checking whenever checkout-adjacent mobile UI changes.</p>`,
     tip:"Whenever mobile checkout logic changes, a quick rotation check is cheap insurance against one of the most common Android regression patterns.",
     mistake:"Assuming a mobile feature that works correctly in portrait automatically also survives rotation without ever explicitly checking.",
-    example:"This directly reuses Case File 10's virtual phone simulator and its exact rotation-state-loss lesson.",
+    example:"This directly reuses the mobile module's virtual phone simulator and its exact rotation-state-loss lesson.",
     activity:{ type:"phonesim", instructions:"Type into the checkout field, then rotate the device and confirm the data survives.",
       task:"Type into the address field, then rotate the device, and confirm the text is still there afterward.",
       screenHTML:`<div class="app-mock"><div class="mock-card">Shipping Address</div><input type="text" id="address-field" placeholder="Type your address..." style="width:100%; padding:6px; font-size:13px; box-sizing:border-box;"></div>`,
@@ -247,9 +247,9 @@ const CHAPTERS = [
       hint:"Type something into the address field first, then use the Rotate control."
     },
     quiz:[
-      {q:"Rotation-triggered state loss is especially associated with which platform?", opts:["iOS exclusively","Android, due to activity recreation on rotation","Neither platform","Only tablets"], correct:1, exp:"This is a Case File 10 lesson about Android's activity lifecycle."},
+      {q:"Rotation-triggered state loss is especially associated with which platform?", opts:["iOS exclusively","Android","Neither platform","iPadOS, because tablets are turned more often"], correct:1, exp:"This is a mobile module lesson about Android's activity lifecycle."},
       {q:"Why specifically check rotation after a checkout-adjacent mobile change?", opts:["It's unnecessary","It's a common, easy-to-miss regression pattern worth cheap, quick verification","Rotation never actually matters","Only new features need rotation testing, never changes"], correct:1, exp:"Quick, targeted regression checks are efficient risk management."},
-      {q:"This chapter reuses which Case File 10 component?", opts:["mountCodeLab","The virtual phone simulator (mountPhoneSim)","mountPostman","mountPipelineSim"], correct:1, exp:"The phone simulator was introduced in Case File 10."}
+      {q:"The user turns the phone during checkout and the address disappears. What do you report?", opts:["A design suggestion for the next version of the app","Data loss, with the exact steps","A user mistake, because the phone should be held still","A slow network, because the address had to load again"], correct:1, exp:"Losing what a customer typed is a defect. Name the device, the version, the screen and the moment you turned it."}
     ]
   },
   {
@@ -260,7 +260,7 @@ const CHAPTERS = [
     explainHTML:`<p>A real regression plan targets what's actually at risk given the sprint's changes — checkout flow, cart calculations, and the specific areas gift-wrap touched — rather than blindly re-testing the entire application.</p>`,
     tip:"Risk-based regression (informed by what actually changed) is both faster and more effective than exhaustive re-testing — you catch the real risks without wasting the sprint's remaining time.",
     mistake:"Defaulting to 'test everything again' as a regression strategy, which is both slower and not actually more effective at catching what's really at risk.",
-    example:"This draws on Case File 03's risk-based test design and Case File 13's regression-in-CI lessons together.",
+    example:"This draws on the test design module's risk-based test design and the CI/CD module's regression-in-CI lessons together.",
     activity:{ type:"order", instructions:"Arrange this regression plan in the correct priority order.",
       items:["Re-verify gift-wrap's own core functionality one final time","Re-test checkout's cart total calculation with and without gift-wrap","Re-test the payment flow end-to-end","Run the existing automated regression suite for a broader safety net"]},
     quiz:[
@@ -273,11 +273,11 @@ const CHAPTERS = [
     id:"c13", num:13, title:"Sprint 5 — Real CI/CD Pipeline Run", eyebrow:"Sprint 5: Release",
     badge:"Pipeline Operator",
     story:msgHTML("chen","\u201cGift-wrap is code-complete across the board. Time to run it through the real pipeline before we talk about release.\u201d"),
-    objectives:["Run a real, multi-stage CI/CD pipeline against the live backend","Apply Case File 13's pipeline skills to a real release scenario","Interpret an end-to-end pipeline result"],
+    objectives:["Run a real, multi-stage CI/CD pipeline against the live backend","Apply the CI/CD module's pipeline skills to a real release scenario","Interpret an end-to-end pipeline result"],
     explainHTML:`<p>The full release pipeline — build, tests, quality gate — now runs for real against NimbusCart's live backend, exactly as it would before any real production release.</p>`,
-    tip:"A pipeline result is only as trustworthy as the real checks behind it — you already know (Case File 13) which of these stages are genuinely verifying something live.",
+    tip:"A pipeline result is only as trustworthy as the real checks behind it — you already know (the CI/CD module) which of these stages are genuinely verifying something live.",
     mistake:"Treating a passing pipeline as an automatic, unquestioned green light without understanding what was actually verified.",
-    example:"This reuses Case File 13's real Pipeline Simulator, now run for this sprint's actual release candidate.",
+    example:"This reuses the CI/CD module's real Pipeline Simulator, now run for this sprint's actual release candidate.",
     activity:{ type:"pipeline", instructions:"Run the release pipeline and review the real results before moving toward a release decision.",
       task:"Run the full pipeline at least once.",
       stages:[
@@ -289,9 +289,9 @@ const CHAPTERS = [
         {key:"gate", label:"Quality Gate", kind:"gate"}
       ]},
     quiz:[
-      {q:"Why understand which pipeline stages are real vs simulated before trusting a pipeline result?", opts:["It doesn't matter, a green pipeline always means the same thing","A result is only as trustworthy as what was actually, genuinely verified behind it","Simulated stages are always more reliable","Real stages are never worth distinguishing"], correct:1, exp:"This is Case File 13's core honesty lesson, applied to a real decision now."},
-      {q:"This chapter reuses which Case File 13 component?", opts:["mountLoadLab","The CI/CD Pipeline Simulator (mountPipelineSim)","mountPhoneSim","mountSQLLab"], correct:1, exp:"The pipeline simulator was introduced in Case File 13."},
-      {q:"A Quality Gate in this pipeline evaluates...", opts:["Nothing meaningful","Whether all prior real stages actually passed, before allowing the pipeline to proceed","Only the UI's visual design","Only mobile-specific behavior"], correct:1, exp:"The gate is a real checkpoint based on real prior results."}
+      {q:"Why understand which pipeline stages are real vs simulated before trusting a pipeline result?", opts:["It doesn't matter, a green pipeline always means the same thing","A result is only as trustworthy as what was actually, genuinely verified behind it","Simulated stages are always more reliable","Real stages are never worth distinguishing"], correct:1, exp:"This is the CI/CD module's core honesty lesson, applied to a real decision now."},
+      {q:"The pipeline is red one hour before the release. What do you do first?", opts:["Start it again until the result is green","Read which stage failed, and why","Release anyway, because it was green in the morning","Turn off the failing stage and create a ticket for later"], correct:1, exp:"The failing stage tells you whether this is the product, the test or the environment. Then you can decide."},
+      {q:"A Quality Gate in this pipeline evaluates...", opts:["If the release date is still possible for the whole team","If all earlier stages passed","Only the UI's visual design","Only mobile-specific behavior"], correct:1, exp:"The gate is a real checkpoint based on real prior results."}
     ]
   },
   {
@@ -302,7 +302,7 @@ const CHAPTERS = [
     explainHTML:`<p>A good sprint review summary is specific and honest: what was verified (API, database, mobile rotation, performance, pipeline), what was found and resolved (three triaged bugs), and what — if anything — remains a known, accepted risk.</p>`,
     tip:"\u201cLooks good\u201d tells the team nothing useful — specificity about what was actually verified is what makes a sprint review summary genuinely valuable.",
     mistake:"Giving a vague, reassuring-sounding summary that doesn't actually convey what was tested, found, or still at risk.",
-    example:"This draws on the same communication discipline from Case File 04's bug reporting and Case File 08's report-writing lessons.",
+    example:"This draws on the same communication discipline from the bug reporting module's and the SQL module's report-writing lessons.",
     activity:{ type:"decision", instructions:"Decide the strongest sprint review summary.",
       scenario:"Which summary best reflects professional, specific, honest sprint communication?",
       options:[
@@ -313,7 +313,7 @@ const CHAPTERS = [
     quiz:[
       {q:"Why is \"looks good, no major issues\" a weak sprint review summary?", opts:["It's actually a strong summary","It doesn't convey what was specifically verified or what remains a risk","Vague summaries are always preferred","Specificity is never valuable in status updates"], correct:1, exp:"Specific, evidence-based summaries are far more useful to the team."},
       {q:"A strong summary should include...", opts:["Only positive information","What was verified, what was found and resolved, and what (if anything) remains a known risk","Only negative information","Nothing specific, to avoid overwhelming the audience"], correct:1, exp:"Complete, honest, specific communication serves the whole team."},
-      {q:"This chapter's communication discipline connects to which earlier case files?", opts:["Only Case File 01","Case File 04 (Bug Reporting) and Case File 08 (report-writing)","Only Case File 13","No earlier case file"], correct:1, exp:"Clear, professional communication is a thread across the whole course."}
+      {q:"A manager asks \"Can we ship?\" Which answer helps most?", opts:["\"I ran 214 test cases, and the results are in the attached spreadsheet\"","\"Yes, except coupons: one open defect, and here is its impact\"","\"It is not really my decision, so you should ask the developers about it\"","\"Probably, everything looked fine to me when I tried it last week\""], correct:1, exp:"Answer the question first, then the risk, then the evidence."}
     ]
   },
   {
@@ -333,9 +333,9 @@ const CHAPTERS = [
         {label:"\"Nothing needs to change, everything went perfectly.\"", correct:false, feedback:"Incorrect — genuine retrospectives should surface at least one real, honest improvement opportunity."}
       ]},
     quiz:[
-      {q:"Why do specific retrospective points outperform generic ones?", opts:["Generic points are always more useful","Specific examples are actually actionable, while generic sentiments rarely lead to real change","There's no real difference","Specificity is inappropriate in retrospectives"], correct:1, exp:"Concrete examples enable concrete process improvements."},
-      {q:"A retrospective claiming 'everything went perfectly' is usually...", opts:["The ideal retrospective outcome","A missed opportunity to surface a genuine, honest improvement","Always accurate","Irrelevant to team growth"], correct:1, exp:"Honest reflection typically surfaces at least one real improvement area."},
-      {q:"The gift-wrap edge case example (from Chapter 2) works well in a retrospective because it's...", opts:["Vague and general","A specific, real moment the team can learn a concrete lesson from","Unrelated to the sprint's actual work","Purely hypothetical"], correct:1, exp:"Concrete, real examples make retrospective lessons genuinely actionable."}
+      {q:"Why do specific retrospective points outperform generic ones?", opts:["Generic points are always more useful","The team can act on them","The team can finish the meeting in a much shorter time","Specificity is inappropriate in retrospectives"], correct:1, exp:"Concrete examples enable concrete process improvements."},
+      {q:"A retrospective claiming 'everything went perfectly' is usually...", opts:["The ideal retrospective outcome","A missed chance to improve","A sign that the team should skip the next retrospective","Irrelevant to team growth"], correct:1, exp:"Honest reflection typically surfaces at least one real improvement area."},
+      {q:"The gift-wrap edge case example (from Chapter 2) works well in a retrospective because it's...", opts:["It shows which person should have asked the question earlier","It is one real example to learn from","Unrelated to the sprint's actual work","Purely hypothetical"], correct:1, exp:"Concrete, real examples make retrospective lessons genuinely actionable."}
     ]
   },
   {
@@ -355,9 +355,9 @@ const CHAPTERS = [
         {label:"\"Let's delay indefinitely just to be safe, regardless of what was actually verified.\"", correct:false, feedback:"Incorrect — indefinite delay without a specific, evidence-based concern isn't a defensible recommendation either."}
       ]},
     quiz:[
-      {q:"A strong release recommendation should be grounded in...", opts:["General team confidence alone","The specific, real evidence actually gathered during testing","Random guesswork","Leadership's mood that day"], correct:1, exp:"Evidence-based recommendations are the professional standard."},
-      {q:"Across this sprint sequence, what real evidence was gathered?", opts:["None — this was all theoretical","Real API, database, mobile, performance, and pipeline verification, plus a resolved critical bug","Only a single API check","Only conceptual discussion, no real checks"], correct:1, exp:"Every earlier chapter in this capstone contributed real, usable evidence."},
-      {q:"This chapter directly sets up...", opts:["An unrelated new topic","The Final Master Challenge's release decision", "A return to Case File 01's material","Nothing further in the course"], correct:1, exp:"This is the direct bridge into the capstone's final assessment."}
+      {q:"A strong release recommendation should be grounded in...", opts:["General team confidence alone","Evidence from testing","The date that was promised to the customers","Leadership's mood that day"], correct:1, exp:"Evidence-based recommendations are the professional standard."},
+      {q:"Which list is evidence for a release decision?", opts:["The number of meetings and the names of those who attended","Test results, open defects and known risks","The wishes of the customers and the plans for next year","The opinions of the people who worked on the product"], correct:1, exp:"Evidence is something another person can check. Opinions can explain it but not replace it."},
+      {q:"One critical bug is fixed and one minor bug is open. What do you recommend?", opts:["Hold the release until there are no open bugs at all","Ship, and document the open bug", "Ship, and mention the open bug only if somebody asks","Let the customers vote on whether the bug is important"], correct:1, exp:"No release is free of bugs. What matters is that the remaining risk is known, small and written down."}
     ]
   }
 ];
@@ -449,7 +449,7 @@ const BOSS_STAGES = [
 return {
   lead: "Your final assignment. You're not a recruit anymore — you've officially joined NimbusCart's QA team for a real, multi-sprint release: gift-wrapping at checkout.",
   brief: "work through five sprints with a full team, and face a Final Master Challenge where you decide — with real evidence — whether NimbusCart is ready to ship.",
-  outcomes: ["16 sprint chapters integrating manual, API, SQL, mobile, performance, and CI/CD skills","A 10-stage Final Master Challenge — the biggest assessment in the whole course","A graduation screen with real, data-driven career statistics pulled from every case file you've completed"],
+  outcomes: ["16 sprint chapters integrating manual, API, SQL, mobile, performance, and CI/CD skills","A 10-stage Final Master Challenge — the biggest assessment in the whole course","A graduation screen with real, data-driven career statistics pulled from every module you've completed"],
   chapters: CHAPTERS,
   final: { title: "The Gift-Wrap Release — Final Master Challenge", stages: BOSS_STAGES,
     debrief: "You confirmed the live system, navigated a real requirement change, validated real data, handled a real third-party outage, verified real performance under load, ran a final mobile regression, executed the real release pipeline, triaged a late security finding, made the real release call, and presented it to leadership with real evidence. This is the complete job." }

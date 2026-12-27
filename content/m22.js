@@ -9,9 +9,9 @@ L(1, "Contract tests", {
   mistake: "Treating a contract as a full functional test. It checks shape and meaning at the boundary, not every business rule.",
   example: "Checkout uses three fields of an order. The contract lists three, although the API returns nineteen.",
   activity: { type: "order", instructions: "Put a consumer-driven contract workflow in order.", items: ["The consumer writes a test describing the response it needs", "Running that test produces a contract file", "The contract is published where the provider can read it", "The provider's pipeline replays it against the real service", "The result is recorded for both versions", "Each side checks compatibility before it deploys"] },
-  quiz: [q("Both teams' tests are green and production broke on a renamed field. Why?", ["Their mocks no longer matched the real service", "The tests ran too fast", "There were too many tests", "The network was down"], 0, "Each side tested its own belief about the other."),
+  quiz: [q("Both teams' tests are green and production broke on a renamed field. Why?", ["Their mocks no longer matched the service", "The tests ran too fast", "There were too many tests", "The two teams released their changes in the wrong order"], 0, "Each side tested its own belief about the other."),
     q("Who decides what goes in a consumer-driven contract?", ["The provider", "The operations team", "The consumer, from what it uses", "The browser"], 2, "That is what consumer-driven means."),
-    q("What does a contract test not cover?", ["Field names", "Whether the whole purchase works for a customer", "Status codes", "Data types"], 1, "You still need a few end-to-end tests for the journey.")]
+    q("What does a contract test not cover?", ["Field names", "Whether a whole purchase works", "Status codes", "Whether the price is sent as a number or as text"], 1, "You still need a few end-to-end tests for the journey.")]
 }),
 L(2, "Changes that break people", {
   objectives: ["Tell breaking changes from safe ones", "Plan a change in two steps", "Know when to version"],
@@ -21,7 +21,7 @@ L(2, "Changes that break people", {
   example: "NimbusCart kept total and amount side by side for six weeks, until the last app version using total was gone.",
   activity: { type: "sorting", instructions: "Decide whether each change breaks a consumer that has not updated.", buckets: ["Safe", "Breaking"], items: [
     { label: "Add an optional giftNote to the response", bucket: 0 }, { label: "Add a new endpoint", bucket: 0 }, { label: "Accept a longer product name", bucket: 0 }, { label: "Change price from a number to a string", bucket: 1 }, { label: "Make phone required in the request", bucket: 1 }, { label: "Return 404 where it used to return an empty list", bucket: 1 }, { label: "Add 'refund_pending' to the status values", bucket: 1 }] },
-  quiz: [q("Why can a new enum value break a client?", ["Enums are slow", "The client may have no branch for it", "JSON cannot hold it", "It changes the URL"], 1, "Code that lists every known value meets one it does not know."),
+  quiz: [q("Why can a new enum value break a client?", ["The server has to restart before the value is known", "The client may have no case for it", "JSON cannot hold it", "It changes the URL"], 1, "Code that lists every known value meets one it does not know."),
     q("What comes first in expand and contract?", ["Remove the old field", "Announce the end date", "Delete old clients", "Add the new field next to the old one"], 3, "Both exist while consumers move."),
     q("What is good evidence that a field is safe to remove?", ["Usage data showing no reads for weeks", "A developer says so", "The field name is old", "Tests are green"], 0, "Measure real use.")]
 }),
@@ -34,7 +34,7 @@ L(3, "GraphQL from a tester's seat", {
   activity: { type: "decision", instructions: "Choose the strongest check.", scenario: "A query for an order returns status 200, data.order.total is 48, data.order.customer is null, and errors contains 'customer service unavailable'. What should the automated check do?", options: [
     opt("Pass: the status is 200 and the total is right", false, "The response itself says part of it failed."), opt("Fail on any null value", false, "Some nulls are legitimate. The errors array is the reliable signal."), opt("Fail because errors is not empty, and report which path failed", true, "GraphQL reports failures in the body. The path tells you which service to look at.")] },
   quiz: [q("Where does GraphQL usually report a failed field?", ["In the HTTP status", "In an errors array in the body", "In a cookie", "It does not"], 1, "The status is often 200 either way."),
-    q("Why test the same field through different paths?", ["To slow the server", "To test the browser", "Permission checks may exist on one path only", "GraphQL requires it"], 2, "A graph has many routes to the same data."),
+    q("Why test the same field through different paths?", ["The second path returns an older copy of the field from a cache", "To test the browser", "Permission checks may exist on one path only", "GraphQL requires it"], 2, "A graph has many routes to the same data."),
     q("What protects a server from a query nested 40 levels deep?", ["A depth or cost limit", "A bigger button", "A longer timeout", "HTTPS"], 0, "Limits reject it before the work starts.")]
 }),
 L(4, "Queues and events", {
@@ -47,7 +47,7 @@ L(4, "Queues and events", {
     { text: "10:00:01 OrderPaid id=881 published", isDefect: false }, { text: "10:00:02 stock: received 881, reserved 1 lamp", isDefect: false }, { text: "10:00:02 email: timeout, will retry", isDefect: false }, { text: "10:00:32 stock: received 881 again, reserved 1 more lamp", isDefect: true }, { text: "10:00:33 email: received 881, sent confirmation", isDefect: false }, { text: "10:00:40 invoice: cannot parse 881, message dropped", isDefect: true }, { text: "10:00:41 email: received 881 again, already sent, skipped", isDefect: false }] },
   quiz: [q("What does at-least-once delivery mean for a consumer?", ["It never misses and never repeats", "It may see the same message twice", "It sees messages in order", "It must answer in one second"], 1, "Duplicates are normal, so handling them is required."),
     q("What is an idempotent handler?", ["One that runs once a day", "One without errors", "One that is encrypted", "One where a repeat has no extra effect"], 3, "Usually it remembers the message id."),
-    q("How do you test a result that appears a few seconds later?", ["Poll until it appears or a deadline passes", "Sleep for ten seconds", "Skip it", "Ask a developer"], 0, "Fast when it is fast, and it fails clearly when it never comes.")]
+    q("How do you test a result that appears a few seconds later?", ["Check repeatedly until a deadline", "Sleep for ten seconds", "Send the request again until the result comes back at once", "Ask a developer"], 0, "Fast when it is fast, and it fails clearly when it never comes.")]
 }),
 L(5, "Webhooks", {
   objectives: ["List what can go wrong with a callback", "Verify a signature", "Write a safe receiver"],
@@ -58,9 +58,9 @@ L(5, "Webhooks", {
   activity: { type: "codelab", instructions: "Write the order of checks in a webhook receiver.", task: "Write a function handleWebhook(req). Return 401 if verifySignature(req.rawBody, req.headers) is false. Return 200 without work if seen(event.id). Otherwise remember the id, enqueue the event, and return 200.", starterCode: "async function handleWebhook(req) {\n\n}\n", requiredPatterns: [
     { label: "The signature is checked on the raw body", regex: /verifySignature\(\s*req\.rawBody/ }, { label: "A bad signature returns 401", regex: /401/ }, { label: "The signature is checked before the body is parsed", regex: /verifySignature[\s\S]*JSON\.parse/ }, { label: "Repeated ids are skipped", regex: /seen\(\s*event\.id\s*\)/ }, { label: "The work is queued", regex: /enqueue\(\s*event\s*\)/ }], forbiddenPatterns: [],
     hint: "async function handleWebhook(req) {\n  if (!verifySignature(req.rawBody, req.headers)) return { status: 401 };\n  const event = JSON.parse(req.rawBody);\n  if (await seen(event.id)) return { status: 200 };\n  await remember(event.id);\n  await enqueue(event);\n  return { status: 200 };\n}" },
-  quiz: [q("Why must the signature use the raw body?", ["It is shorter", "Rewriting the JSON can change the bytes", "JSON is not secure", "To save memory"], 1, "The provider signed exact bytes."),
-    q("The same valid event arrives twice. What should the receiver return the second time?", ["500", "401", "200, without doing the work again", "Nothing"], 2, "An error would only cause more retries."),
-    q("Which request proves the endpoint checks signatures?", ["A realistic event with a wrong signature, answered 401", "A valid event answered 200", "An empty GET", "A request over HTTPS"], 0, "Only a rejected forgery proves the check exists.")]
+  quiz: [q("Why must the signature use the raw body?", ["The parsed body no longer contains the headers of the request", "Rewritten JSON can have different bytes", "JSON is not secure", "To save memory"], 1, "The provider signed exact bytes."),
+    q("The same valid event arrives twice. What should the receiver return the second time?", ["409, so that the sender knows it is a duplicate", "401", "200, without repeating the work", "Nothing"], 2, "An error would only cause more retries."),
+    q("Which request proves the endpoint checks signatures?", ["An event with a wrong signature gets a 401", "A valid event answered 200", "An event with a valid signature is stored in the database", "A request over HTTPS"], 0, "Only a rejected forgery proves the check exists.")]
 }),
 L(6, "Flags and canaries", {
   objectives: ["Test both sides of a feature flag", "Read a canary", "Plan the way back"],
@@ -71,8 +71,8 @@ L(6, "Flags and canaries", {
   activity: { type: "decision", instructions: "Read the canary.", scenario: "The new checkout has had 5% of traffic for 30 minutes. Errors: old 0.4%, new 0.5%, with 2,000 requests on the new one. Median time is the same. The slowest 5% take 1.2 s on the old and 4.8 s on the new. The agreed limit is 2 s. What do you do?", options: [
     opt("Go to 100%: the error rate is practically the same", false, "The errors are fine. The slow end broke the limit you agreed."), opt("Stop the rollout and find out who the slow 5% are", true, "The rule was set in advance and it was crossed. The median hides exactly this."), opt("Leave it at 5% over the weekend to collect data", false, "One in twenty of those shoppers waits almost five seconds, and you already have the answer.")] },
   quiz: [q("What should be agreed before a canary starts?", ["The colour of the graph", "Who gets the credit", "The rule for stopping it", "The next feature"], 2, "Decide while nobody is under pressure."),
-    q("Which flag test is most often forgotten?", ["Switching it while a user is mid-flow", "Flag on", "Flag off", "The flag's name"], 0, "Half-old, half-new state is where it hurts."),
-    q("Why can the median look fine while users suffer?", ["It counts errors twice", "It says nothing about the slowest requests", "It is always wrong", "It only counts weekends"], 1, "Look at the 95th or 99th percentile too.")]
+    q("Which flag test is most often forgotten?", ["Changing it while a user is mid-flow", "Checking that it is off for all users after the release", "Flag off", "The flag's name"], 0, "Half-old, half-new state is where it hurts."),
+    q("Why can the median look fine while users suffer?", ["It counts errors twice", "It hides the slowest requests", "It is calculated only from the requests that have failed", "It only counts weekends"], 1, "Look at the 95th or 99th percentile too.")]
 }),
 L(7, "Logs, metrics, traces and budgets", {
   objectives: ["Choose the right signal for a question", "Follow one request across services", "Calculate an error budget"],
@@ -96,7 +96,7 @@ L(8, "When a dependency fails", {
     { term: "A partner API hangs and all your threads wait for it", def: "Timeout" }, { term: "One request in a hundred fails for a moment", def: "Retry with growing delays" }, { term: "A service is down and every call makes it worse", def: "Circuit breaker" }, { term: "Recommendations are missing but the page can live without them", def: "Fallback" }, { term: "A payment request may have been sent twice", def: "Idempotency key" }] },
   quiz: [q("Why add growing delays between retries?", ["To give the other side room to recover", "To make logs longer", "To avoid timeouts entirely", "It is a legal rule"], 0, "Immediate retries from everyone at once keep it down."),
     q("What does an open circuit breaker do?", ["Restarts the server", "Sends twice as many calls", "Fails fast without calling the broken service", "Deletes the queue"], 2, "It protects both sides for a while."),
-    q("What makes a failure experiment responsible?", ["Surprising the team", "A hypothesis, a small scope and a way to stop", "Starting in production", "Doing it at night"], 1, "It is an experiment, not an outage.")]
+    q("What makes a failure experiment responsible?", ["Surprising the team", "A small scope and a way to stop", "Starting in production", "A surprise, so that the team reacts as in a real incident"], 1, "It is an experiment, not an outage.")]
 })];
 return {
   lead: "Test systems made of many services: contracts, queues, flags, canaries, traces and planned failure.",

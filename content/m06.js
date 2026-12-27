@@ -1,10 +1,10 @@
-/* Case File 06. Content only: the engine lives in js/lesson.js and js/widgets.js. */
+/* m06. Content only: the engine lives in js/lesson.js and js/widgets.js. */
 QA.module("m06", function (h) {
 const CHAPTERS = [
   {
     id:"c1", num:1, title:"Introduction to Version Control", eyebrow:"Sector: Version Control Foundations",
     badge:"VCS Recruit",
-    story:"The Handler opens Case File 06. <b>\u201cBefore Git itself, recruit, you need to understand what a Version Control System even is.\u201d</b>",
+    story:"The Handler opens the Git module. <b>\u201cBefore Git itself, recruit, you need to understand what a Version Control System even is.\u201d</b>",
     objectives:["Define what a Version Control System (VCS) is","Distinguish centralized vs distributed VCS","Understand why teams need version history"],
     explainHTML:`
       <p>A <strong>Version Control System (VCS)</strong> tracks changes to files over time, letting teams see history, revert changes, and collaborate without overwriting each other's work.</p>
@@ -20,9 +20,9 @@ const CHAPTERS = [
         {label:"Developers can work and commit offline", answer:"s2"}
       ]},
     quiz:[
-      {q:"A Version Control System primarily tracks...", opts:["Only the current version of a file","Changes to files over time, enabling history and collaboration","Only who is currently logged in","Server uptime"], correct:1, exp:"VCS tracks the full history of changes, not just the current snapshot."},
+      {q:"A Version Control System primarily tracks...", opts:["Only the current version of a file","Changes to files over time","Only who is currently logged in","Which files each user has open right now"], correct:1, exp:"VCS tracks the full history of changes, not just the current snapshot."},
       {q:"In a distributed VCS like Git, each developer has...", opts:["No local history at all","A full local copy of the entire project history","Access only through a single central server","Read-only access to history"], correct:1, exp:"Distributed VCS gives every clone the complete history."},
-      {q:"Why is 'just a backup' an incomplete description of version control?", opts:["It's a perfectly complete description","Version control also enables collaboration, history, and merging changes, not just storage","Backups are unrelated to version control","Version control never stores old versions"], correct:1, exp:"Version control is a full collaboration and history system, well beyond simple backup."}
+      {q:"Why is 'just a backup' an incomplete description of version control?", opts:["It also compiles the code and tests it before each file is stored","It also handles history, merging and teamwork","Backups are unrelated to version control","Version control never stores old versions"], correct:1, exp:"Version control is a full collaboration and history system, well beyond simple backup."}
     ]
   },
   {
@@ -43,7 +43,7 @@ const CHAPTERS = [
         {front:"Free & open source", back:"Anyone can use Git without cost, and it's supported industry-wide."}
       ]},
     quiz:[
-      {q:"Git was created to solve problems including...", opts:["Too much free storage","Slow performance, weak branching/merging, and a single point of failure in older systems","Too many developers using version control","Excessive documentation"], correct:1, exp:"Git addressed real limitations of earlier centralized systems."},
+      {q:"Git was created to solve problems including...", opts:["The lack of any free tool for storing earlier versions of a file","Slow work and weak branching in older systems","Too many developers using version control","Excessive documentation"], correct:1, exp:"Git addressed real limitations of earlier centralized systems."},
       {q:"Why is branching considered 'cheap' in Git?", opts:["It requires a paid upgrade","Creating and switching branches is extremely fast and low-risk","Branches can only be created once per project","Branching deletes prior history"], correct:1, exp:"Fast, low-risk branching is one of Git's defining advantages."},
       {q:"Since every Git clone contains full history, this means...", opts:["Only the original server has real history","Every clone effectively acts as a full backup of the project's history","Clones never contain any history","History is deleted after cloning"], correct:1, exp:"Distributed clones each carry the complete history."}
     ]
@@ -82,7 +82,7 @@ const CHAPTERS = [
     activity:{ type:"terminal", instructions:"Type the exact command to initialize a new repository.",
       steps:[{instruction:"Initialize a new Git repository in the current folder.", accept:["git init"], output:["Initialized empty Git repository in /nimbuscart-service/.git/"], hint:"Just: git init"}]},
     quiz:[
-      {q:"Running git init creates...", opts:["A new remote server","A hidden .git folder that stores the project's history and configuration","A backup on GitHub automatically","A new branch called 'init'"], correct:1, exp:"The hidden .git folder is where all tracking data actually lives."},
+      {q:"Running git init creates...", opts:["A first commit that contains every file in the current folder","A hidden .git folder that holds the history","A backup on GitHub automatically","A new branch called 'init'"], correct:1, exp:"The hidden .git folder is where all tracking data actually lives."},
       {q:"How many times should you typically run git init per project?", opts:["Once, at the very start","Every single day","Before every commit","Never — it's automatic"], correct:0, exp:"Once is enough — after that the folder is already tracked."},
       {q:"A risk of running git init inside an already-cloned repository is...", opts:["No risk at all","Accidentally creating a confusing nested second .git folder","Automatically deleting the existing history","Disconnecting from the remote permanently"], correct:1, exp:"This creates a messy, unintended nested repository structure."}
     ]
@@ -100,7 +100,7 @@ const CHAPTERS = [
     activity:{ type:"terminal", instructions:"Type the exact command to clone the repository.",
       steps:[{instruction:"Clone the NimbusCart web repository.", accept:["git clone https://github.com/nimbuscart/web.git","git clone https://github.com/nimbuscart/web"], output:["Cloning into 'web'...","remote: Enumerating objects: 3214, done.","remote: Total 3214 (delta 812), reused 3201 (delta 812)","Receiving objects: 100% (3214/3214), done.","Resolving deltas: 100% (812/812), done."], hint:"Format: git clone <repository-url>"}]},
     quiz:[
-      {q:"git clone downloads...", opts:["Only the current files, no history","A full copy of the repository, including its entire commit history","Only the .gitignore file","Just the README"], correct:1, exp:"Cloning brings the complete history along with the current files."},
+      {q:"git clone downloads...", opts:["Only the current files, no history","The repository with its full history","Only the .gitignore file","The latest version of the default branch as a zip file"], correct:1, exp:"Cloning brings the complete history along with the current files."},
       {q:"What is the default name given to the remote you cloned from?", opts:["source","main","origin","master"], correct:2, exp:"'origin' is the conventional default remote name after cloning."},
       {q:"After cloning, a new QA engineer can immediately see...", opts:["Only today's code, with no history","The entire commit history of the project","Nothing until they push their own commits","Only branches they personally created"], correct:1, exp:"The full history arrives with the clone."}
     ]
@@ -122,8 +122,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"git status shows...", opts:["Only committed files","Which files are modified, staged, or untracked","Only the remote repository's state","The full commit history"], correct:1, exp:"Status reports the current working directory and staging state."},
-      {q:"git add does what?", opts:["Permanently saves a commit","Moves a file into the staging area for the next commit","Deletes a file","Pushes changes to the remote"], correct:1, exp:"Adding stages a file; committing is a separate, later step."},
-      {q:".gitignore is used to...", opts:["Delete files from the repository","List patterns Git should never track at all, like build output or credentials","Force-commit every file","Rename branches"], correct:1, exp:".gitignore prevents specified files/patterns from ever being tracked."}
+      {q:"git add does what?", opts:["Permanently saves a commit","Stages a change for the next commit","Creates a new file and starts tracking it in the remote","Pushes changes to the remote"], correct:1, exp:"Adding stages a file; committing is a separate, later step."},
+      {q:".gitignore is used to...", opts:["Delete files from the repository","List files that Git should not track","Force-commit every file","List files that only the repository owner is allowed to change"], correct:1, exp:".gitignore prevents specified files/patterns from ever being tracked."}
     ]
   },
   {
@@ -139,7 +139,7 @@ const CHAPTERS = [
     activity:{ type:"terminal", instructions:"Type the exact command to commit the staged changes.",
       steps:[{instruction:'Commit the staged changes with the message "Fix checkout total rounding error".', accept:['git commit -m "Fix checkout total rounding error"',"git commit -m 'Fix checkout total rounding error'"], output:["[main 4f2a1c9] Fix checkout total rounding error"," 1 file changed, 3 insertions(+), 1 deletion(-)"], hint:'Format: git commit -m "your message"'}]},
     quiz:[
-      {q:"git commit -m saves...", opts:["A temporary draft only","The staged changes as a permanent point in history","Only unstaged changes","A new branch"], correct:1, exp:"A commit is a real, permanent checkpoint of the staged changes."},
+      {q:"git commit -m saves...", opts:["A temporary draft only","The staged changes, as a point in history","Only unstaged changes","Every changed file in the folder, whether it is staged or not"], correct:1, exp:"A commit is a real, permanent checkpoint of the staged changes."},
       {q:"A good commit message should be...", opts:["Vague, like 'update'","Short, specific, and explain what changed and why","As long as possible, covering everything ever changed","Left blank when in a hurry"], correct:1, exp:"Clear, specific messages are what make history genuinely useful later."},
       {q:"Why avoid vague commit messages like 'fix stuff'?", opts:["They're actually preferred by most teams","They're useless when searching history later for what actually changed","Git rejects vague messages automatically","They take longer to type"], correct:1, exp:"Vague messages provide no real information when reviewing history."}
     ]
@@ -161,8 +161,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"git log displays...", opts:["Only the current file contents","The commit history — author, date, message, and hash","Only unstaged changes","The remote repository's URL"], correct:1, exp:"Log shows the full recorded commit history."},
-      {q:"git diff is most useful for...", opts:["Deleting old commits","Seeing exact line-by-line changes, useful in review and debugging","Renaming branches","Configuring identity"], correct:1, exp:"Diff shows precisely what changed, line by line."},
-      {q:"Why check git diff before committing?", opts:["It's not useful before committing","It can catch unintended changes, like leftover debug code, before they're committed", "It automatically writes your commit message","It deletes untracked files"], correct:1, exp:"A pre-commit diff review catches mistakes before they enter history."}
+      {q:"git diff is most useful for...", opts:["Deleting old commits","Seeing exactly which lines changed","Seeing who changed each file during the last month","Configuring identity"], correct:1, exp:"Diff shows precisely what changed, line by line."},
+      {q:"Why check git diff before committing?", opts:["It's not useful before committing","It can reveal leftover debug code", "It automatically writes your commit message","It fixes spacing and formatting in the files you changed"], correct:1, exp:"A pre-commit diff review catches mistakes before they enter history."}
     ]
   },
   {
@@ -201,7 +201,7 @@ const CHAPTERS = [
     activity:{ type:"terminal", instructions:"Type the exact command to create and switch to a new branch.",
       steps:[{instruction:"Create and switch to a new branch called 'qa/checkout-tests'.", accept:["git switch -c qa/checkout-tests","git checkout -b qa/checkout-tests"], output:["Switched to a new branch 'qa/checkout-tests'"], hint:"Format: git switch -c <branch-name>"}]},
     quiz:[
-      {q:"git switch -c <branch> does what?", opts:["Deletes a branch","Creates a new branch and switches to it in one step","Only switches, never creates","Merges two branches"], correct:1, exp:"The -c flag creates the branch as part of switching to it."},
+      {q:"git switch -c <branch> does what?", opts:["Copies the current branch to the remote under a new name","Creates a branch and switches to it","Only switches, never creates","Merges two branches"], correct:1, exp:"The -c flag creates the branch as part of switching to it."},
       {q:"When you switch branches, your working files...", opts:["Stay exactly the same regardless of branch","Change to match whichever branch you're now on","Are deleted entirely","Are uploaded to the remote automatically"], correct:1, exp:"The working directory reflects the currently checked-out branch."},
       {q:"A risk of losing track of your current branch is...", opts:["No risk at all","Accidentally committing important work to the wrong branch","Git prevents this automatically, always","Branches merge themselves automatically"], correct:1, exp:"Being on the wrong branch can lead to misplaced commits."}
     ]
@@ -219,7 +219,7 @@ const CHAPTERS = [
     activity:{ type:"terminal", instructions:"Type the exact command to merge the branch into main.",
       steps:[{instruction:"You are on main. Merge the branch 'qa/checkout-tests' into it.", accept:["git merge qa/checkout-tests"], output:["Updating 4f2a1c9..7b3e0d2","Fast-forward"," src/checkout.js | 4 ++--"], hint:"Format: git merge <branch-name>"}]},
     quiz:[
-      {q:"git merge <branch> does what?", opts:["Deletes the given branch","Combines the given branch's changes into your current branch","Renames your current branch","Creates a new remote"], correct:1, exp:"Merge brings another branch's history into your current one."},
+      {q:"git merge <branch> does what?", opts:["Deletes the given branch","Brings that branch's changes into yours","Renames your current branch","Sends your branch's changes into the branch that you name"], correct:1, exp:"Merge brings another branch's history into your current one."},
       {q:"A 'fast-forward' merge happens when...", opts:["Main has changed heavily since the branch was created","Main hasn't changed since the branch was created, so Git can simply move the pointer forward","Two branches conflict","You use the --force flag"], correct:1, exp:"Fast-forward is possible when there's no divergent history to reconcile."},
       {q:"Before merging, you should first...", opts:["Delete the branch you're merging","Switch to the branch you want to merge INTO", "Push to origin","Rename the target branch"], correct:1, exp:"Merging happens from the target branch, merging the other branch INTO it."}
     ]
@@ -242,9 +242,9 @@ const CHAPTERS = [
         {label:"Keep both lines in the file so nothing is lost", correct:false, feedback:"Incorrect — that would leave the file with contradictory, broken logic; a conflict needs a single correct resolution."}
       ]},
     quiz:[
-      {q:"A merge conflict happens when...", opts:["Two branches change the same lines of the same file differently","A branch is deleted","A commit message is missing","A repository is cloned twice"], correct:0, exp:"Conflicts arise from overlapping, incompatible changes to the same lines."},
+      {q:"A merge conflict happens when...", opts:["Two branches change the same lines differently","Two people push to different branches at the same moment","A commit message is missing","A repository is cloned twice"], correct:0, exp:"Conflicts arise from overlapping, incompatible changes to the same lines."},
       {q:"Who resolves a merge conflict?", opts:["Git resolves it automatically, always","A human must review and choose (or combine) the correct result","Only the Scrum Master","The conflict resolves itself over time"], correct:1, exp:"Conflicts require human judgment to resolve correctly."},
-      {q:"Why talk to the other change's author when resolving a conflict?", opts:["It's never necessary","They often have context about why their change was made, which helps resolve it correctly","It's required by Git itself","It slows down the resolution unnecessarily"], correct:1, exp:"Context from the other author often clarifies the correct resolution."}
+      {q:"Why talk to the other change's author when resolving a conflict?", opts:["They are the only person with permission to complete the merge","They know why their change was made","It's required by Git itself","It slows down the resolution unnecessarily"], correct:1, exp:"Context from the other author often clarifies the correct resolution."}
     ]
   },
   {
@@ -265,9 +265,9 @@ const CHAPTERS = [
         {term:"Local commit", def:"A saved checkpoint that exists only on your machine until pushed"}
       ]},
     quiz:[
-      {q:"A 'remote' in Git refers to...", opts:["A branch name","A version of the repository hosted elsewhere, like on GitHub","A type of commit","A merge conflict"], correct:1, exp:"Remotes are hosted versions of the repository your local copy connects to."},
+      {q:"A 'remote' in Git refers to...", opts:["A branch that only the repository owner can push changes to","A copy of the repository hosted elsewhere","A type of commit","A merge conflict"], correct:1, exp:"Remotes are hosted versions of the repository your local copy connects to."},
       {q:"'origin' is...", opts:["A required, hardcoded technical name","The conventional default name for the remote you cloned from","Only used for the main branch","A synonym for 'main'"], correct:1, exp:"It's just a naming convention, not a special requirement."},
-      {q:"Are local commits automatically visible to teammates?", opts:["Yes, always, instantly","No — they're only visible once pushed to a shared remote","Only if using GitHub Desktop","Only on Fridays"], correct:1, exp:"Local commits stay local until explicitly pushed."}
+      {q:"Are local commits automatically visible to teammates?", opts:["Yes, always, instantly","No, not until they are pushed","Only if using GitHub Desktop","Yes, as soon as a teammate runs git status"], correct:1, exp:"Local commits stay local until explicitly pushed."}
     ]
   },
   {
@@ -311,7 +311,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"GitHub adds which capability on top of plain Git?", opts:["Nothing — it's identical to Git","Hosting plus collaboration tools like Pull Requests and Issues","A replacement for the command line entirely","Automatic bug fixing"], correct:1, exp:"GitHub hosts repos and adds collaboration features beyond core Git."},
-      {q:"A Pull Request is best described as...", opts:["An automatic merge with no review","A proposal to merge one branch into another, open for discussion and review", "A type of commit message","A branch name"], correct:1, exp:"PRs are proposals for review, not automatic merges."},
+      {q:"A Pull Request is best described as...", opts:["An automatic merge with no review","A proposal to merge a branch, open for review", "A type of commit message","A request for write access to somebody else's repository"], correct:1, exp:"PRs are proposals for review, not automatic merges."},
       {q:"Why open a PR before a branch is perfectly finished?", opts:["It's against best practice to do so","Early PRs invite earlier, more useful feedback","PRs must always be complete before opening","It's required by Git itself"], correct:1, exp:"Early visibility often catches issues sooner."}
     ]
   },
@@ -334,8 +334,8 @@ const CHAPTERS = [
         {text:".", flag:false, static:true}
       ]},
     quiz:[
-      {q:"Reviewing a PR properly means reading...", opts:["Only the title","Only the description","The actual code diff, not just the title and description","Nothing — approval is automatic"], correct:2, exp:"The real diff is where the actual changes and risks live."},
-      {q:"A PR changing core pricing logic with zero tests is...", opts:["Never worth flagging","Worth flagging in review, even if the code looks correct at a glance","Automatically rejected by GitHub","Irrelevant to QA"], correct:1, exp:"Missing test coverage on risky logic is a legitimate review concern."},
+      {q:"Reviewing a PR properly means reading...", opts:["The results of the automated checks and the linked ticket","Only the description","The actual changes in the code","Nothing — approval is automatic"], correct:2, exp:"The real diff is where the actual changes and risks live."},
+      {q:"A PR changing core pricing logic with zero tests is...", opts:["Never worth flagging","Worth questioning in the review","Automatically rejected by GitHub","Fine to approve when the author has tested it locally"], correct:1, exp:"Missing test coverage on risky logic is a legitimate review concern."},
       {q:"Good review feedback should be...", opts:["Vague and general","Specific and constructive, pointing at exact lines","Limited to approval or rejection with no comments","Only about formatting"], correct:1, exp:"Specific, actionable feedback is what makes review genuinely useful."}
     ]
   },
@@ -354,7 +354,7 @@ const CHAPTERS = [
       sentence:["Fix expired card validation,","BLANK1","#58."],
       answers:{BLANK1:"Fixes"}},
     quiz:[
-      {q:"A GitHub Issue is most similar to...", opts:["A commit message","A Jira ticket, tracking a bug, task, or discussion","A branch name","A .gitignore entry"], correct:1, exp:"Issues serve the same tracking purpose as tickets in tools like Jira."},
+      {q:"A GitHub Issue is most similar to...", opts:["A commit message","A Jira ticket","A comment inside the source code","A .gitignore entry"], correct:1, exp:"Issues serve the same tracking purpose as tickets in tools like Jira."},
       {q:"Writing 'Fixes #58' in a commit message does what?", opts:["Nothing — it's just a comment","Links to, and can auto-close, Issue #58 once merged","Deletes Issue #58","Creates a new branch called 58"], correct:1, exp:"This linking syntax connects and can automatically close the referenced Issue."},
       {q:"A well-written Issue should include...", opts:["Nothing specific — any text is fine","What happened, expected vs actual, and steps to reproduce","Only a title, never details","A screenshot only, no text"], correct:1, exp:"Good Issues follow the same core structure as a solid bug report."}
     ]
@@ -379,14 +379,14 @@ const CHAPTERS = [
     quiz:[
       {q:"Git Flow is generally best suited to...", opts:["Continuous, multiple-times-a-day deployment","Scheduled, versioned release cycles","Teams with a single developer","Projects with no branches at all"], correct:1, exp:"Git Flow's structure fits scheduled release cadences well."},
       {q:"GitHub Flow's core loop is...", opts:["develop -> release -> hotfix","Branch off main, open a PR, review, merge, deploy","Never branching at all","Only using tags, no branches"], correct:1, exp:"GitHub Flow is a simple, continuous branch-PR-merge-deploy loop."},
-      {q:"Why might Git Flow be overkill for a team deploying multiple times a day?", opts:["It's never overkill","Its long-lived branch structure adds process overhead not needed for continuous deployment","GitHub Flow doesn't actually exist","Git Flow prevents deployment entirely"], correct:1, exp:"Matching process weight to actual release cadence avoids unnecessary overhead."}
+      {q:"Why might Git Flow be overkill for a team deploying multiple times a day?", opts:["It needs a separate repository for every environment that is deployed","Long-lived branches slow down frequent releases","GitHub Flow doesn't actually exist","Git Flow prevents deployment entirely"], correct:1, exp:"Matching process weight to actual release cadence avoids unnecessary overhead."}
     ]
   },
   {
     id:"c19", num:19, title:"QA Workflow with Git", eyebrow:"Sector: QA Integration",
     badge:"Workflow Integrator",
-    story:"The Handler: <b>\u201cPull every concept in this case file together into how you'll actually use it, day to day.\u201d</b>",
-    objectives:["Sequence a QA engineer's typical Git workflow","Connect Git skills to the Agile/Scrum workflow from Case File 05","Reinforce Git as a daily QA tool, not a one-time setup"],
+    story:"The Handler: <b>\u201cPull every concept in this module together into how you'll actually use it, day to day.\u201d</b>",
+    objectives:["Sequence a QA engineer's typical Git workflow","Connect Git skills to the Agile/Scrum workflow from the Agile module","Reinforce Git as a daily QA tool, not a one-time setup"],
     explainHTML:`
       <p>A typical QA day-to-day Git workflow: clone once, then repeatedly pull the latest main, create a testing branch for a specific story, pull/fetch to get a developer's latest fix, execute testing, review the related PR, report any issues found, and confirm once merged.</p>`,
     tip:"Treat 'pull the latest main' as a daily habit, not a one-time setup step — the codebase moves constantly in an active Sprint.",
@@ -396,7 +396,7 @@ const CHAPTERS = [
       items:["Clone the repository (once)","Pull the latest main","Create a testing branch for the story","Fetch or pull the developer's latest fix","Execute testing","Review the related Pull Request","Report any issues found","Confirm once merged"]},
     quiz:[
       {q:"How often should a QA engineer pull the latest main during an active Sprint?", opts:["Once, ever","Regularly, as a daily habit, not a one-time setup step","Only at the very end of the Sprint","Never — cloning once is enough forever"], correct:1, exp:"The codebase moves constantly, so pulling should be a recurring habit."},
-      {q:"Testing against a stale local branch risks...", opts:["No risk at all","Reporting a 'bug' that was actually already fixed days ago","Faster testing with no downsides","Automatically syncing with main"], correct:1, exp:"Stale code can lead to wasted, inaccurate bug reports."},
+      {q:"Testing against a stale local branch risks...", opts:["Overwriting the fix for the bug when you pull the changes","Reporting a bug that is already fixed","Faster testing with no downsides","Automatically syncing with main"], correct:1, exp:"Stale code can lead to wasted, inaccurate bug reports."},
       {q:"Where does 'Review the related Pull Request' typically fall in this workflow?", opts:["Before cloning the repository","After executing testing, before reporting issues","It isn't part of the QA workflow","Only after the Sprint ends"], correct:1, exp:"PR review connects directly to the testing just performed."}
     ]
   },
@@ -404,7 +404,7 @@ const CHAPTERS = [
     id:"c20", num:20, title:"Mini Company Simulation", eyebrow:"Sector: Practice Run",
     badge:"Terminal Veteran",
     story:"The Handler: <b>\u201cOne more practice run, hands on the keyboard, before the real release. Show me you've got it.\u201d</b>",
-    objectives:["Execute a realistic multi-step Git sequence end to end","Apply everything from this case file without step-by-step hand-holding","Prepare for the Final Boss release simulation"],
+    objectives:["Execute a realistic multi-step Git sequence end to end","Apply everything from this module without step-by-step hand-holding","Prepare for the Final Boss release simulation"],
     explainHTML:`
       <p>A realistic sequence: pull the latest main, create a branch for your testing task, make and stage a small test-notes change, commit it, and push the branch so the team can see your work.</p>`,
     tip:"If you ever forget the exact syntax mid-sequence, git status is always a safe, judgment-free way to re-orient yourself.",
@@ -421,7 +421,7 @@ const CHAPTERS = [
     quiz:[
       {q:"If you forget exact syntax mid-sequence, a safe judgment-free move is...", opts:["Deleting the repository and starting over","Running git status to re-orient yourself","Guessing randomly","Force-pushing immediately"], correct:1, exp:"git status is always safe to run and helps you understand the current state."},
       {q:"What's the risk of skipping git status checks along the way?", opts:["No risk at all","Losing track of exactly what state the repository is actually in","Automatically corrupting the repository","Deleting your commits"], correct:1, exp:"Regular status checks keep you oriented throughout a multi-step sequence."},
-      {q:"This module's realistic sequence practices...", opts:["Only git init","A full pull-branch-stage-commit-push cycle","Only merge conflicts","Only GitHub Issues"], correct:1, exp:"It combines the core day-to-day commands into one realistic flow."}
+      {q:"You start work on Monday morning. What do you do before you change a file?", opts:["Push the files that you changed on Friday evening","Pull the latest changes","Delete the local copy and clone the repository again","Create a merge conflict on purpose to see who is active"], correct:1, exp:"Starting from the current state avoids conflicts and stops you from testing old code."}
     ]
   }
 ];
@@ -510,7 +510,7 @@ const BOSS_STAGES = [
 
 return {
   lead: "Your sixth assignment as a QA OPS recruit. Learn Git and GitHub exactly as they're used in a real Agile QA team, with a hands-on interactive terminal.",
-  brief: "by the end of this case file you'll be comfortable with Git's core commands, branching and merging, resolving conflicts, and collaborating through GitHub Pull Requests and Issues — all practiced through a real interactive terminal.",
+  brief: "by the end of this module you'll be comfortable with Git's core commands, branching and merging, resolving conflicts, and collaborating through GitHub Pull Requests and Issues — all practiced through a real interactive terminal.",
   outcomes: ["20 hands-on chapters, most practiced through a live interactive terminal simulator","A merge conflict resolution puzzle and a Pull Request review exercise","A realistic Final Boss mission simulating a full release, from clone to merge"],
   chapters: CHAPTERS,
   final: { title: "NimbusCart Release 9.3 — Full Repository Simulation", stages: BOSS_STAGES,

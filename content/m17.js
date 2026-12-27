@@ -1,15 +1,15 @@
-/* Case File 17. Content only: the engine lives in js/lesson.js and js/widgets.js. */
+/* m17. Content only: the engine lives in js/lesson.js and js/widgets.js. */
 QA.module("m17", function (h) {
 const CHAPTERS = [
   {
     id:"c1", num:1, title:"Introduction to Compatibility Testing", eyebrow:"Sector: Compatibility Foundations",
     badge:"Compatibility Recruit",
-    story:"The Handler opens Case File 17. <b>\u201cA feature that works perfectly in Chrome and breaks in Safari is still broken, recruit — for every real Safari user.\u201d</b>",
+    story:"The Handler opens the compatibility module. <b>\u201cA feature that works perfectly in Chrome and breaks in Safari is still broken, recruit — for every real Safari user.\u201d</b>",
     objectives:["Define compatibility testing as a QA discipline","Understand why the same code can behave differently across environments","Recognize compatibility as a real, direct user-impact concern"],
     explainHTML:`<p><strong>Compatibility testing</strong> verifies an application works correctly across the real combinations of browsers, operating systems, devices, and screen sizes actual users have. The exact same HTML/CSS/JS can genuinely render or behave differently depending on the rendering engine interpreting it.</p>`,
     tip:"Never assume 'it works on my machine' means it works everywhere — your machine is exactly one point in a real, diverse matrix of browsers, OS versions, and devices.",
     mistake:"Testing only in the browser a QA engineer personally prefers, missing real, different behavior in browsers a significant share of actual users rely on.",
-    example:"NimbusCart's real storefront (built across Case Files 07-09) needs to work correctly for real users on Chrome, Firefox, Safari, and Edge — not just whichever browser it was built in.",
+    example:"NimbusCart's real storefront (built across the earlier modules) needs to work correctly for real users on Chrome, Firefox, Safari, and Edge — not just whichever browser it was built in.",
     activity:{ type:"decision", instructions:"Decide the correct framing for compatibility testing.",
       scenario:"A teammate says 'if it works in Chrome, it works everywhere.' Is this an accurate assumption?",
       options:[
@@ -18,9 +18,9 @@ const CHAPTERS = [
         {label:"No — compatibility testing is unnecessary if the application uses only basic HTML", correct:false, feedback:"Incorrect — even basic HTML/CSS can render with real, meaningful differences across browsers."}
       ]},
     quiz:[
-      {q:"Compatibility testing verifies an application works across...", opts:["Only one preferred browser","Real combinations of browsers, operating systems, devices, and screen sizes","Only mobile devices","Only the newest browser version"], correct:1, exp:"Compatibility testing covers the real diversity of user environments."},
-      {q:"Why can identical code render differently across browsers?", opts:["It never actually happens","Different rendering engines genuinely interpret the same code differently","Browsers always render identically","Only JavaScript differs, never CSS"], correct:1, exp:"Real rendering engine differences are the root cause of compatibility issues."},
-      {q:"Testing only in one preferred browser risks...", opts:["No real risk","Missing real, different behavior affecting a meaningful share of actual users","Faster releases with no downside","Nothing — one browser is always sufficient"], correct:1, exp:"A single browser's behavior doesn't represent the real, diverse user base."}
+      {q:"Compatibility testing verifies an application works across...", opts:["Only one preferred browser","Browsers, systems, devices and screen sizes","Different languages, currencies and time zones of its users","Only the newest browser version"], correct:1, exp:"Compatibility testing covers the real diversity of user environments."},
+      {q:"Why can identical code render differently across browsers?", opts:["Each browser downloads a different version of the page from the server","Their engines interpret the same code differently","Browsers always render identically","Only JavaScript differs, never CSS"], correct:1, exp:"Real rendering engine differences are the root cause of compatibility issues."},
+      {q:"Testing only in one preferred browser risks...", opts:["Slower test runs, because one browser does all of the work","Missing failures that other users see","Faster releases with no downside","Nothing — one browser is always sufficient"], correct:1, exp:"A single browser's behavior doesn't represent the real, diverse user base."}
     ]
   },
   {
@@ -62,8 +62,8 @@ const CHAPTERS = [
         {label:"Dismiss the report since it only affects one operating system", correct:false, feedback:"Incorrect — a real browser-specific bug affecting even one browser's real users still deserves investigation."}
       ]},
     quiz:[
-      {q:"A 'Mac-only' bug report most often actually indicates...", opts:["An unrelated macOS-specific issue every time","A Safari (WebKit)-specific rendering difference, since Safari is Mac's default browser","Nothing worth investigating","Always a hardware issue"], correct:1, exp:"Safari-specific investigation is usually the efficient first step for this pattern."},
-      {q:"Which browsers tend to be MOST similar to each other?", opts:["Safari and Firefox","Chrome and Edge, sharing the Blink engine","Safari and Chrome","None are ever similar"], correct:1, exp:"Shared engines mean shared rendering behavior in most cases."},
+      {q:"A 'Mac-only' bug report most often actually indicates...", opts:["An unrelated macOS-specific issue every time","A difference in Safari's engine","Nothing worth investigating","A missing font that Apple does not allow on web pages"], correct:1, exp:"Safari-specific investigation is usually the efficient first step for this pattern."},
+      {q:"Which browsers tend to be MOST similar to each other?", opts:["Safari and Firefox","Chrome and Edge","Safari and Chrome on a Mac","None are ever similar"], correct:1, exp:"Shared engines mean shared rendering behavior in most cases."},
       {q:"Why not dismiss a bug affecting only one browser's real users?", opts:["Single-browser bugs never matter","Real users of that browser are still genuinely affected by a real defect","All browsers must be affected for a bug to count","This is always a duplicate report"], correct:1, exp:"Any real browser's user base deserves genuine consideration."}
     ]
   },
@@ -79,9 +79,9 @@ const CHAPTERS = [
     activity:{ type:"envinspector", instructions:"Run the real environment inspector to see genuine data about the browser currently running this page.",
       task:"Click Inspect Real Environment to read your actual browser's real properties."},
     quiz:[
-      {q:"navigator.userAgent provides...", opts:["A simulated example string","Real information identifying the actual browser and OS currently running the page","Only the operating system name","Nothing useful for compatibility testing"], correct:1, exp:"userAgent is a genuine, real browser-provided identification string."},
-      {q:"Why might devicePixelRatio matter for compatibility testing?", opts:["It's irrelevant to rendering","Different real devices have different pixel ratios, which can affect how crisp or blurry images/elements render","It only affects battery life","It's the same on every device"], correct:1, exp:"Pixel ratio genuinely affects real visual rendering across devices."},
-      {q:"Why read the REAL environment instead of just imagining a typical one?", opts:["Imagining is always sufficient","Your own setup doesn't represent the real diversity of actual user environments","Real inspection is never necessary","Only automated tools should ever check this"], correct:1, exp:"Real data grounds testing in actual, not assumed, conditions."}
+      {q:"navigator.userAgent provides...", opts:["The screen size and the location of the person using it","The browser and system running the page","Only the operating system name","Nothing useful for compatibility testing"], correct:1, exp:"userAgent is a genuine, real browser-provided identification string."},
+      {q:"Why might devicePixelRatio matter for compatibility testing?", opts:["It limits how many elements a browser is able to draw on one screen","Images can look sharp or blurry because of it","It only affects battery life","It's the same on every device"], correct:1, exp:"Pixel ratio genuinely affects real visual rendering across devices."},
+      {q:"Why read the REAL environment instead of just imagining a typical one?", opts:["Browsers hide their real name from any page that does not ask for it","Your own setup is not what all users have","Real inspection is never necessary","Only automated tools should ever check this"], correct:1, exp:"Real data grounds testing in actual, not assumed, conditions."}
     ]
   },
   {
@@ -101,16 +101,16 @@ const CHAPTERS = [
         {term:"Documenting OS alongside browser", def:"Essential — 'Chrome on Windows' and 'Chrome on macOS' are genuinely different test conditions"}
       ]},
     quiz:[
-      {q:"Can the SAME browser render differently across operating systems?", opts:["No, browsers are OS-independent","Yes — font rendering and other OS-level details genuinely differ", "Only mobile OS differences matter","This never happens in practice"], correct:1, exp:"OS-level rendering differences are real, even within the identical browser."},
-      {q:"Why document OS alongside browser in a compatibility bug report?", opts:["It's unnecessary detail","'Chrome on Windows' and 'Chrome on macOS' are genuinely different real test conditions","Only the browser name ever matters","OS information is never useful for reproduction"], correct:1, exp:"Complete environment documentation aids real reproduction and understanding."},
+      {q:"Can the SAME browser render differently across operating systems?", opts:["No, browsers are OS-independent","Yes, fonts and other details differ", "Only mobile OS differences matter","Yes, but only when the two systems use different screen sizes"], correct:1, exp:"OS-level rendering differences are real, even within the identical browser."},
+      {q:"Why document OS alongside browser in a compatibility bug report?", opts:["The developer needs the system to choose the right branch to fix","The same browser can differ between systems","Only the browser name ever matters","OS information is never useful for reproduction"], correct:1, exp:"Complete environment documentation aids real reproduction and understanding."},
       {q:"A real, common OS-level difference is...", opts:["Ctrl vs Cmd for common keyboard shortcuts","No OS-level differences actually exist","Only mobile operating systems have real differences","File dialogs are always identical across OSes"], correct:0, exp:"Keyboard shortcut conventions are a real, well-known OS difference."}
     ]
   },
   {
     id:"c6", num:6, title:"Android vs iOS Compatibility", eyebrow:"Sector: Cross-Platform Foundations",
     badge:"Mobile Compatibility Analyst",
-    story:"The Handler: <b>\u201cYou covered Android and iOS testing deeply in Case File 10. Now apply it through a compatibility lens specifically.\u201d</b>",
-    objectives:["Reinforce Android vs iOS differences from a compatibility testing lens","Recognize mobile browser engine considerations","Connect to Case File 10's mobile testing foundations"],
+    story:"The Handler: <b>\u201cYou covered Android and iOS testing deeply in the mobile module. Now apply it through a compatibility lens specifically.\u201d</b>",
+    objectives:["Reinforce Android vs iOS differences from a compatibility testing lens","Recognize mobile browser engine considerations","Connect to the mobile module's testing foundations"],
     explainHTML:`<p>From a compatibility lens: iOS requires ALL browsers (including Chrome for iOS) to actually use Apple's WebKit engine underneath, per Apple's platform policy — so 'Chrome on iOS' behaves much more like Safari than like 'Chrome on Android.' Android's real browser diversity (various OEM browsers, real WebView versions) creates its own genuine fragmentation.</p>`,
     tip:"'Chrome on iOS' is a real, important exception to the usual engine-based assumption — it's WebKit underneath, not Blink, due to Apple's platform requirement.",
     mistake:"Assuming 'Chrome on iOS' behaves like 'Chrome on Android' since they share a name — they actually use completely different real rendering engines underneath.",
@@ -124,8 +124,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"On iOS, Apple requires all browsers to use which engine underneath?", opts:["Blink","Gecko","WebKit","Each browser uses its own engine freely"], correct:2, exp:"This is a real, important Apple platform policy."},
-      {q:"Why might 'Chrome for iOS' and 'Chrome for Android' behave differently despite sharing a name?", opts:["They never actually differ","They use genuinely different underlying rendering engines (WebKit vs Blink)","Only the icon differs","This is a myth with no real basis"], correct:1, exp:"The underlying engine, not the browser name, determines real rendering behavior."},
-      {q:"This chapter connects most directly to...", opts:["Case File 06 (Git)","Case File 10's mobile testing foundations","Case File 01 only","No earlier case file"], correct:1, exp:"Mobile compatibility builds directly on Case File 10's mobile testing skills."}
+      {q:"Why might 'Chrome for iOS' and 'Chrome for Android' behave differently despite sharing a name?", opts:["They never actually differ","On iOS it has long used Apple's engine","On Android it blocks scripts until the user accepts them","This is a myth with no real basis"], correct:1, exp:"The underlying engine, not the browser name, determines real rendering behavior."},
+      {q:"A layout is right in desktop Chrome's phone view and wrong on an iPhone. Why?", opts:["The phone view shows the page without its style sheet","The iPhone uses a different engine","The iPhone downloads a simplified version of every page","Desktop Chrome cannot show pages narrower than 500 pixels"], correct:1, exp:"The phone view changes size and touch, but the engine is still Chrome's. Only WebKit shows what Safari does."}
     ]
   },
   {
@@ -136,7 +136,7 @@ const CHAPTERS = [
     explainHTML:`<p><strong>Responsive design</strong> adapts layout based on real viewport width via CSS <strong>breakpoints</strong> — common ranges roughly: mobile (under ~600px), tablet (~600-1024px), desktop (above ~1024px), though exact values vary by application. The real risk zone is right AT a breakpoint boundary, where layout can genuinely break or look awkward.</p>`,
     tip:"Test a few pixels on EITHER SIDE of each real breakpoint, not just comfortably within a range — boundary behavior is exactly where responsive layout bugs tend to hide.",
     mistake:"Testing only comfortably 'mobile-sized' and comfortably 'desktop-sized' viewports, missing real layout breakage right at the actual breakpoint transition.",
-    example:"NimbusCart's real product grid (Case File 09) should be checked right at its breakpoint boundary to confirm it transitions from grid to single-column cleanly, not with an awkward in-between state.",
+    example:"NimbusCart's real product grid (the Selenium module) should be checked right at its breakpoint boundary to confirm it transitions from grid to single-column cleanly, not with an awkward in-between state.",
     activity:{ type:"decision", instructions:"Decide the correct responsive testing approach.",
       scenario:"A product grid has a CSS breakpoint at 768px width. Where's the highest-value place to focus testing?",
       options:[
@@ -147,7 +147,7 @@ const CHAPTERS = [
     quiz:[
       {q:"CSS breakpoints define...", opts:["Fixed page load times","Viewport width thresholds where layout adapts","Only color scheme changes","JavaScript execution points"], correct:1, exp:"Breakpoints trigger real layout adaptation at specific widths."},
       {q:"Where do responsive layout bugs most commonly hide?", opts:["Comfortably within a single size range","Right at breakpoint boundary transitions","Only in print stylesheets","Nowhere — responsive layouts never break"], correct:1, exp:"Boundary transitions are the real risk zone worth focused testing."},
-      {q:"Testing at 767px, 768px, and 769px around a 768px breakpoint is valuable because...", opts:["It's excessive and unnecessary","It reveals the actual real transition behavior on both sides of the boundary","Only the exact breakpoint value matters","This wastes testing time with no benefit"], correct:1, exp:"Boundary-focused testing catches exactly the bugs most likely to occur there."}
+      {q:"Testing at 767px, 768px, and 769px around a 768px breakpoint is valuable because...", opts:["It proves that the layout works at every width below 768px","It shows both sides of the change","Only the exact breakpoint value matters","This wastes testing time with no benefit"], correct:1, exp:"Boundary-focused testing catches exactly the bugs most likely to occur there."}
     ]
   },
   {
@@ -162,8 +162,8 @@ const CHAPTERS = [
     activity:{ type:"envinspector", instructions:"Run the real environment inspector again, then try resizing your browser window and re-run it to see the real, live viewport change.",
       task:"Click Inspect Real Environment, note the real viewport width, then resize your browser and inspect again to see it genuinely change."},
     quiz:[
-      {q:"window.innerWidth reflects...", opts:["The physical monitor's total resolution","The real, current width of the browser's viewport, which changes as you resize the window","A fixed value that never changes","Only the operating system's display setting"], correct:1, exp:"innerWidth is the real, live viewport dimension CSS breakpoints respond to."},
-      {q:"Can a large 4K monitor still have a small viewport?", opts:["No, viewport always matches monitor resolution","Yes — the browser window itself can be sized much smaller than the full physical screen","Only on mobile devices","This is impossible"], correct:1, exp:"Viewport size depends on window size, not just physical screen resolution."},
+      {q:"window.innerWidth reflects...", opts:["The physical monitor's total resolution","The current width of the viewport","The width of the screen, without the space for scroll bars","Only the operating system's display setting"], correct:1, exp:"innerWidth is the real, live viewport dimension CSS breakpoints respond to."},
+      {q:"Can a large 4K monitor still have a small viewport?", opts:["No, viewport always matches monitor resolution","Yes, when the window is small","Only on mobile devices","Yes, but only when the browser is set to a zoom of 50 percent"], correct:1, exp:"Viewport size depends on window size, not just physical screen resolution."},
       {q:"CSS breakpoints respond to...", opts:["Screen resolution only, never viewport size","The real, current viewport width","A fixed default value","Only the operating system"], correct:1, exp:"Viewport width is what actually triggers responsive breakpoint behavior."}
     ]
   },
@@ -173,7 +173,7 @@ const CHAPTERS = [
     story:"The Handler: <b>\u201cThe real device landscape isn't just phone vs desktop anymore. Foldables and ultra-wide monitors are real, too.\u201d</b>",
     objectives:["Recognize the real diversity of device form factors","Understand foldable and ultra-wide monitor considerations","Apply appropriate testing priority based on real usage data"],
     explainHTML:`<p>Beyond standard desktop/tablet/phone, real device diversity includes: <strong>foldable devices</strong> (which can genuinely change effective screen dimensions mid-session), <strong>ultra-wide monitors</strong> (where content can look oddly narrow or excessively stretched), and very <strong>small screens</strong> (older or budget devices with genuinely limited real estate).</p>`,
-    tip:"Prioritize device type testing using real analytics on what your actual users have, exactly like Case File 10's device coverage lesson — don't guess which form factors matter most.",
+    tip:"Prioritize device type testing using real analytics on what your actual users have, exactly like the mobile module's device coverage lesson — don't guess which form factors matter most.",
     mistake:"Testing only 'standard' phone and desktop sizes, missing real, growing categories like foldables and ultra-wide monitors that a meaningful share of real users may actually have.",
     example:"A foldable device unfolding mid-session genuinely changes the real viewport dimensions live — a scenario worth at least conceptually considering for a truly robust responsive design.",
     activity:{ type:"matching", instructions:"Click a device type, then click its correct real testing consideration.",
@@ -185,8 +185,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"A foldable device's key real testing consideration is...", opts:["Nothing unique to test","Effective screen dimensions can genuinely change mid-session when unfolded","Foldables always behave exactly like standard phones","Foldables don't need any testing"], correct:1, exp:"Dynamic dimension changes are a genuine foldable-specific concern."},
-      {q:"Ultra-wide monitors risk content that...", opts:["Always looks perfect by default","Can look oddly narrow or excessively stretched if the design wasn't considered for it","Never has any real display concerns","Only matters for gaming"], correct:1, exp:"Extreme aspect ratios can reveal real design gaps."},
-      {q:"How should device type testing priority be determined?", opts:["Random guessing","Real usage analytics on what actual users have, matching Case File 10's approach","Only the newest devices matter","Testing every possible device equally is always required"], correct:1, exp:"Data-driven prioritization remains the professional standard."}
+      {q:"Ultra-wide monitors risk content that...", opts:["Always looks perfect by default","Looks too narrow or too stretched","Never has any real display concerns","Loads more slowly because there is more of it to draw"], correct:1, exp:"Extreme aspect ratios can reveal real design gaps."},
+      {q:"How should device type testing priority be determined?", opts:["By price, starting with the most expensive devices","By the devices your users have","Only the newest devices matter","Testing every possible device equally is always required"], correct:1, exp:"Data-driven prioritization remains the professional standard."}
     ]
   },
   {
@@ -194,21 +194,21 @@ const CHAPTERS = [
     badge:"DevTools Analyst",
     story:"The Handler: <b>\u201cYour browser's built-in developer tools are the real, free, always-available compatibility testing toolkit.\u201d</b>",
     objectives:["Understand browser developer tools' compatibility testing capabilities","Recognize device emulation, network throttling, and console inspection features","Apply devtools to a realistic compatibility investigation"],
-    explainHTML:`<p>Real browser DevTools (available free in every major browser) provide: device emulation (simulating different viewport sizes), network throttling (simulating slow connections, connecting to Case File 11's performance lessons), the Console (inspecting real JavaScript errors), and the Elements panel (inspecting real, live computed CSS — exactly what this module's earlier real labs used programmatically).</p>`,
-    tip:"DevTools' device emulation is a genuinely useful FIRST pass for responsive testing, but remember (Case File 10's lesson) that emulation has real limits — final verification on real devices still matters for anything hardware-dependent.",
+    explainHTML:`<p>Real browser DevTools (available free in every major browser) provide: device emulation (simulating different viewport sizes), network throttling (simulating slow connections, connecting to the performance module's lessons), the Console (inspecting real JavaScript errors), and the Elements panel (inspecting real, live computed CSS — exactly what this module's earlier real labs used programmatically).</p>`,
+    tip:"DevTools' device emulation is a genuinely useful FIRST pass for responsive testing, but remember (the mobile module's lesson) that emulation has real limits — final verification on real devices still matters for anything hardware-dependent.",
     mistake:"Treating DevTools' device emulation as a complete substitute for real device testing, missing genuinely hardware-dependent behaviors emulation can't fully replicate.",
     example:"This module's Real Environment Inspector reads exactly the kind of real data (userAgent, viewport size) you'd also find in DevTools' own real, live inspection panels.",
     activity:{ type:"decision", instructions:"Decide the correct use of browser DevTools in a compatibility workflow.",
       scenario:"A QA engineer wants to check how a layout looks on a small phone viewport. What's the appropriate use of DevTools here?",
       options:[
         {label:"Use DevTools' device emulation as a genuinely useful fast first check, but plan real device verification before final release for anything hardware-dependent", correct:true, feedback:"Correct — this correctly balances DevTools' real speed advantage with its real, known limitations."},
-        {label:"Only ever trust DevTools emulation and never verify on a real device", correct:false, feedback:"Incorrect — this repeats Case File 10's warning about emulation's real limits for hardware-dependent behavior."},
+        {label:"Only ever trust DevTools emulation and never verify on a real device", correct:false, feedback:"Incorrect — this repeats the mobile module's warning about emulation's real limits for hardware-dependent behavior."},
         {label:"Avoid DevTools entirely and only ever test on real physical devices", correct:false, feedback:"Incorrect — this misses DevTools' genuine speed and convenience advantage for a fast, valid first pass."}
       ]},
     quiz:[
-      {q:"Browser DevTools' device emulation is best used as...", opts:["A complete replacement for all real device testing","A fast, genuinely useful first pass, followed by real device verification for hardware-dependent behavior","Something to avoid entirely","Only useful for desktop testing"], correct:1, exp:"This balances real speed benefits against real, known limitations."},
+      {q:"Browser DevTools' device emulation is best used as...", opts:["A complete replacement for all real device testing","A quick first check before real devices","A final check, after the site was tested on real devices","Only useful for desktop testing"], correct:1, exp:"This balances real speed benefits against real, known limitations."},
       {q:"The DevTools Console is primarily used to...", opts:["Change the CSS breakpoint values permanently","Inspect real JavaScript errors and log output","Only view network requests","Edit HTML files directly"], correct:1, exp:"The Console is the real tool for JavaScript error/log inspection."},
-      {q:"DevTools' network throttling connects to which earlier case file's concepts?", opts:["Case File 06 (Git)","Case File 11's performance/network condition testing","Case File 01 only","No earlier case file"], correct:1, exp:"Simulating slow networks ties directly to performance testing lessons."}
+      {q:"You throttle DevTools to a slow connection. What should you look for?", opts:["Whether the server uses less memory for each request","What users see while they wait","Whether the layout matches the design at every breakpoint","Whether the browser reports a different user agent to the site"], correct:1, exp:"A slow network shows missing loading states, double submits and timeouts that a fast office connection hides."}
     ]
   },
   {
@@ -216,10 +216,10 @@ const CHAPTERS = [
     badge:"Emulation Strategist",
     story:"The Handler: <b>\u201cKnow exactly when emulation is enough, and when only a real device will do.\u201d</b>",
     objectives:["Understand when browser/device emulation is sufficient","Recognize when real device testing is genuinely required","Apply this decision framework to realistic scenarios"],
-    explainHTML:`<p>Emulation is genuinely sufficient for: layout/responsive checks, basic functional flows, and quick iteration during development. Real devices are genuinely required for: actual touch gesture behavior, real camera/GPS/biometric integration (Case File 10), real battery/performance characteristics, and final release sign-off for anything hardware-dependent.</p>`,
+    explainHTML:`<p>Emulation is genuinely sufficient for: layout/responsive checks, basic functional flows, and quick iteration during development. Real devices are genuinely required for: actual touch gesture behavior, real camera/GPS/biometric integration (the mobile module), real battery/performance characteristics, and final release sign-off for anything hardware-dependent.</p>`,
     tip:"A good rule of thumb: if the concern is purely about LAYOUT, emulation is usually sufficient; if it involves real HARDWARE behavior, plan for real device verification.",
-    mistake:"Relying entirely on emulation for a hardware-dependent feature (like NimbusCart's biometric login from Case File 10), missing genuine differences only a real device can reveal.",
-    example:"NimbusCart's biometric login (Case File 10) genuinely needs real device testing; its responsive product grid layout can be reasonably validated via emulation first.",
+    mistake:"Relying entirely on emulation for a hardware-dependent feature (like NimbusCart's biometric login from the mobile module), missing genuine differences only a real device can reveal.",
+    example:"NimbusCart's biometric login (the mobile module) genuinely needs real device testing; its responsive product grid layout can be reasonably validated via emulation first.",
     activity:{ type:"sorting", instructions:"Sort each testing need into Emulation Sufficient or Real Device Required.",
       buckets:["Emulation Sufficient","Real Device Required"],
       items:[
@@ -232,16 +232,16 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Emulation is generally sufficient for...", opts:["Real camera/biometric integration testing","Layout/responsive checks and quick iteration during development","Real battery behavior verification","Final hardware-dependent release sign-off"], correct:1, exp:"Emulation excels at layout and rapid iteration checks."},
-      {q:"Real device testing is genuinely required for...", opts:["Every single test, with no exceptions","Hardware-dependent behavior like biometrics, camera, GPS, and real battery/performance characteristics","Nothing — emulation always suffices","Only visual design checks"], correct:1, exp:"Hardware-dependent behavior needs real device verification."},
-      {q:"The rule of thumb from this chapter is...", opts:["Always use real devices for everything","If it's about layout, emulation is usually enough; if it's about real hardware behavior, plan for real device verification","Emulation should never be used","Real devices are obsolete"], correct:1, exp:"This practical framework balances speed and rigor appropriately."}
+      {q:"Real device testing is genuinely required for...", opts:["Every single test, with no exceptions","Camera, GPS, biometrics and battery","Nothing — emulation always suffices","Forms, menus and pages that have more than one column"], correct:1, exp:"Hardware-dependent behavior needs real device verification."},
+      {q:"You must check a new page grid and a fingerprint login. What needs a real phone?", opts:["The page grid, because emulators cannot resize a page","The fingerprint login","Both, because emulators are not reliable for any kind of test","Neither, because an emulator behaves the same as a real phone"], correct:1, exp:"Emulation is usually enough for layout. Hardware such as a fingerprint reader needs a real device."}
     ]
   },
   {
     id:"c12", num:12, title:"Real Device Testing &amp; Cloud Device Farms", eyebrow:"Sector: Compatibility Tooling",
     badge:"Device Farm Analyst",
     story:"The Handler: <b>\u201cNobody owns every real device in existence. That's exactly what cloud device farms solve.\u201d</b>",
-    objectives:["Understand cloud device farms conceptually","Recognize BrowserStack and LambdaTest as real, well-known industry platforms","Connect this to Case File 10's device farm concept"],
-    explainHTML:`<p><strong>Cloud device farms</strong> (like <strong>BrowserStack</strong> and <strong>LambdaTest</strong>, both real, well-known industry platforms) provide remote access to real physical devices and real browser/OS combinations over the cloud — letting a team test against genuine hardware without owning every device themselves, exactly the concept introduced in Case File 10.</p>`,
+    objectives:["Understand cloud device farms conceptually","Recognize BrowserStack and LambdaTest as real, well-known industry platforms","Connect this to the mobile module's device farm concept"],
+    explainHTML:`<p><strong>Cloud device farms</strong> (like <strong>BrowserStack</strong> and <strong>LambdaTest</strong>, both real, well-known industry platforms) provide remote access to real physical devices and real browser/OS combinations over the cloud — letting a team test against genuine hardware without owning every device themselves, exactly the concept introduced in the mobile module.</p>`,
     tip:"Cloud device farms are especially valuable for the LAST-MILE verification step (real hardware confirmation) after emulation-based development iteration — not a full replacement for either approach.",
     mistake:"Assuming a small team can realistically own enough real devices to cover meaningful compatibility needs, when cloud device farms exist specifically to solve this real, common constraint.",
     example:"NimbusCart's compatibility strategy could realistically use a cloud device farm for final real-device verification across its full target browser/OS/device matrix before a major release.",
@@ -253,9 +253,9 @@ const CHAPTERS = [
         {term:"Last-mile verification", def:"Final real-hardware confirmation after emulation-based development iteration"}
       ]},
     quiz:[
-      {q:"Cloud device farms solve the real problem of...", opts:["Slow internet connections","Needing access to real devices without a team having to own every one themselves","Writing test automation code","Managing source control"], correct:1, exp:"This is the core value proposition of device farms."},
+      {q:"Cloud device farms solve the real problem of...", opts:["Slow internet connections","Using real devices without buying them all","Writing test automation code","Running unit tests in parallel on many servers at once"], correct:1, exp:"This is the core value proposition of device farms."},
       {q:"BrowserStack and LambdaTest are...", opts:["Fictional example tools with no real basis","Real, well-known industry cloud testing platforms","Only used for performance testing","Browser rendering engines"], correct:1, exp:"Both are genuine, established industry tools."},
-      {q:"Cloud device farms are especially valuable for...", opts:["Replacing all emulation entirely","Last-mile, real-hardware verification after emulation-based iteration","Writing requirements","Sprint planning"], correct:1, exp:"They complement, rather than replace, earlier-stage emulation."}
+      {q:"Cloud device farms are especially valuable for...", opts:["Replacing all emulation entirely","A final check on real hardware","Writing requirements","The first run of a new layout, before it is tried in an emulator"], correct:1, exp:"They complement, rather than replace, earlier-stage emulation."}
     ]
   },
   {
@@ -266,13 +266,13 @@ const CHAPTERS = [
     explainHTML:`<p><strong>Cookies</strong> are sent with every real HTTP request and have real size/expiration constraints. <strong>localStorage</strong> persists genuinely across real browser sessions until explicitly cleared. <strong>sessionStorage</strong> persists only for the real current tab's session. This lab reads and writes REAL values in the actual browser executing this page — not simulated data.</p>`,
     tip:"Some real browsers/modes (like Safari's Intelligent Tracking Prevention, or any browser's private/incognito mode) impose real, genuine restrictions on storage persistence worth specifically testing for.",
     mistake:"Assuming storage behaves identically across all real browsers and modes, missing genuine restrictions some browsers impose (like reduced localStorage persistence in certain privacy modes).",
-    example:"NimbusCart's real JWT token storage approach (Case Files 07-12) depends on real, correctly-functioning browser storage — exactly what this lab lets you genuinely inspect.",
+    example:"NimbusCart's real JWT token storage approach (the earlier modules) depends on real, correctly-functioning browser storage — exactly what this lab lets you genuinely inspect.",
     activity:{ type:"storagelab", instructions:"Use the real storage lab to write and read genuine values in localStorage and sessionStorage of this actual browser.",
       task:"Set a real test value in localStorage, then read it back to confirm it was genuinely stored."},
     quiz:[
-      {q:"Cookies are distinct from localStorage because they...", opts:["Never expire","Are sent with every real HTTP request and have real size/expiration constraints","Only work on mobile","Can't store any data at all"], correct:1, exp:"Cookies' HTTP-transmission behavior is a real, distinguishing characteristic."},
+      {q:"Cookies are distinct from localStorage because they...", opts:["Can hold much more data and never expire on their own","Are sent with every request to the site","Only work on mobile","Can't store any data at all"], correct:1, exp:"Cookies' HTTP-transmission behavior is a real, distinguishing characteristic."},
       {q:"sessionStorage persists...", opts:["Forever, across all future sessions","Only for the real current tab's session","Only on mobile devices","Identically to localStorage in every way"], correct:1, exp:"sessionStorage is genuinely scoped to the current tab/session."},
-      {q:"Why test storage behavior across different real browsers/modes?", opts:["Storage always behaves identically everywhere","Some browsers/modes impose real, genuine restrictions on storage persistence worth verifying","Storage testing is never necessary","Only cookies ever have restrictions"], correct:1, exp:"Real privacy features can genuinely affect storage behavior differently."}
+      {q:"Why test storage behavior across different real browsers/modes?", opts:["Storage always behaves identically everywhere","Some modes limit or clear stored data","Some browsers share stored data between two different websites","Only cookies ever have restrictions"], correct:1, exp:"Real privacy features can genuinely affect storage behavior differently."}
     ]
   },
   {
@@ -283,7 +283,7 @@ const CHAPTERS = [
     explainHTML:`<p>Browser caching stores previously-downloaded assets (JS, CSS, images) to speed up repeat visits — but this means a genuinely deployed fix can appear 'not fixed' to a user whose browser is still serving a real, cached, outdated version. <strong>Cache-busting</strong> (versioned filenames, cache-control headers) forces browsers to fetch the real, current version.</p>`,
     tip:"When a user reports a bug that 'should be fixed,' always ask them to hard-refresh (or test yourself in an incognito/private window) before assuming the fix genuinely didn't deploy.",
     mistake:"Assuming a deployed fix is broken based on a user's report, without first ruling out real browser caching serving a stale, outdated version.",
-    example:"NimbusCart's real CI/CD pipeline (Case File 13) deploying a genuine fix doesn't guarantee every real user's browser immediately fetches the new version without proper cache-busting in place.",
+    example:"NimbusCart's real CI/CD pipeline (the CI/CD module) deploying a genuine fix doesn't guarantee every real user's browser immediately fetches the new version without proper cache-busting in place.",
     activity:{ type:"decision", instructions:"Decide the correct first investigation step for this scenario.",
       scenario:"A user reports that a bug fix, confirmed deployed via the real CI/CD pipeline, 'still isn't working' for them. What's the most efficient first step?",
       options:[
@@ -293,7 +293,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Browser caching can cause a genuinely deployed fix to appear...", opts:["Always immediately visible to every user","Still broken to users whose browser is serving a stale, cached version","Impossible to ever deploy","Only relevant to images"], correct:1, exp:"Caching is a real, common cause of this exact symptom."},
-      {q:"Cache-busting techniques include...", opts:["Deleting the deployment entirely","Versioned filenames and cache-control headers forcing browsers to fetch the current version","Ignoring the issue","Asking users to buy new devices"], correct:1, exp:"These are real, standard technical solutions to caching staleness."},
+      {q:"Cache-busting techniques include...", opts:["Deleting the deployment entirely","Putting a version in the file name","Sending each file twice so that the second copy replaces the first","Asking users to buy new devices"], correct:1, exp:"These are real, standard technical solutions to caching staleness."},
       {q:"Before assuming a deployment failed, a fast first check is...", opts:["Immediate rollback","Asking the user to hard-refresh or testing in a private window","Escalating without investigation","Nothing — assume deployment failure immediately"], correct:1, exp:"Ruling out caching is quick and often resolves the apparent mystery."}
     ]
   },
@@ -303,9 +303,9 @@ const CHAPTERS = [
     story:"The Handler: <b>\u201cA PWA blurs the line between website and installed app. Compatibility testing needs its own considerations here.\u201d</b>",
     objectives:["Understand Progressive Web Apps conceptually","Recognize PWA-specific compatibility considerations","Understand installation and offline behavior testing"],
     explainHTML:`<p>A <strong>Progressive Web App (PWA)</strong> is a website that can be genuinely installed like a native app (via a real manifest file and service worker), supporting offline functionality and home-screen installation. Compatibility testing for PWAs needs to verify real installation behavior AND real offline functionality — both genuinely vary across browsers/platforms (Safari's PWA support has real, historical differences from Chrome's).</p>`,
-    tip:"Always test a PWA's real offline behavior specifically (Case File 14's crisis-sprint offline lesson applies directly) — a broken offline experience defeats one of a PWA's core real value propositions.",
+    tip:"Always test a PWA's real offline behavior specifically (the internship module's crisis-sprint offline lesson applies directly) — a broken offline experience defeats one of a PWA's core real value propositions.",
     mistake:"Testing a PWA's installation flow but never verifying its actual offline behavior, missing one of the core real capabilities a PWA is supposed to provide.",
-    example:"NimbusCart as a real PWA would need its offline checkout error-handling (Case File 14) verified specifically within the installed PWA context, not just the regular browser tab.",
+    example:"NimbusCart as a real PWA would need its offline checkout error-handling (the internship module) verified specifically within the installed PWA context, not just the regular browser tab.",
     activity:{ type:"decision", instructions:"Decide the correct PWA compatibility testing priority.",
       scenario:"A team tests a new PWA's installation flow on multiple browsers but skips testing its offline behavior. Is this sufficient PWA compatibility testing?",
       options:[
@@ -315,8 +315,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"A PWA's real, defining capabilities include...", opts:["Only visual design changes","Installation like a native app and offline functionality","Only faster loading, nothing else","No real difference from a regular website"], correct:1, exp:"Installability and offline support are PWAs' core, genuine capabilities."},
-      {q:"Why test offline behavior specifically for a PWA?", opts:["It's unnecessary","Offline functionality is a core real PWA value proposition worth its own explicit verification","Offline behavior is always identical everywhere","PWAs never actually work offline"], correct:1, exp:"This is a defining, testable PWA capability."},
-      {q:"This chapter connects to which earlier case file's offline lesson?", opts:["Case File 06","Case File 14's crisis-sprint offline checkout scenario","Case File 02 only","No earlier case file"], correct:1, exp:"Offline handling was directly practiced in the capstone's crisis sprint."}
+      {q:"Why test offline behavior specifically for a PWA?", opts:["App stores test it before a PWA is allowed to be installed","Working offline is one of its main promises","Offline behavior is always identical everywhere","PWAs never actually work offline"], correct:1, exp:"This is a defining, testable PWA capability."},
+      {q:"A PWA loses its connection during checkout. What is the best behavior?", opts:["Show the order as confirmed and hide the problem","Keep the order and say what happens next","Empty the cart so that the order cannot be sent twice","Show the browser's own error page until the network returns"], correct:1, exp:"The user should keep the cart, know that the order is not placed yet, and get a safe way to try again."}
     ]
   },
   {
@@ -331,20 +331,20 @@ const CHAPTERS = [
     activity:{ type:"visualdiff", instructions:"Run the real layout diff between the 'before' and 'after' product card fixtures.",
       task:"Click Run Visual Diff to genuinely measure and compare the two real rendered fixtures."},
     quiz:[
-      {q:"This lab's visual regression check is based on...", opts:["A fabricated, pre-written example finding","Real getBoundingClientRect() measurements of two genuinely rendered fixture versions","Random number generation","A simple color comparison only"], correct:1, exp:"This is a real, measurement-based comparison, not simulated data."},
+      {q:"This lab's visual regression check is based on...", opts:["A fabricated, pre-written example finding","Measured positions of two rendered versions","A list of differences that was written before the lab was built","A simple color comparison only"], correct:1, exp:"This is a real, measurement-based comparison, not simulated data."},
       {q:"Why do commercial visual regression tools exist?", opts:["Manual review scales perfectly fine at any size","Manually eyeballing every release for subtle layout shifts doesn't scale reliably","Visual regressions never actually happen","Only for very small applications"], correct:1, exp:"Systematic, automated comparison addresses a genuine real scaling problem."},
-      {q:"An element overlapping another after a CSS change is an example of...", opts:["Expected, normal behavior","Exactly the kind of real regression this lab's measurement comparison is designed to detect","Something automated tools can never catch","Irrelevant to compatibility testing"], correct:1, exp:"Overlap detection is a genuine, valuable visual regression check."}
+      {q:"An element overlapping another after a CSS change is an example of...", opts:["A change that needs a new baseline before anyone looks at it","A regression that measuring can detect","Something automated tools can never catch","Irrelevant to compatibility testing"], correct:1, exp:"Overlap detection is a genuine, valuable visual regression check."}
     ]
   },
   {
     id:"c17", num:17, title:"Investigating a Real Browser-Specific Bug", eyebrow:"Sector: Applied Practice",
     badge:"Cross-Browser Investigator",
     story:"The Handler: <b>\u201cA real bug report just came in: 'checkout button overlaps the total on Safari only.' Investigate it properly.\u201d</b>",
-    objectives:["Apply systematic browser-specific bug investigation","Distinguish a genuine browser-specific CSS issue from an unrelated cause","Practice the investigation discipline from Case File 13"],
+    objectives:["Apply systematic browser-specific bug investigation","Distinguish a genuine browser-specific CSS issue from an unrelated cause","Practice the investigation discipline from the CI/CD module"],
     explainHTML:`<p>Investigating a browser-specific bug means: confirming real reproduction in the reported browser, checking whether it reproduces in OTHER browsers too (ruling out a universal bug), and identifying the specific real CSS/JS feature likely causing the divergence (often flexbox/grid edge cases, historically common in Safari specifically).</p>`,
     tip:"Before assuming a 'Safari-only' bug is genuinely Safari-specific, confirm it does NOT reproduce in other browsers — sometimes a reported 'Safari-only' bug is actually universal, just noticed first by a Safari user.",
     mistake:"Assuming a bug report's stated browser is definitely the full scope of the real issue, without confirming it in other browsers to rule out a broader, universal problem.",
-    example:"This exact investigation discipline mirrors Case File 13's pipeline failure investigation lesson — read real evidence, don't assume, confirm before concluding.",
+    example:"This exact investigation discipline mirrors the CI/CD module's pipeline failure investigation lesson — read real evidence, don't assume, confirm before concluding.",
     activity:{ type:"decision", instructions:"Decide the correct investigation approach for this bug report.",
       scenario:"A report says 'checkout button overlaps the total, Safari only.' What's the correct first investigation step?",
       options:[
@@ -355,7 +355,7 @@ const CHAPTERS = [
     quiz:[
       {q:"Before diagnosing a specific browser-specific cause, you should first...", opts:["Skip straight to researching that browser's known quirks","Confirm the real scope — whether it reproduces in other browsers too, or is genuinely isolated","Dismiss the report entirely","Assume the report is always fully accurate about scope"], correct:1, exp:"Establishing real scope prevents misdiagnosis."},
       {q:"A 'Safari-only' report that ALSO reproduces in Chrome is actually...", opts:["Confirmed as truly Safari-specific","A universal bug, just first noticed by a Safari user","Not a real bug at all","Impossible to happen"], correct:1, exp:"Scope confirmation can reveal a report's real, broader nature."},
-      {q:"This chapter's investigation discipline connects to which earlier case file?", opts:["Case File 05 only","Case File 13's evidence-based failure investigation lesson","Case File 03 only","No earlier case file"], correct:1, exp:"The same 'confirm before concluding' discipline applies here."}
+      {q:"A page breaks in one browser only. What do you do first?", opts:["Add a style rule that applies only to that browser","Find the smallest case that still fails","Report that the browser is not supported by the product","Ask the users of that browser to install a different one"], correct:1, exp:"A small failing case shows which feature is responsible, and gives the developer something to fix."}
     ]
   },
   {
@@ -366,13 +366,13 @@ const CHAPTERS = [
     explainHTML:`<p>The CSS/JS <code>prefers-color-scheme</code> media feature reflects the REAL operating system-level dark/light mode preference of whoever is using the page right now — <code>window.matchMedia('(prefers-color-scheme: dark)').matches</code> returns a genuine true/false based on the actual system setting, not a simulated toggle.</p>`,
     tip:"Test both real light AND dark mode explicitly — a color combination that looks fine in light mode can genuinely fail contrast or readability once real dark mode styles are applied.",
     mistake:"Only ever testing in whichever mode (light or dark) happens to be your own personal default, missing real issues that only appear in the other genuine mode.",
-    example:"NimbusCart's real Case File 16 contrast lessons apply doubly here — a color combination needs real verification in BOTH light and dark mode, not just one.",
+    example:"NimbusCart's real contrast lessons apply doubly here — a color combination needs real verification in BOTH light and dark mode, not just one.",
     activity:{ type:"envinspector", instructions:"Run the real environment inspector to check your actual system's real dark/light mode preference.",
       task:"Click Inspect Real Environment and check whether your real system is currently set to prefer dark mode."},
     quiz:[
       {q:"prefers-color-scheme reflects...", opts:["A random value","The real, actual operating system-level dark/light mode preference of the current user","Only the browser's own theme, unrelated to the OS","A fixed value that's always 'light'"], correct:1, exp:"This is a genuine system-level preference, not a simulated setting."},
-      {q:"Why test both real light AND dark mode explicitly?", opts:["Only one mode is ever relevant","A color combination fine in one mode can genuinely fail contrast or readability in the other","Dark mode is never actually used by real users","Testing both modes is unnecessary duplication"], correct:1, exp:"Both real modes need independent verification."},
-      {q:"This chapter connects to which earlier case file?", opts:["Case File 05 only","Case File 16's real color contrast lessons, now applied to both light and dark mode","Case File 01 only","No earlier case file"], correct:1, exp:"Contrast verification applies doubly across both real modes."}
+      {q:"Why test both real light AND dark mode explicitly?", opts:["Dark mode uses a different layout, so the elements have other positions","Colors that work in one can fail in the other","Dark mode is never actually used by real users","Testing both modes is unnecessary duplication"], correct:1, exp:"Both real modes need independent verification."},
+      {q:"Gray text passes a contrast check in light mode. What about dark mode?", opts:["It passes too, because the text color is the same","It needs its own check","It passes when the operating system switches the theme","It cannot be checked, because users choose their own colors"], correct:1, exp:"Contrast depends on both colors. A new background means a new ratio."}
     ]
   },
   {
@@ -380,33 +380,33 @@ const CHAPTERS = [
     badge:"Compatibility Strategist",
     story:"The Handler: <b>\u201cYou can't test every combination of everything. A real compatibility matrix makes the real choice explicit.\u201d</b>",
     objectives:["Build a realistic, prioritized compatibility test matrix","Apply real usage data to prioritize browser/OS/device combinations","Avoid the trap of attempting exhaustive coverage"],
-    explainHTML:`<p>A <strong>compatibility matrix</strong> explicitly documents which browser/OS/device combinations will actually be tested and supported — prioritized by real usage analytics (Case File 10's lesson, applied here), not an attempt at genuinely exhaustive, impossible-to-achieve full coverage.</p>`,
+    explainHTML:`<p>A <strong>compatibility matrix</strong> explicitly documents which browser/OS/device combinations will actually be tested and supported — prioritized by real usage analytics (the mobile module's lesson, applied here), not an attempt at genuinely exhaustive, impossible-to-achieve full coverage.</p>`,
     tip:"A good compatibility matrix explicitly states what's OUT of scope too — this manages real stakeholder expectations honestly, rather than leaving support scope ambiguous.",
     mistake:"Attempting to define compatibility scope as 'everything, fully supported,' an unrealistic goal that provides no real, actionable prioritization guidance to the team.",
-    example:"NimbusCart's real compatibility matrix for this case file's Final Boss mission should explicitly name its actual top-priority browser/OS/device combinations, based on realistic usage assumptions.",
+    example:"NimbusCart's real compatibility matrix for this module's Final Boss mission should explicitly name its actual top-priority browser/OS/device combinations, based on realistic usage assumptions.",
     activity:{ type:"order", instructions:"Arrange the compatibility test plan creation process in the correct order.",
       items:["Gather real usage analytics on actual users' browsers/OS/devices","Prioritize combinations by real usage share and business risk","Explicitly document what's in scope and out of scope","Execute testing against the prioritized real matrix","Document findings with specific environment details","Review and update the matrix as real usage data changes over time"]},
     quiz:[
       {q:"A compatibility matrix should be prioritized based on...", opts:["Personal preference of the QA team","Real usage analytics of actual users' browsers/OS/devices","Alphabetical order of browser names","Random selection"], correct:1, exp:"Data-driven prioritization remains the professional standard."},
-      {q:"Why explicitly document what's OUT of scope, not just what's in scope?", opts:["It's unnecessary detail","This manages real stakeholder expectations honestly, avoiding ambiguous support scope","Out-of-scope items should never be mentioned","Only in-scope items matter"], correct:1, exp:"Explicit scope boundaries prevent honest miscommunication."},
-      {q:"Why is 'support everything fully' an unrealistic compatibility goal?", opts:["It's actually a great, achievable goal","It provides no real, actionable prioritization guidance and isn't practically achievable","Support scope never needs limits","This is always the correct approach"], correct:1, exp:"Realistic, prioritized scope is more actionable than an unbounded goal."}
+      {q:"Why explicitly document what's OUT of scope, not just what's in scope?", opts:["Bugs that are out of scope can be fixed without a test","Everyone knows what to expect","Out-of-scope items should never be mentioned","Only in-scope items matter"], correct:1, exp:"Explicit scope boundaries prevent honest miscommunication."},
+      {q:"Why is 'support everything fully' an unrealistic compatibility goal?", opts:["It's actually a great, achievable goal","It does not tell the team what comes first","It lets the team skip the browsers that very few people use","This is always the correct approach"], correct:1, exp:"Realistic, prioritized scope is more actionable than an unbounded goal."}
     ]
   },
   {
     id:"c20", num:20, title:"Mini Company Simulation — Full Compatibility Workflow", eyebrow:"Sector: Applied Practice",
     badge:"Compatibility Practitioner",
     story:"The Handler: <b>\u201cOne more practice run before your Final Boss. Put the whole compatibility workflow together.\u201d</b>",
-    objectives:["Sequence a complete compatibility testing workflow","Connect every concept from this case file into one coherent process","Prepare for the Final Boss international certification assessment"],
+    objectives:["Sequence a complete compatibility testing workflow","Connect every concept from this module into one coherent process","Prepare for the Final Boss international certification assessment"],
     explainHTML:`<p>The complete workflow: <strong>gather real usage data \u2192 build a prioritized compatibility matrix \u2192 test via emulation for fast iteration \u2192 verify on real devices/cloud farms for hardware-dependent concerns \u2192 run visual regression checks \u2192 investigate any browser-specific defects \u2192 document findings \u2192 recommend a support policy \u2192 make the release decision</strong>.</p>`,
     tip:"This sequence is your anchor for the Final Boss — data-driven scope, fast emulation iteration, real verification where it matters, systematic investigation, honest documentation.",
     mistake:"Skipping straight to ad-hoc testing without first establishing a real, data-driven, prioritized scope — this wastes effort on low-value combinations while potentially missing high-value ones.",
-    example:"This case file's own real labs (environment inspector, storage lab, visual diff lab) each practiced a distinct piece of this exact real workflow.",
+    example:"This module's own real labs (environment inspector, storage lab, visual diff lab) each practiced a distinct piece of this exact real workflow.",
     activity:{ type:"order", instructions:"Arrange the complete compatibility testing workflow in the correct order.",
       items:["Gather real usage data on actual users' environments","Build a prioritized compatibility matrix","Test via emulation for fast iteration","Verify on real devices or cloud farms for hardware-dependent concerns","Run visual regression checks","Investigate any browser-specific defects found","Document findings and recommend a support policy"]},
     quiz:[
-      {q:"What should happen before ad-hoc compatibility testing begins?", opts:["Nothing — jump straight into testing","Gathering real usage data and building a prioritized, data-driven matrix","Writing the final report first","Nothing needs to happen first"], correct:1, exp:"Data-driven scope should precede actual test execution."},
-      {q:"Where does real device/cloud farm verification fit in the sequence?", opts:["Before any emulation testing","After fast emulation-based iteration, for hardware-dependent concerns specifically","It's not part of the real workflow","Only at the very end, after release"], correct:1, exp:"Real verification follows fast iteration, targeting what emulation can't fully cover."},
-      {q:"This case file's real labs each practiced...", opts:["Unrelated, disconnected skills","A distinct piece of this exact complete compatibility workflow","Only conceptual theory with no practical connection","Skills unrelated to compatibility testing"], correct:1, exp:"Each real lab maps directly onto a real step in this workflow."}
+      {q:"What should happen before ad-hoc compatibility testing begins?", opts:["Nothing — jump straight into testing","Build a matrix from real usage data","Writing the final report first","Buy one device for each version in the app store"], correct:1, exp:"Data-driven scope should precede actual test execution."},
+      {q:"Where does real device/cloud farm verification fit in the sequence?", opts:["First, so that the emulator can be set up from its results","After emulation, for hardware features","It's not part of the real workflow","Only at the very end, after release"], correct:1, exp:"Real verification follows fast iteration, targeting what emulation can't fully cover."},
+      {q:"Your matrix has 40 combinations and you have time for eight. How do you choose?", opts:["The eight newest devices and browser versions","Usage share and past failures","The eight combinations that are easiest to automate","One combination for each developer and tester on the team"], correct:1, exp:"Test where most users are and where the product broke before. Write down what you did not cover."}
     ]
   }
 ];
@@ -474,7 +474,7 @@ const BOSS_STAGES = [
 
 return {
   lead: "Your seventeenth assignment. Learn cross-browser and cross-platform testing — using real labs that inspect the ACTUAL browser and system running this page right now.",
-  brief: "by the end of this case file you'll understand rendering engine differences, be able to build a realistic, prioritized compatibility test matrix, and know when emulation is enough versus when real devices are genuinely required.",
+  brief: "by the end of this module you'll understand rendering engine differences, be able to build a realistic, prioritized compatibility test matrix, and know when emulation is enough versus when real devices are genuinely required.",
   outcomes: ["20 hands-on chapters, including real environment, storage, and visual-diff labs","Real browser-specific investigation practice grounded in well-established industry patterns","A Final Boss international compatibility certification assessment"],
   chapters: CHAPTERS,
   final: { title: "NimbusCart — International Compatibility Certification Assessment", stages: BOSS_STAGES,

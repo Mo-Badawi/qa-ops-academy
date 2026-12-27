@@ -1,15 +1,15 @@
-/* Case File 13. Content only: the engine lives in js/lesson.js and js/widgets.js. */
+/* m13. Content only: the engine lives in js/lesson.js and js/widgets.js. */
 QA.module("m13", function (h) {
 const CHAPTERS = [
   {
     id:"c1", num:1, title:"Introduction to DevOps", eyebrow:"Sector: DevOps Foundations",
     badge:"DevOps Recruit",
-    story:"The Handler opens Case File 13. <b>\u201cEverything you've tested across twelve case files eventually has to actually reach production, recruit. This is how.\u201d</b>",
+    story:"The Handler opens the CI/CD module. <b>\u201cEverything you've tested across twelve modules eventually has to actually reach production, recruit. This is how.\u201d</b>",
     objectives:["Define DevOps as a culture and set of practices","Understand DevOps as bridging Development and Operations","Recognize QA's place within this culture"],
     explainHTML:`<p><strong>DevOps</strong> is a culture and set of practices that bring Development and Operations together, emphasizing collaboration, automation, and fast, reliable, frequent delivery of software. It's not a single tool — it's a shared way of working, with quality as a responsibility spanning the entire team, not a separate final gate.</p>`,
     tip:"When people say 'DevOps' they usually mean the culture and practices, not any one specific tool — GitHub Actions, Jenkins, and Docker are tools that support DevOps, not DevOps itself.",
     mistake:"Treating 'DevOps' as synonymous with 'the CI/CD tool we use' — the tooling supports the culture, but isn't the culture itself.",
-    example:"NimbusCart's real backend, storefront, and automated tests (built across Case Files 07-12) are exactly what a DevOps pipeline would build, test, and deploy automatically.",
+    example:"NimbusCart's real backend, storefront, and automated tests (built across the earlier modules) are exactly what a DevOps pipeline would build, test, and deploy automatically.",
     activity:{ type:"decision", instructions:"Decide the correct framing for DevOps.",
       scenario:"A teammate says 'DevOps just means we use GitHub Actions.' Is this an accurate definition?",
       options:[
@@ -18,9 +18,9 @@ const CHAPTERS = [
         {label:"No — DevOps has nothing to do with tools at all", correct:false, feedback:"Incorrect — tools are a real, important part of enabling DevOps practices, just not the definition of DevOps itself."}
       ]},
     quiz:[
-      {q:"DevOps is best described as...", opts:["A single specific tool","A culture and set of practices bridging Development and Operations","Only a job title","A programming language"], correct:1, exp:"DevOps is fundamentally cultural, supported by tooling."},
+      {q:"DevOps is best described as...", opts:["A single specific tool","A culture that joins development and operations","A team that takes over the servers when developers have finished","A programming language"], correct:1, exp:"DevOps is fundamentally cultural, supported by tooling."},
       {q:"In a DevOps culture, quality is...", opts:["Only QA's responsibility, at the very end","A shared responsibility spanning the entire delivery lifecycle","Irrelevant until after release","Only relevant to Operations"], correct:1, exp:"DevOps treats quality as everyone's ongoing responsibility."},
-      {q:"Is 'we use GitHub Actions' the same as 'we practice DevOps'?", opts:["Yes, exactly the same","Not necessarily — using a tool doesn't automatically mean the underlying culture and practices are in place","DevOps requires GitHub Actions specifically","Tools are irrelevant to DevOps"], correct:1, exp:"Tool adoption alone doesn't guarantee the cultural practices DevOps is really about."}
+      {q:"Is 'we use GitHub Actions' the same as 'we practice DevOps'?", opts:["Yes, as long as each developer is able to change the workflow file","Not necessarily, because a tool is not a culture","DevOps requires GitHub Actions specifically","Tools are irrelevant to DevOps"], correct:1, exp:"Tool adoption alone doesn't guarantee the cultural practices DevOps is really about."}
     ]
   },
   {
@@ -31,7 +31,7 @@ const CHAPTERS = [
     explainHTML:`<p><strong>Traditional development</strong> often meant siloed teams, infrequent large releases, and manual deployment steps — each release carrying significant risk simply from its size and rarity. <strong>DevOps</strong> favors smaller, frequent, automated releases — each individually lower-risk, with faster feedback and easier rollback if something goes wrong.</p>`,
     tip:"A smaller release is easier to test thoroughly, easier to debug if something breaks, and easier to roll back — size and frequency directly affect real risk.",
     mistake:"Assuming less-frequent releases are inherently safer — in practice, large infrequent releases often carry MORE combined risk, not less, since more changes ship together untested in combination.",
-    example:"NimbusCart's real backend has evolved across 13 case files through many small, incremental, testable changes — not one giant, risky rewrite.",
+    example:"NimbusCart's real backend has evolved across 13 modules through many small, incremental, testable changes — not one giant, risky rewrite.",
     activity:{ type:"decision", instructions:"Decide which release approach is actually lower-risk.",
       scenario:"Team A ships one large release every 3 months, bundling months of changes together. Team B ships small releases multiple times per week. Which approach generally carries lower risk per release?",
       options:[
@@ -40,9 +40,9 @@ const CHAPTERS = [
         {label:"Neither — release frequency has no real bearing on risk", correct:false, feedback:"Incorrect — release size and frequency have a well-documented, real effect on risk."}
       ]},
     quiz:[
-      {q:"Traditional, infrequent large releases tend to carry...", opts:["Lower risk than frequent small releases","Higher combined risk, since many untested-in-combination changes ship together","Identical risk to small releases","No risk at all"], correct:1, exp:"Bundling many changes together increases the blast radius of any single release."},
-      {q:"A benefit of smaller, more frequent releases is...", opts:["Harder debugging","Easier testing, debugging, and rollback, since each release is smaller in scope","No real benefit","Slower feedback"], correct:1, exp:"Smaller changes are easier to reason about and recover from."},
-      {q:"NimbusCart's own evolution across this course demonstrates...", opts:["One large risky rewrite","Many small, incremental, testable changes — a real example of this principle","No real pattern","Exclusively manual deployment"], correct:1, exp:"The course's own backend history reflects this exact DevOps principle."}
+      {q:"Traditional, infrequent large releases tend to carry...", opts:["Lower risk than frequent small releases","More risk, because many changes ship together","Identical risk to small releases","Less risk, because there is more time to test between the releases"], correct:1, exp:"Bundling many changes together increases the blast radius of any single release."},
+      {q:"A benefit of smaller, more frequent releases is...", opts:["Harder debugging","Easier debugging and rollback","Fewer tests, because each release is too small to need them","Slower feedback"], correct:1, exp:"Smaller changes are easier to reason about and recover from."},
+      {q:"A release has 60 changes and one breaks checkout. What makes the search slow?", opts:["The tests have to run 60 times to find the right change","Any of the 60 changes could be the cause","The rollback has to remove the changes one after another","Only the last change can be tested without a new build"], correct:1, exp:"With a small release there are only a few suspects, and a rollback removes little."}
     ]
   },
   {
@@ -62,9 +62,9 @@ const CHAPTERS = [
         {term:"CI Trigger", def:"The event (like a push or pull request) that starts an automated build/test run"}
       ]},
     quiz:[
-      {q:"Continuous Integration's core practice is...", opts:["Merging code once a quarter","Merging code frequently, with each merge automatically built and tested","Manual testing only","Skipping automated tests"], correct:1, exp:"Frequent, automatically-verified merges are the essence of CI."},
-      {q:"Why does the word 'continuous' matter in CI's name?", opts:["It doesn't matter","CI's real value comes from FAST, ongoing feedback — infrequent checks don't provide the same benefit","Continuous just means 'automated'","It's purely a marketing term"], correct:1, exp:"Frequency is central to CI's actual value proposition."},
-      {q:"An integration problem is specifically...", opts:["A bug in one person's isolated code","An issue that only appears when multiple people's changes are combined","A network outage","A UI design flaw"], correct:1, exp:"Integration problems are exactly what CI catches early."}
+      {q:"Continuous Integration's core practice is...", opts:["Merging code once a quarter","Merging often, with automatic checks","Releasing every change to customers as soon as it is written","Skipping automated tests"], correct:1, exp:"Frequent, automatically-verified merges are the essence of CI."},
+      {q:"Why does the word 'continuous' matter in CI's name?", opts:["The build server has to keep running at night and on weekends","Fast, regular feedback is the whole point","Continuous just means 'automated'","It's purely a marketing term"], correct:1, exp:"Frequency is central to CI's actual value proposition."},
+      {q:"An integration problem is specifically...", opts:["A bug in one person's isolated code","A failure that appears when changes are combined","A failure that appears when a developer has an old version installed","A UI design flaw"], correct:1, exp:"Integration problems are exactly what CI catches early."}
     ]
   },
   {
@@ -75,7 +75,7 @@ const CHAPTERS = [
     explainHTML:`<p><strong>Continuous Delivery</strong> means every change that passes automated checks is ready to release — but a human still approves the actual release to production. <strong>Continuous Deployment</strong> goes further: passing changes deploy to production automatically, with no manual approval step at all.</p>`,
     tip:"Continuous Deployment demands extremely high confidence in your automated test suite — without a human safety check, the tests themselves ARE the only gate.",
     mistake:"Using 'Continuous Delivery' and 'Continuous Deployment' interchangeably — they describe a meaningfully different level of automation and risk tolerance.",
-    example:"NimbusCart's Final Boss mission in this case file models Continuous Delivery — the learner reviews results and makes the final human approval call before production.",
+    example:"NimbusCart's Final Boss mission in this module models Continuous Delivery — the learner reviews results and makes the final human approval call before production.",
     activity:{ type:"matching", instructions:"Click a term, then click its correct meaning.",
       pairs:[
         {term:"Continuous Delivery", def:"Every passing change is release-ready, but a human approves the actual release"},
@@ -84,20 +84,20 @@ const CHAPTERS = [
         {term:"Deployment Automation", def:"The automated mechanism that pushes a build to an environment"}
       ]},
     quiz:[
-      {q:"The key difference between Continuous Delivery and Continuous Deployment is...", opts:["There's no real difference","Delivery keeps a human approval step before production; Deployment removes it entirely","Deployment is slower","Delivery doesn't use automation at all"], correct:1, exp:"The manual approval gate is the defining distinction."},
-      {q:"Continuous Deployment requires especially high confidence in...", opts:["Manual testing alone","The automated test suite, since it's the only gate before production","Marketing materials","Nothing in particular"], correct:1, exp:"Without human review, automated tests must be trustworthy enough to fully gate releases."},
-      {q:"NimbusCart's Final Boss mission in this case file models...", opts:["Continuous Deployment, with no human involved","Continuous Delivery, with a human making the final release call","Neither CD approach","Traditional manual releases only"], correct:1, exp:"The Final Boss retains a human decision point, matching Continuous Delivery."}
+      {q:"The key difference between Continuous Delivery and Continuous Deployment is...", opts:["There's no real difference","Whether a person approves the release","Whether the application is tested in a staging environment","Delivery doesn't use automation at all"], correct:1, exp:"The manual approval gate is the defining distinction."},
+      {q:"Continuous Deployment requires especially high confidence in...", opts:["Manual testing alone","The automated tests","The people who approve each release by hand","Nothing in particular"], correct:1, exp:"Without human review, automated tests must be trustworthy enough to fully gate releases."},
+      {q:"Every change is tested automatically, and a lead presses the release button. What is this?", opts:["Continuous Deployment with an extra smoke test","Continuous Delivery","Continuous Integration without any delivery at all","A manual release process, because a person is involved"], correct:1, exp:"Everything is ready to ship at any time, but a person decides when. Without that button it is Continuous Deployment."}
     ]
   },
   {
     id:"c5", num:5, title:"The Software Delivery Pipeline", eyebrow:"Sector: DevOps Foundations",
     badge:"Pipeline Cartographer",
     story:"The Handler: <b>\u201cFrom a developer's commit to a real user's browser — that's the whole pipeline. Map it.\u201d</b>",
-    objectives:["Understand the full software delivery pipeline conceptually","Recognize each major stage's purpose","Preview the stages this case file's Pipeline Simulator will run"],
+    objectives:["Understand the full software delivery pipeline conceptually","Recognize each major stage's purpose","Preview the stages this module's Pipeline Simulator will run"],
     explainHTML:`<p>A typical delivery pipeline: <strong>commit \u2192 build \u2192 automated tests (unit, API, UI) \u2192 quality gate \u2192 deploy to QA \u2192 deploy to staging \u2192 deploy to production</strong>. Each stage exists to catch a specific category of problem as early and cheaply as possible.</p>`,
     tip:"Earlier pipeline stages should be fast and cheap (unit tests), while later stages can be slower and more expensive (full UI automation) — this ordering gets fast feedback on cheap checks first.",
     mistake:"Running slow, expensive checks (like full UI automation) before fast, cheap ones (like unit tests) — this wastes time discovering an easily-caught problem the slow way.",
-    example:"This case file's Pipeline Simulator (later in this module) models exactly this stage ordering against NimbusCart's real backend.",
+    example:"This module's Pipeline Simulator (later in this module) models exactly this stage ordering against NimbusCart's real backend.",
     activity:{ type:"diagram", instructions:"Click through each stage of a typical software delivery pipeline.",
       nodes:[
         {label:"Commit", detail:"A developer pushes a code change to source control."},
@@ -108,20 +108,20 @@ const CHAPTERS = [
         {label:"Deploy to Production", detail:"The build reaches real users, often after a final approval."}
       ]},
     quiz:[
-      {q:"Why order pipeline stages with fast, cheap checks first?", opts:["Order doesn't matter","It gets fast feedback on cheap checks before spending time on slower, more expensive ones","Slow checks should always run first","Fast checks are never useful"], correct:1, exp:"This ordering minimizes wasted time when an early, simple issue exists."},
-      {q:"A Quality Gate's role in the pipeline is...", opts:["To slow things down for no reason","To act as a checkpoint deciding whether results are good enough to proceed","To replace the need for testing entirely","To delete failed builds"], correct:1, exp:"Quality gates are decision points based on real results."},
-      {q:"What does the 'Build' stage produce?", opts:["A test report only","A runnable, compiled/assembled application artifact","A deployment to production","A bug report"], correct:1, exp:"Build produces the actual artifact later stages test and deploy."}
+      {q:"Why order pipeline stages with fast, cheap checks first?", opts:["Slow checks can then be skipped if the fast ones pass","You learn about simple mistakes sooner","Slow checks should always run first","Fast checks are never useful"], correct:1, exp:"This ordering minimizes wasted time when an early, simple issue exists."},
+      {q:"A Quality Gate's role in the pipeline is...", opts:["To slow things down for no reason","To decide if the build may continue","To replace the need for testing entirely","To choose which developer has to repair the build"], correct:1, exp:"Quality gates are decision points based on real results."},
+      {q:"What does the 'Build' stage produce?", opts:["A test report only","An application that can be run","A deployment to production","A list of the tests that have to run in the next stage"], correct:1, exp:"Build produces the actual artifact later stages test and deploy."}
     ]
   },
   {
     id:"c6", num:6, title:"QA's Role in DevOps", eyebrow:"Sector: DevOps Foundations",
     badge:"Shift-Left Advocate",
     story:"The Handler: <b>\u201cIn a DevOps world, QA isn't the last stop before release. You're everywhere in the pipeline.\u201d</b>",
-    objectives:["Understand 'shift-left' testing philosophy","Recognize QA's involvement across the whole pipeline, not just at the end","Connect this to skills from earlier case files"],
+    objectives:["Understand 'shift-left' testing philosophy","Recognize QA's involvement across the whole pipeline, not just at the end","Connect this to skills from earlier modules"],
     explainHTML:`<p><strong>Shift-left</strong> means involving testing (and QA thinking) as early as possible in the delivery lifecycle — reviewing requirements, writing automated tests alongside development, and participating in pipeline design — rather than QA being a separate phase that happens only after development finishes.</p>`,
-    tip:"Every automation skill from Case Files 07-11 (API tests, SQL validation, Selenium, mobile, performance) is exactly what makes QA's pipeline participation possible — DevOps doesn't replace those skills, it puts them to work continuously.",
+    tip:"Every automation skill from the earlier modules (API tests, SQL validation, Selenium, mobile, performance) is exactly what makes QA's pipeline participation possible — DevOps doesn't replace those skills, it puts them to work continuously.",
     mistake:"Assuming DevOps automation eliminates QA's role — in reality, QA's skills (writing the automated checks, interpreting results, investigating failures) become MORE central, not less.",
-    example:"NimbusCart's real automated test suites (Selenium from Case File 09, k6 from Case File 11) are exactly the kind of artifacts this case file's pipeline runs automatically.",
+    example:"NimbusCart's real automated test suites (Selenium from the Selenium module, k6 from the performance module) are exactly the kind of artifacts this module's pipeline runs automatically.",
     activity:{ type:"decision", instructions:"Decide the correct understanding of QA's role in DevOps.",
       scenario:"A teammate worries that DevOps automation will eliminate the need for QA engineers. Is this an accurate concern?",
       options:[
@@ -131,8 +131,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"'Shift-left' means...", opts:["Testing only at the very end of development","Involving testing and QA thinking as early as possible in the lifecycle","Removing QA from the process","Only testing in production"], correct:1, exp:"Shift-left is about moving quality practices earlier, not eliminating them."},
-      {q:"Does DevOps automation reduce the need for QA skills?", opts:["Yes, significantly","No — QA skills become more central: designing tests, interpreting results, investigating failures","Yes, QA becomes entirely unnecessary","DevOps has no relationship to QA at all"], correct:1, exp:"Automation amplifies the need for QA judgment, not replaces it."},
-      {q:"NimbusCart's real Selenium and k6 test suites (from earlier case files) are examples of...", opts:["Manual testing artifacts only","Exactly the kind of automated checks a DevOps pipeline runs continuously","Irrelevant to DevOps","Documentation only"], correct:1, exp:"These real automation artifacts are precisely what pipelines execute."}
+      {q:"Does DevOps automation reduce the need for QA skills?", opts:["No, but testers are needed only before the first release","No, they become more important","Yes, QA becomes entirely unnecessary","DevOps has no relationship to QA at all"], correct:1, exp:"Automation amplifies the need for QA judgment, not replaces it."},
+      {q:"Which of these checks belongs in a pipeline that runs on every push?", opts:["A two-hour endurance test of the whole system","A short smoke test of the login","An exploratory session with somebody from the support team","A usability study with five customers of the shop"], correct:1, exp:"Every push needs fast, reliable feedback. Long or human activities run on their own schedule."}
     ]
   },
   {
@@ -152,8 +152,8 @@ const CHAPTERS = [
         {term:"UAT", def:"Where real business stakeholders confirm the software meets their needs"}
       ]},
     quiz:[
-      {q:"Staging environments exist to...", opts:["Replace production entirely","Closely mirror production for final validation before release","Only be used by developers","Store backup data"], correct:1, exp:"Staging's value comes from closely resembling the real production environment."},
-      {q:"UAT specifically involves...", opts:["Only automated tests","Real business stakeholders confirming the software meets their actual needs","Only developers","Only load testing"], correct:1, exp:"UAT is about business-side acceptance, not just technical verification."},
+      {q:"Staging environments exist to...", opts:["Replace production entirely","Copy production for a last check","Only be used by developers","Give developers a place to try unfinished ideas"], correct:1, exp:"Staging's value comes from closely resembling the real production environment."},
+      {q:"UAT specifically involves...", opts:["Only automated tests","Business people confirming it meets their needs","Testers running the full regression suite again before the release","Only load testing"], correct:1, exp:"UAT is about business-side acceptance, not just technical verification."},
       {q:"Why does environment parity (staging closely matching production) matter?", opts:["It doesn't matter at all","Configuration differences can let bugs slip through that only appear in production","Parity only matters for UAT","Staging should always differ significantly from production"], correct:1, exp:"Environment drift undermines the trustworthiness of pre-production testing."}
     ]
   },
@@ -174,8 +174,8 @@ const CHAPTERS = [
         {label:"No risk, as long as the source code hasn't changed", correct:false, feedback:"Incorrect — even unchanged source code can produce different builds if dependency versions or environment details differ between rebuilds."}
       ]},
     quiz:[
-      {q:"Best practice for build artifacts across environments is to...", opts:["Rebuild separately for each environment","Build once and promote that exact same artifact through each environment","Never version artifacts","Skip the build process for staging"], correct:1, exp:"One immutable, promoted artifact avoids subtle inter-build differences."},
-      {q:"'It worked in staging but not production' is often caused by...", opts:["Random chance only","Rebuilding separately per environment, introducing subtle differences","Users being unpredictable","Always a network issue"], correct:1, exp:"This is a classic, common root cause worth investigating first."},
+      {q:"Best practice for build artifacts across environments is to...", opts:["Rebuild separately for each environment","Build once and promote the same file","Build again for each environment with the newest tools","Skip the build process for staging"], correct:1, exp:"One immutable, promoted artifact avoids subtle inter-build differences."},
+      {q:"'It worked in staging but not production' is often caused by...", opts:["A staging server that has more memory than production","A separate build for each environment","Users being unpredictable","Always a network issue"], correct:1, exp:"This is a classic, common root cause worth investigating first."},
       {q:"A build artifact should be...", opts:["Mutable and frequently edited in place","Immutable and versioned once created","Rebuilt fresh before every deployment","Deleted immediately after use"], correct:1, exp:"Immutability is what makes promotion across environments trustworthy."}
     ]
   },
@@ -202,8 +202,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"In a GitHub Actions workflow, 'on:' specifies...", opts:["The job's name","The trigger — what event starts the workflow","The runner operating system","The final deployment target"], correct:1, exp:"'on:' defines triggering events like push or pull_request."},
-      {q:"Why is a workflow with no real verification step (like a health check) risky?", opts:["It's not risky at all","It provides false confidence — the pipeline runs, but nothing was actually verified", "Verification steps are optional busywork","Build-only pipelines are always sufficient"], correct:1, exp:"A pipeline needs to actually verify something to provide real value."},
-      {q:"This module's real ci.yml workflow was verified by...", opts:["Assuming it was correct without checking","Parsing its YAML with a real parser and actually running its shell steps locally before delivery","Nothing — it was written but never checked","Running it only on GitHub's servers, never locally"], correct:1, exp:"Real local verification confirmed the workflow's logic actually works."}
+      {q:"Why is a workflow with no real verification step (like a health check) risky?", opts:["It stops with an error when there is nothing for it to verify","It is green although nothing was verified", "Verification steps are optional busywork","Build-only pipelines are always sufficient"], correct:1, exp:"A pipeline needs to actually verify something to provide real value."},
+      {q:"How do you check a workflow file before you rely on it?", opts:["Read the file twice and compare it with the documentation","Break something on purpose and see it turn red","Run it once, and trust it if the result is green","Copy it from a project in which it already works well"], correct:1, exp:"A check that has never failed has not proved anything. Make it fail once and you know that it works."}
     ]
   },
   {
@@ -224,7 +224,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Jenkins is configured primarily via...", opts:["A GUI only, no code","A Jenkinsfile, typically Groovy-based","A YAML file identical to GitHub Actions","No configuration is needed"], correct:1, exp:"Jenkinsfile is Jenkins' standard pipeline-as-code approach."},
-      {q:"Do Jenkins, Azure DevOps, and GitHub Actions share underlying concepts?", opts:["No, they're completely unrelated","Yes — triggers, jobs/stages, and steps are shared concepts across all of them, despite syntax differences","Only Jenkins and Azure DevOps are related","These tools have nothing in common"], correct:1, exp:"The core CI/CD concepts transfer across tools, even with different syntax."},
+      {q:"Do Jenkins, Azure DevOps, and GitHub Actions share underlying concepts?", opts:["Yes, and a workflow file can be moved between them unchanged","Yes, only the syntax differs","Only Jenkins and Azure DevOps are related","These tools have nothing in common"], correct:1, exp:"The core CI/CD concepts transfer across tools, even with different syntax."},
       {q:"Why does learning a second CI/CD tool tend to be easier than the first?", opts:["It's actually harder","The underlying concepts transfer; only the specific syntax needs to be learned","Tools are never similar to each other","Only the first tool ever needs to be learned"], correct:1, exp:"Conceptual understanding transfers, reducing the learning curve for new tools."}
     ]
   },
@@ -245,9 +245,9 @@ const CHAPTERS = [
         {term:"'Works on my machine' problem", def:"Inconsistent behavior across environments — what containers directly solve"}
       ]},
     quiz:[
-      {q:"A key difference between containers and virtual machines is...", opts:["No real difference exists","Containers share the host OS kernel, making them much lighter-weight than VMs","VMs are always faster than containers","Containers require more resources than VMs"], correct:1, exp:"Shared kernel is the core architectural difference."},
-      {q:"Containers directly help solve...", opts:["Only performance issues","The 'works on my machine' problem, via consistent, portable execution","Only security issues","Only UI design issues"], correct:1, exp:"Consistency across environments is a container's core value."},
-      {q:"A container image is best described as...", opts:["A running instance","The packaged, versioned blueprint a container is created from","A type of virtual machine","A test report"], correct:1, exp:"The image is the blueprint; the container is a running instance of it."}
+      {q:"A key difference between containers and virtual machines is...", opts:["Containers include their own operating system and drivers","Containers share the kernel of the host","VMs are always faster than containers","Containers require more resources than VMs"], correct:1, exp:"Shared kernel is the core architectural difference."},
+      {q:"Containers directly help solve...", opts:["Only performance issues","The 'works on my machine' problem","The problem of code that nobody has reviewed yet","Only UI design issues"], correct:1, exp:"Consistency across environments is a container's core value."},
+      {q:"A container image is best described as...", opts:["A running instance","The package a container is created from","A type of virtual machine","A picture of the running system taken for a backup"], correct:1, exp:"The image is the blueprint; the container is a running instance of it."}
     ]
   },
   {
@@ -267,8 +267,8 @@ const CHAPTERS = [
         {term:"Disposable Container", def:"A container meant to be freely rebuilt/removed, unlike its persisted data"}
       ]},
     quiz:[
-      {q:"Docker Compose is used to...", opts:["Run a single container only","Define and run multi-container applications from one configuration file","Replace Docker entirely","Only manage networking, nothing else"], correct:1, exp:"Compose orchestrates multiple related containers together."},
-      {q:"Why use a volume for a database container's data?", opts:["Volumes are unnecessary for databases","Without one, the data is lost when the container is rebuilt or removed","Volumes slow down the database","Volumes are only for networking"], correct:1, exp:"Volumes persist data beyond the container's own disposable lifecycle."},
+      {q:"Docker Compose is used to...", opts:["Run a single container only","Run several containers from one file","Build one large container that holds several services","Only manage networking, nothing else"], correct:1, exp:"Compose orchestrates multiple related containers together."},
+      {q:"Why use a volume for a database container's data?", opts:["Volumes are unnecessary for databases","The data survives when the container is replaced","The database can use more memory than the container is allowed","Volumes are only for networking"], correct:1, exp:"Volumes persist data beyond the container's own disposable lifecycle."},
       {q:"Container networking primarily enables...", opts:["Faster CPU performance","Containers to communicate with each other","Automatic code deployment","Automatic test writing"], correct:1, exp:"Networking is how multi-container applications' pieces talk to each other."}
     ]
   },
@@ -291,7 +291,7 @@ const CHAPTERS = [
     quiz:[
       {q:"Automated tests provide their real safety value when...", opts:["They exist, regardless of how they're run","They run automatically within CI, on every relevant change","They're only run manually by senior engineers","They're written but never executed"], correct:1, exp:"Consistent, automatic execution is what makes automation actually protective."},
       {q:"CI pipelines typically order test categories by...", opts:["Random order","Running faster tests before slower ones, for quicker feedback","Always running the slowest tests first","Alphabetical order"], correct:1, exp:"Fast-first ordering optimizes for quick feedback."},
-      {q:"This module's real ci.yml demonstrates...", opts:["Tests that only run manually","Automated smoke tests running automatically on every push", "No actual test execution","A purely theoretical example"], correct:1, exp:"The real workflow runs real tests automatically, as this chapter describes."}
+      {q:"The smoke tests pass in 2 minutes and the full suite takes 50. What runs on every push?", opts:["The full suite, because a push can change anything","The smoke tests", "Neither, because both of them belong to the release day","A different random half of the full suite on each push"], correct:1, exp:"Quick checks give feedback while the change is fresh. The full suite can run at night or before a release."}
     ]
   },
   {
@@ -301,7 +301,7 @@ const CHAPTERS = [
     objectives:["Understand environment variables for configuration","Understand secrets management specifically for sensitive values","Recognize the risk of hardcoded configuration"],
     explainHTML:`<p><strong>Environment variables</strong> let the same build artifact behave correctly across different environments (different database URLs, API endpoints) without being rebuilt. Sensitive values (API keys, passwords, signing secrets) need dedicated <strong>secrets management</strong> — never hardcoded directly in source code or plain configuration files.</p>`,
     tip:"If a secret ever gets committed to source control, rotating (changing) that secret is necessary even after removing it from the code — it may already be permanently visible in the repository's history.",
-    mistake:"Hardcoding a database password or API key directly into source code — this is exactly the kind of Security Misconfiguration risk covered in Case File 12.",
+    mistake:"Hardcoding a database password or API key directly into source code — this is exactly the kind of Security Misconfiguration risk covered in the security module.",
     example:"NimbusCart's real backend already reads its JWT_SECRET from an environment variable (with a clearly-labeled insecure default only for local development) rather than hardcoding it — the correct pattern.",
     activity:{ type:"decision", instructions:"Decide the correct handling of a sensitive configuration value.",
       scenario:"A developer needs the pipeline to use a real production API key. What's the correct way to provide it?",
@@ -311,8 +311,8 @@ const CHAPTERS = [
         {label:"Share it with the team over a public chat channel for convenience", correct:false, feedback:"Incorrect — this exposes the secret broadly and insecurely, with no real access control."}
       ]},
     quiz:[
-      {q:"Environment variables let the same build artifact...", opts:["Never change behavior at all","Behave correctly across different environments without being rebuilt","Only run in production","Skip all testing"], correct:1, exp:"Environment variables enable configuration without rebuilding."},
-      {q:"Why never hardcode a secret directly in source code?", opts:["It's actually fine to do this","It's a serious security risk, especially once committed to version control history","Hardcoding is required for CI to work","Secrets don't need special handling"], correct:1, exp:"This connects directly to Case File 12's Security Misconfiguration lessons."},
+      {q:"Environment variables let the same build artifact...", opts:["Never change behavior at all","Run in any environment without a rebuild","Only run in production","Remember which environment it was tested in before"], correct:1, exp:"Environment variables enable configuration without rebuilding."},
+      {q:"Why never hardcode a secret directly in source code?", opts:["The code runs slower when a secret has to be read from a file","Anyone who can read the history can read it","Hardcoding is required for CI to work","Secrets don't need special handling"], correct:1, exp:"This connects directly to the security module's Misconfiguration lessons."},
       {q:"If a secret is accidentally committed to source control, what should happen?", opts:["Nothing, as long as it's later removed from the code","The secret should be rotated (changed), since it may remain visible in repository history","Only the commit message needs to be edited","Secrets can't actually be committed accidentally"], correct:1, exp:"Removal alone doesn't erase history — rotation is the real fix."}
     ]
   },
@@ -324,7 +324,7 @@ const CHAPTERS = [
     explainHTML:`<p>A <strong>quality gate</strong> is a checkpoint in the pipeline that decides whether results are good enough to proceed — based on criteria like test pass rate, code coverage percentage, or zero critical security findings. A build failing the quality gate should stop before reaching further environments, especially production.</p>`,
     tip:"Quality gate thresholds should be meaningful and defensible (like '0 critical security findings'), not arbitrary — a threshold nobody can justify tends to get quietly ignored or bypassed over time.",
     mistake:"Setting a quality gate threshold so loose it never actually blocks anything, defeating its entire purpose as a real safety checkpoint.",
-    example:"This case file's Final Boss mission includes a real quality-gate-style decision point, based on genuine test results from earlier pipeline stages.",
+    example:"This module's Final Boss mission includes a real quality-gate-style decision point, based on genuine test results from earlier pipeline stages.",
     activity:{ type:"decision", instructions:"Decide the correct quality gate response.",
       scenario:"A pipeline's quality gate is configured to block deployment if any critical security finding exists. A critical finding is discovered during automated security checks. What should happen?",
       options:[
@@ -333,7 +333,7 @@ const CHAPTERS = [
         {label:"Lower the quality gate's threshold so this finding no longer blocks anything", correct:false, feedback:"Incorrect — quietly weakening the gate to avoid a real finding defeats its purpose and hides real risk."}
       ]},
     quiz:[
-      {q:"A quality gate's purpose is to...", opts:["Slow down every pipeline for no reason","Act as a checkpoint deciding whether results are good enough to proceed","Replace the need for testing","Only apply to production deployments"], correct:1, exp:"Quality gates are decision checkpoints based on real criteria."},
+      {q:"A quality gate's purpose is to...", opts:["Slow down every pipeline for no reason","Decide if the build may proceed","Record how long each stage of the pipeline has taken","Only apply to production deployments"], correct:1, exp:"Quality gates are decision checkpoints based on real criteria."},
       {q:"Why should quality gate thresholds be meaningful and defensible?", opts:["Arbitrary thresholds are just as effective","A threshold nobody can justify tends to get quietly ignored or bypassed over time","Thresholds don't need justification","Meaningful thresholds slow down releases unnecessarily"], correct:1, exp:"Defensible criteria are more likely to be respected and maintained."},
       {q:"If a critical security finding blocks a quality gate, the correct response is to...", opts:["Ignore it and proceed","Lower the threshold to avoid the block","Block deployment and resolve the finding before proceeding","Delete the finding from the report"], correct:2, exp:"The gate should function as designed — blocking until the real issue is resolved."}
     ]
@@ -356,8 +356,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Investigating a pipeline failure should start with...", opts:["Assuming it's flaky and re-running immediately","Reading the actual logs at the failing stage","Disabling the failing test","Ignoring it until someone complains"], correct:1, exp:"Real investigation starts with the actual evidence, not assumptions."},
-      {q:"Why is 'just re-run it' risky as a default response to failures?", opts:["It's never risky","It risks missing a real, genuine application bug behind an assumed flaky failure","Re-running always fixes real bugs","This is always the correct first step"], correct:1, exp:"Dismissing failures without investigation can let real bugs through."},
-      {q:"Disabling a failing test just to make the pipeline pass...", opts:["Is a good, quick fix","Hides the real underlying issue instead of resolving it","Is required practice","Has no real downside"], correct:1, exp:"This masks rather than fixes the actual problem."}
+      {q:"Why is 'just re-run it' risky as a default response to failures?", opts:["It deletes the log of the run that has failed before","It can hide a real defect","Re-running always fixes real bugs","This is always the correct first step"], correct:1, exp:"Dismissing failures without investigation can let real bugs through."},
+      {q:"Disabling a failing test just to make the pipeline pass...", opts:["Gives the developer more time to find the cause of the failure","Hides the problem","Is required practice","Has no real downside"], correct:1, exp:"This masks rather than fixes the actual problem."}
     ]
   },
   {
@@ -368,7 +368,7 @@ const CHAPTERS = [
     explainHTML:`<p><strong>Blue/Green</strong>: run two identical production environments, switching traffic entirely from old ("blue") to new ("green") once verified — enables instant rollback. <strong>Rolling</strong>: gradually replace old instances with new ones, a few at a time. <strong>Canary</strong>: release the new version to a small subset of real users first, expanding gradually if it performs well.</p>`,
     tip:"Canary deployments are especially valuable for catching issues that only appear under real production traffic patterns — something pre-production testing can never fully replicate.",
     mistake:"Assuming all deployment strategies are interchangeable — each has real, distinct tradeoffs in rollback speed, resource cost, and risk exposure.",
-    example:"NimbusCart's Final Boss mission in this case file includes a real deployment-strategy decision point, grounded in these exact tradeoffs.",
+    example:"NimbusCart's Final Boss mission in this module includes a real deployment-strategy decision point, grounded in these exact tradeoffs.",
     activity:{ type:"matching", instructions:"Click a deployment strategy, then click its correct description.",
       pairs:[
         {term:"Blue/Green", def:"Two identical environments; traffic switches entirely once verified, enabling instant rollback"},
@@ -377,8 +377,8 @@ const CHAPTERS = [
         {term:"Instant Rollback", def:"A key benefit Blue/Green deployment specifically enables"}
       ]},
     quiz:[
-      {q:"Blue/Green deployment's key benefit is...", opts:["Slower releases","Enabling instant rollback by switching traffic back to the old environment","Requiring no testing at all","Eliminating the need for monitoring"], correct:1, exp:"Instant rollback is Blue/Green's defining advantage."},
-      {q:"Canary deployment is especially good at catching...", opts:["Nothing useful","Issues that only appear under real production traffic patterns","Only cosmetic bugs","Only database issues"], correct:1, exp:"Real user traffic reveals things pre-production testing can't fully replicate."},
+      {q:"Blue/Green deployment's key benefit is...", opts:["Testing a new version with a small group of users","Switching back at once","Requiring no testing at all","Eliminating the need for monitoring"], correct:1, exp:"Instant rollback is Blue/Green's defining advantage."},
+      {q:"Canary deployment is especially good at catching...", opts:["Problems that automated tests found before the release","Problems that need real traffic to appear","Only cosmetic bugs","Only database issues"], correct:1, exp:"Real user traffic reveals things pre-production testing can't fully replicate."},
       {q:"Rolling deployment works by...", opts:["Switching all traffic instantly","Gradually replacing old instances with new ones, a few at a time","Releasing to a tiny subset of users only","Requiring two full separate environments"], correct:1, exp:"Gradual instance replacement is Rolling deployment's core mechanism."}
     ]
   },
@@ -399,9 +399,9 @@ const CHAPTERS = [
         {label:"Yes, since the flag-OFF state is identical to how the application worked before", correct:false, feedback:"Incorrect — this assumption should be explicitly verified, not simply assumed to be true."}
       ]},
     quiz:[
-      {q:"A feature flag primarily allows...", opts:["Only visual styling changes","Deploying code independent of actually releasing a feature to users","Skipping the build process entirely","Bypassing all testing"], correct:1, exp:"Flags decouple deployment from release, two distinct events."},
-      {q:"Why test both flag-ON and flag-OFF states explicitly?", opts:["Only one state ever needs testing","Real users may experience either state depending on rollout stage","Flag states never actually differ","Testing flag-OFF is never necessary"], correct:1, exp:"Both states are real, distinct scenarios worth verifying."},
-      {q:"Deploying code 'dark' (flag off) means...", opts:["The deployment fails","The code is present in production but not yet active/visible to users","The code is deleted","The application crashes"], correct:1, exp:"Dark deployment separates code presence from feature activation."}
+      {q:"A feature flag primarily allows...", opts:["Only visual styling changes","Deploy code before users can see it","Skipping the build process entirely","Show each user a version that matches their language"], correct:1, exp:"Flags decouple deployment from release, two distinct events."},
+      {q:"Why test both flag-ON and flag-OFF states explicitly?", opts:["The flag is removed from the code when one state is tested","Real users can meet either state","Flag states never actually differ","Testing flag-OFF is never necessary"], correct:1, exp:"Both states are real, distinct scenarios worth verifying."},
+      {q:"Deploying code 'dark' (flag off) means...", opts:["The deployment fails","The code is live but users cannot see it","The code is stored in Git but has not been deployed yet","The application crashes"], correct:1, exp:"Dark deployment separates code presence from feature activation."}
     ]
   },
   {
@@ -409,7 +409,7 @@ const CHAPTERS = [
     badge:"Pipeline Operator",
     story:"The Handler: <b>\u201cTime to actually run one. Some stages here are genuinely real — watch closely which ones.\u201d</b>",
     objectives:["Run a multi-stage CI/CD pipeline against the real NimbusCart backend","Distinguish real verification stages from honestly-labeled simulated ones","Interpret an overall pipeline result"],
-    explainHTML:`<p>This lab runs a realistic release pipeline. <strong>Build</strong>, <strong>API Tests</strong>, <strong>Database Validation</strong>, and <strong>Security Checks</strong> send genuine requests to NimbusCart's real, running backend. <strong>Unit Tests</strong>, <strong>Static Analysis</strong>, and <strong>UI Automation</strong> are clearly labeled SIMULATED, since a real JVM/browser/Selenium session isn't available inside this page — exactly the same honesty principle used for JMeter in Case File 11 and Appium in Case File 10.</p>`,
+    explainHTML:`<p>This lab runs a realistic release pipeline. <strong>Build</strong>, <strong>API Tests</strong>, <strong>Database Validation</strong>, and <strong>Security Checks</strong> send genuine requests to NimbusCart's real, running backend. <strong>Unit Tests</strong>, <strong>Static Analysis</strong>, and <strong>UI Automation</strong> are clearly labeled SIMULATED, since a real JVM/browser/Selenium session isn't available inside this page — exactly the same honesty principle used for JMeter in the performance module and Appium in the mobile module.</p>`,
     tip:"Notice that a real pipeline result depends on EVERY stage — a single real failure (like the backend being offline) should stop the pipeline, exactly like the Quality Gate chapter described.",
     mistake:"Treating simulated stages as if they were real verification — always know which parts of a pipeline demo are genuinely checking something, and which are illustrative.",
     activity:{ type:"pipeline", instructions:"Run the pipeline and observe which stages perform real checks against the live backend.",
@@ -427,26 +427,26 @@ const CHAPTERS = [
       ]},
     example:"A real production pipeline would have far more real stages than this lab can run from a browser — but the principle (verify, then gate, then deploy) is exactly the same.",
     quiz:[
-      {q:"Which of this lab's stages send genuine requests to the real backend?", opts:["None of them","Build, API Tests, DB Validation, and Security Checks","Only Unit Tests","All stages equally"], correct:1, exp:"These four stages perform real verification; the rest are honestly simulated."},
-      {q:"Why are Unit Tests and UI Automation simulated in this lab, not real?", opts:["They're unimportant","No real JVM or browser/Selenium session is available inside this page, so they're honestly labeled instead of faked","Simulation is always preferred over reality","These stages don't exist in real pipelines"], correct:1, exp:"This mirrors the same honesty principle from Case Files 10 and 11."},
-      {q:"If one real stage fails (like the backend being offline), what should happen?", opts:["Continue as if nothing happened","The pipeline should stop, consistent with how quality gates are meant to work","Only warn, never actually stop","Skip straight to production deployment"], correct:1, exp:"A real failure should halt the pipeline, matching the Quality Gate chapter's lesson."}
+      {q:"Which of this lab's stages send genuine requests to the real backend?", opts:["Unit tests, UI automation and the release gate","Build, API, database and security","Only Unit Tests","All stages equally"], correct:1, exp:"These four stages perform real verification; the rest are honestly simulated."},
+      {q:"Why are Unit Tests and UI Automation simulated in this lab, not real?", opts:["They would take several hours to run on a normal computer","This page has no JVM or browser session","Simulation is always preferred over reality","These stages don't exist in real pipelines"], correct:1, exp:"This mirrors the same honesty principle from the mobile and performance modules."},
+      {q:"If one real stage fails (like the backend being offline), what should happen?", opts:["Continue as if nothing happened","The pipeline stops","The remaining stages run, and the result is a warning","Skip straight to production deployment"], correct:1, exp:"A real failure should halt the pipeline, matching the Quality Gate chapter's lesson."}
     ]
   },
   {
     id:"c20", num:20, title:"Release Readiness &amp; Mini Company Simulation", eyebrow:"Sector: Release Practice",
     badge:"Release Practitioner",
     story:"The Handler: <b>\u201cOne more practice run before your final assessment. Put the whole release process together.\u201d</b>",
-    objectives:["Sequence a complete release readiness process","Connect every concept from this case file into one coherent workflow","Prepare for the Final Boss production-readiness assessment"],
+    objectives:["Sequence a complete release readiness process","Connect every concept from this module into one coherent workflow","Prepare for the Final Boss production-readiness assessment"],
     explainHTML:`<p>The complete release workflow: <strong>commit \u2192 CI build and test \u2192 quality gate \u2192 deploy to QA \u2192 deploy to staging \u2192 production smoke testing \u2192 release approval decision \u2192 production deployment \u2192 monitor</strong>.</p>`,
     tip:"When a real release feels overwhelming, this sequence is your anchor — it tells you what should be happening right now, and what comes next.",
     mistake:"Skipping straight to a production deployment decision without having actually verified each earlier stage in sequence.",
-    example:"This case file's own real GitHub Actions workflow and Pipeline Simulator both follow exactly this sequence, grounded in NimbusCart's real backend.",
+    example:"This module's own real GitHub Actions workflow and Pipeline Simulator both follow exactly this sequence, grounded in NimbusCart's real backend.",
     activity:{ type:"order", instructions:"Arrange the complete release readiness workflow in the correct order.",
       items:["Developer commits code","CI automatically builds and tests the change","Quality gate evaluates the results","Deploy to QA environment","Deploy to staging environment","Run production smoke tests after deployment","Make the final release approval decision","Deploy to production","Monitor the live deployment"]},
     quiz:[
-      {q:"What comes immediately after a developer commits code?", opts:["Production deployment","CI automatically builds and tests the change","Monitoring","UAT sign-off"], correct:1, exp:"CI's automatic build/test is the immediate next step after commit."},
-      {q:"Where does the release approval decision fall in the sequence?", opts:["Before any testing happens","After staging and smoke testing, before production deployment","After production deployment","At the very start"], correct:1, exp:"Approval comes after sufficient verification, before the final production push."},
-      {q:"Why does monitoring appear as the final step, not the first?", opts:["Monitoring isn't actually necessary","It verifies the deployment is healthy in the real production environment, which only exists after deployment","Monitoring should happen before any code is written","Monitoring replaces the need for testing"], correct:1, exp:"Monitoring validates the live, deployed state — necessarily the last step."}
+      {q:"What comes immediately after a developer commits code?", opts:["Production deployment","CI builds and tests the change","A tester installs the change in the staging environment","UAT sign-off"], correct:1, exp:"CI's automatic build/test is the immediate next step after commit."},
+      {q:"Where does the release approval decision fall in the sequence?", opts:["Before any testing happens","After staging, before production","After production deployment","After production, when the first users have tried it"], correct:1, exp:"Approval comes after sufficient verification, before the final production push."},
+      {q:"Why does monitoring appear as the final step, not the first?", opts:["It repeats the smoke tests with a larger number of users","It watches the live system","Monitoring should happen before any code is written","Monitoring replaces the need for testing"], correct:1, exp:"Monitoring validates the live, deployed state — necessarily the last step."}
     ]
   }
 ];
@@ -531,7 +531,7 @@ const BOSS_STAGES = [
 
 return {
   lead: "Your thirteenth assignment as a QA OPS recruit. Learn CI/CD pipelines, Docker, and deployment strategies — and actually run a pipeline against a real, live backend.",
-  brief: "by the end of this case file you'll understand CI/CD concepts, Docker fundamentals, deployment strategies, and be able to run and interpret a realistic release pipeline, including making the final production go/no-go call.",
+  brief: "by the end of this module you'll understand CI/CD concepts, Docker fundamentals, deployment strategies, and be able to run and interpret a realistic release pipeline, including making the final production go/no-go call.",
   outcomes: ["20 hands-on chapters, including a real pipeline lab against a live backend","A real, verified GitHub Actions workflow shipped alongside this module","A Final Boss production deployment decision across a full release pipeline"],
   chapters: CHAPTERS,
   final: { title: "NimbusCart — Release QA Production Deployment Decision", stages: BOSS_STAGES,

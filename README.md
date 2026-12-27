@@ -1,6 +1,6 @@
 # QA OPS Academy
 
-A free software testing course that runs in the browser: 28 modules, 423 lessons, 1,300 questions, and labs where you find, prove and report real defects. No account and no build step. Progress stays in your browser.
+A free software testing course that runs in the browser: 28 modules, 423 lessons, 1,300 questions, and labs where you find, prove and report real defects. No account and no build step. Progress stays in your browser, and the course opens without a network after your first visit.
 
 Live course: https://mo-badawi.github.io/qa-ops-academy/
 
@@ -47,6 +47,7 @@ Then go to http://localhost:8080.
 - The code exercises inside lessons check your answer against patterns. They do not compile Java. The mutation arena and the Playwright playground do run your code.
 - The Playwright playground supports the common part of the API. For all of it, use `kits/playwright`.
 - API OPS calls public practice APIs. If they cannot be reached, a built-in replica answers and says so.
+- The passport can save the whole course for offline use, and download your progress as a file. Two open tabs add their progress together.
 - The certificate is a record of your work here. It is not an accredited qualification.
 
 ## Work on it
@@ -66,6 +67,17 @@ npx playwright install chromium
 ```bash
 npm run e2e
 ```
+
+What the browser tests cover:
+
+| File | What it checks |
+|---|---|
+| `journey.spec.js` | A robot learner finishes all 423 lessons, every exercise and all 22 finals |
+| `resilience.spec.js` | Damaged or hostile saved data, two tabs, full storage, offline use, broken addresses |
+| `labs.spec.js`, `course.spec.js` | The labs, exams, review and passport |
+| `ui.spec.js`, `pages.spec.js` | Layout and accessibility of every page, on desktop and phone, light and dark, English and Arabic |
+
+On GitHub the same tests also run in Firefox and WebKit, and `npm run e2e:real` compares the built-in replica with the real practice APIs.
 
 | Path | What it holds |
 |---|---|

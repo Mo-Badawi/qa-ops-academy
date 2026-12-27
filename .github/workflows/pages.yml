@@ -11,7 +11,7 @@ jobs:
     environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir _site && cp -r index.html css js content icon.svg manifest.webmanifest sw.js _site/
+      - run: mkdir _site && cp -r index.html 404.html img css js content icon.svg manifest.webmanifest sw.js _site/
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
       - id: d

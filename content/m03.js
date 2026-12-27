@@ -1,10 +1,10 @@
-/* Case File 03. Content only: the engine lives in js/lesson.js and js/widgets.js. */
+/* m03. Content only: the engine lives in js/lesson.js and js/widgets.js. */
 QA.module("m03", function (h) {
 const CHAPTERS = [
   {
     id:"c1", num:1, title:"Introduction to Test Design", eyebrow:"Sector: Design Discipline",
     badge:"Blueprint Recruit",
-    story:"The Handler opens Case File 03. <b>\u201cYou've tested. Now you learn to design the testing itself — before a single click happens.\u201d</b>",
+    story:"The Handler opens the test design module. <b>\u201cYou've tested. Now you learn to design the testing itself — before a single click happens.\u201d</b>",
     objectives:["Define test design","Place test design between requirement analysis and execution","Recognize test design's deliverables"],
     explainHTML:`
       <p><strong>Test design</strong> is the deliberate process of turning requirements into scenarios, test cases, and test data — before execution begins. It's the blueprint phase, like an architect's drawings before construction starts.</p>
@@ -21,7 +21,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Test design happens...", opts:["After execution, to document what was found","Before execution, to plan what and how to test","Only after release","Only by developers"], correct:1, exp:"Test design is the planning phase that happens before execution."},
-      {q:"Why does test design catch gaps early?", opts:["It doesn't — only execution finds gaps","Writing a precise test case forces you to define exactly what 'correct' means, exposing missing requirements","It replaces the need for requirements","It's purely documentation with no analytical value"], correct:1, exp:"The discipline of writing precise test cases surfaces gaps in the requirements themselves."},
+      {q:"Why does test design catch gaps early?", opts:["It doesn't — only execution finds gaps","It forces you to say exactly what correct means","It lets you run the test before the feature has been specified or built","It's purely documentation with no analytical value"], correct:1, exp:"The discipline of writing precise test cases surfaces gaps in the requirements themselves."},
       {q:"Which is a test design activity, not execution?", opts:["Recording a Pass/Fail status","Comparing actual to expected result","Deciding what test data a test case will use","Clicking through the live application"], correct:2, exp:"Choosing test data is part of designing the test, before it's ever run."}
     ]
   },
@@ -75,7 +75,7 @@ const CHAPTERS = [
     quiz:[
       {q:"A functional requirement describes...", opts:["How fast the system responds","Specific system behavior — what it does","Only security rules","Server hardware"], correct:1, exp:"Functional requirements define specific behavior."},
       {q:"Which is a non-functional requirement?", opts:["Users can add a product to their wishlist","The checkout page must load within 2 seconds","Users can search by product name","Admins can edit product listings"], correct:1, exp:"Load time is a performance (quality) attribute, not a specific behavior."},
-      {q:"Why test non-functional requirements differently from functional ones?", opts:["You don't need to test them at all","They require different techniques, like load or accessibility testing, not simple click-throughs","They're always less important","They're identical to functional requirements"], correct:1, exp:"Verifying quality attributes requires specialized approaches beyond standard functional checks."}
+      {q:"Why test non-functional requirements differently from functional ones?", opts:["You don't need to test them at all","They need other techniques, such as load tests","They can only be measured in production, after the release is finished","They're identical to functional requirements"], correct:1, exp:"Verifying quality attributes requires specialized approaches beyond standard functional checks."}
     ]
   },
   {
@@ -93,7 +93,7 @@ const CHAPTERS = [
     quiz:[
       {q:"What comes right after identifying the user goal?", opts:["Writing the final test report","Identifying valid, invalid, and edge-case variations","Executing the test","Filing a bug report"], correct:1, exp:"After understanding the goal, testers map out the variations worth testing."},
       {q:"A test scenario that includes exact numbered steps is actually...", opts:["A perfectly written scenario","Too detailed — that's really a test case","Too vague to use","A non-functional requirement"], correct:1, exp:"Detailed numbered steps belong in a test case, not a high-level scenario."},
-      {q:"A strong scenario set includes...", opts:["Only the happy path","The happy path plus realistic ways the feature can go wrong","Only invalid inputs","Random unrelated ideas"], correct:1, exp:"Good coverage balances the ideal case with realistic failure modes."}
+      {q:"A strong scenario set includes...", opts:["One scenario for every field and button on the screen","The happy path plus realistic failures","Only invalid inputs","Random unrelated ideas"], correct:1, exp:"Good coverage balances the ideal case with realistic failure modes."}
     ]
   },
   {
@@ -112,8 +112,8 @@ const CHAPTERS = [
       answers:{BLANK1:"the cart contains one in-stock item", BLANK2:"an error message appears stating the requested quantity exceeds available stock"}},
     quiz:[
       {q:"A professional test case should be reproducible by...", opts:["Only the person who wrote it","A stranger with no prior context","Only senior QA engineers","Only developers"], correct:1, exp:"Reproducibility by anyone, with no missing context, is the goal."},
-      {q:"Which step is written with the right level of precision?", opts:["'Log in'","'Enter a valid email in the Email field and a valid password in the Password field, then click Login'","'Do the login thing'","'Try to sign in somehow'"], correct:1, exp:"Precise, specific steps remove ambiguity for whoever executes the test."},
-      {q:"Test cases are usually written from...", opts:["Random guesses","A test scenario, made specific and detailed","Bug reports only","Marketing copy"], correct:1, exp:"Test cases turn a scenario's high-level idea into precise, executable steps."}
+      {q:"Which step is written with the right level of precision?", opts:["'Sign in the way a normal user would, and make sure that everything works'","'Enter a valid email and password, then click Login'","'Do the login thing'","'Try to sign in somehow'"], correct:1, exp:"Precise, specific steps remove ambiguity for whoever executes the test."},
+      {q:"Test cases are usually written from...", opts:["The source code of the feature that is being tested","A test scenario, made specific","Bug reports only","Marketing copy"], correct:1, exp:"Test cases turn a scenario's high-level idea into precise, executable steps."}
     ]
   },
   {
@@ -137,7 +137,7 @@ const CHAPTERS = [
     quiz:[
       {q:"Postconditions describe...", opts:["What must be true before the test starts","The system state after the test finishes","The exact steps to follow","The bug's severity"], correct:1, exp:"Postconditions capture the resulting state once execution is done."},
       {q:"Why do postconditions matter for chained tests?", opts:["They don't matter at all","A later test case may depend on the state a previous one leaves behind","They replace the need for preconditions","They're only relevant for automation"], correct:1, exp:"Test Case B might silently assume state that Test Case A's postcondition should guarantee."},
-      {q:"Test Data, as a test case field, refers to...", opts:["The bug tracking tool used","The specific input values used during execution","The developer's name","The requirement ID"], correct:1, exp:"Test Data is the concrete input values plugged into the steps."}
+      {q:"Test Data, as a test case field, refers to...", opts:["The bug tracking tool used","The exact input values used in the run","The developer's name","The results that were recorded while the test was executed"], correct:1, exp:"Test Data is the concrete input values plugged into the steps."}
     ]
   },
   {
@@ -185,7 +185,7 @@ const CHAPTERS = [
         {label:"Quantity = 7", bucket:0}
       ]},
     quiz:[
-      {q:"Why include unusual real-world data like long strings or special characters?", opts:["It's not necessary — tidy data is enough","Real users are messy, and tidy sample data misses the bugs that messy input reveals","It slows down testing for no reason","It's only relevant for security testing"], correct:1, exp:"Realistic, messy data uncovers bugs that clean, ideal data never would."},
+      {q:"Why include unusual real-world data like long strings or special characters?", opts:["It's not necessary — tidy data is enough","Real input is messy and breaks things tidy data does not","Long and unusual values make the test run faster on most databases","It's only relevant for security testing"], correct:1, exp:"Realistic, messy data uncovers bugs that clean, ideal data never would."},
       {q:"A well-designed test data set for a single field usually includes...", opts:["Only one valid example","Only invalid examples","A mix of valid, invalid, and boundary examples","No data — just click through the UI"], correct:2, exp:"Covering all three categories gives much stronger coverage than any one alone."},
       {q:"'O'Brien' as a name field test value is useful because...", opts:["It's a common name with no special meaning","It contains an apostrophe, a realistic edge case some systems mishandle","It's the longest possible name","It's invalid input"], correct:1, exp:"Special characters in real names are a classic source of real-world bugs."}
     ]
@@ -208,7 +208,7 @@ const CHAPTERS = [
         {label:"Verify an expired discount code is rejected with a clear message", answer:"s2"}
       ]},
     quiz:[
-      {q:"Negative testing verifies that...", opts:["The system works with valid input","The system correctly rejects or handles invalid input/misuse","The UI looks good","The system is fast"], correct:1, exp:"Negative testing checks graceful handling of invalid input or misuse."},
+      {q:"Negative testing verifies that...", opts:["The system works with valid input","The system handles invalid input correctly","The system still works after a feature has been removed","The system is fast"], correct:1, exp:"Negative testing checks graceful handling of invalid input or misuse."},
       {q:"Why does a healthy suite need both positive and negative tests?", opts:["It doesn't — positive tests are sufficient","Testing only the happy path leaves a blind spot for real-world misuse","Negative tests are only for security specialists","Positive tests are unnecessary"], correct:1, exp:"Both types together give real confidence in how the system behaves under all conditions."},
       {q:"Which is a negative test case?", opts:["Verify checkout succeeds with a valid card","Verify checkout is rejected with an expired card, showing a clear error","Verify the homepage loads","Verify search returns matching results"], correct:1, exp:"This test confirms invalid input is correctly rejected — a negative test."}
     ]
@@ -280,7 +280,7 @@ const CHAPTERS = [
         {reqId:"REQ-03", reqLabel:"Quantity cannot exceed available stock", tcId:"TC-02", tcLabel:"Verify quantity is capped at available stock"}
       ]},
     quiz:[
-      {q:"An RTM's main purpose is to...", opts:["Replace test cases entirely","Prove and track which requirements have test coverage","Record bug severity","Schedule sprints"], correct:1, exp:"RTMs prove coverage and expose gaps."},
+      {q:"An RTM's main purpose is to...", opts:["Replace test cases entirely","Show which requirements have test coverage","Record bug severity","Show which tester will run each test case, and when"], correct:1, exp:"RTMs prove coverage and expose gaps."},
       {q:"A requirement with zero linked test cases in the RTM means...", opts:["It doesn't need testing","There's a coverage gap that should be flagged","It's automatically low priority","The RTM is broken"], correct:1, exp:"A missing link is a real coverage gap worth immediate attention."},
       {q:"When should an RTM be maintained?", opts:["Only once, after all testing is finished","Continuously throughout the project, as a live tracking tool","Only before the project starts","Never — it's optional paperwork"], correct:1, exp:"An RTM is most useful when kept current as work progresses, not built retroactively."}
     ]
@@ -306,7 +306,7 @@ const CHAPTERS = [
     quiz:[
       {q:"If the test environment itself appears broken, a tester should...", opts:["Keep executing and file individual bugs for every failure","Pause execution and report the environment issue directly","Ignore it and assume it will fix itself","Mark everything Pass to move on quickly"], correct:1, exp:"Pausing avoids generating dozens of misleading 'bugs' that are really one outage."},
       {q:"What's the correct order: verify preconditions, or execute steps first?", opts:["Execute steps first, then check preconditions","Verify preconditions first, then execute the steps","It never matters","Skip preconditions entirely to save time"], correct:1, exp:"Confirming the required starting state comes before running the steps."},
-      {q:"Why avoid improvising during step execution?", opts:["Improvising is always fine and encouraged","Deviating from documented steps makes results inconsistent and hard to trust","It's faster to improvise every time","Documented steps are usually wrong anyway"], correct:1, exp:"Following the exact documented steps keeps results reliable and reproducible."}
+      {q:"Why avoid improvising during step execution?", opts:["Improvising is always fine and encouraged","Results stop being comparable between runs","The test management tool rejects results with extra steps","Documented steps are usually wrong anyway"], correct:1, exp:"Following the exact documented steps keeps results reliable and reproducible."}
     ]
   },
   {
@@ -327,18 +327,18 @@ const CHAPTERS = [
         {front:"Not Executed", back:"Use when the test hasn't been attempted yet — never leave this status without a plan to revisit it."}
       ]},
     quiz:[
-      {q:"A well-recorded 'Fail' result should include...", opts:["Just the word 'Fail'","The build/version tested and exactly what was observed instead of the expected result","Nothing — the status alone is enough","Only the tester's name"], correct:1, exp:"Context like version and observed behavior make the result actionable for others."},
-      {q:"'Blocked' status means...", opts:["The test passed with conditions","A dependency prevented the test from being executed at all","The test failed silently","The tester forgot to run it"], correct:1, exp:"Blocked means execution literally couldn't proceed due to some external dependency."},
-      {q:"Why record the exact version/build tested?", opts:["It's not necessary","'It failed' means something different on different versions — precision avoids confusion later", "Only automation needs version info","Version numbers are only for developers"], correct:1, exp:"Version context avoids ambiguity about which build the result actually applies to."}
+      {q:"A well-recorded 'Fail' result should include...", opts:["The name of the developer who has to fix it and a suggested deadline","The build tested and exactly what was observed","Nothing — the status alone is enough","Only the tester's name"], correct:1, exp:"Context like version and observed behavior make the result actionable for others."},
+      {q:"'Blocked' status means...", opts:["The test passed with conditions","Something prevented the test from running","The test failed, and the bug is waiting for a developer","The tester forgot to run it"], correct:1, exp:"Blocked means execution literally couldn't proceed due to some external dependency."},
+      {q:"Why record the exact version/build tested?", opts:["The version number tells the developer how severe the failure is","A result only has meaning for the build it came from", "Only automation needs version info","Version numbers are only for developers"], correct:1, exp:"Version context avoids ambiguity about which build the result actually applies to."}
     ]
   },
   {
     id:"c15", num:15, title:"Mini QA Project", eyebrow:"Sector: Practice Run",
     badge:"Independent Operative",
     story:"The Handler: <b>\u201cBefore the final mission, prove you can run the whole process yourself, start to finish, on something small.\u201d</b>",
-    objectives:["Independently sequence the full test design process end-to-end","Connect every concept from this case file into one coherent workflow","Use this pipeline as a default checklist"],
+    objectives:["Independently sequence the full test design process end-to-end","Connect every concept from this module into one coherent workflow","Use this pipeline as a default checklist"],
     explainHTML:`
-      <p>The complete pipeline you've learned in this case file: <strong>Requirement Analysis \u2192 Test Scenario \u2192 Test Case \u2192 Test Data \u2192 Execution \u2192 Record Result \u2192 RTM Update</strong>.</p>`,
+      <p>The complete pipeline you've learned in this module: <strong>Requirement Analysis \u2192 Test Scenario \u2192 Test Case \u2192 Test Data \u2192 Execution \u2192 Record Result \u2192 RTM Update</strong>.</p>`,
     tip:"When in doubt about what to do next on a real project, this pipeline order is your default checklist.",
     mistake:"Skipping steps under time pressure — jumping straight from requirement to execution, skipping documented test cases entirely — exactly the shortcut that causes missed bugs later.",
     example:"A 'quick' untested change once shipped a broken wishlist button, because someone skipped writing even a single test case for it under a tight deadline.",
@@ -346,7 +346,7 @@ const CHAPTERS = [
       items:["Requirement Analysis","Test Scenario","Test Case","Test Data","Execution","Record Result","RTM Update"]},
     quiz:[
       {q:"What comes immediately after writing a Test Case in this pipeline?", opts:["RTM Update","Test Data","Requirement Analysis","Test Scenario"], correct:1, exp:"Test data is designed for the test case before execution happens."},
-      {q:"Why is skipping test cases under time pressure risky?", opts:["It isn't risky at all","It's exactly the kind of shortcut that lets real bugs slip through untested","It saves time with no downside","Test cases are optional busywork"], correct:1, exp:"Skipping documented tests removes the safety net that catches real issues."},
+      {q:"Why is skipping test cases under time pressure risky?", opts:["Skipped cases are counted as passed in most test management tools","Untested cases are where real bugs slip through","It saves time with no downside","Test cases are optional busywork"], correct:1, exp:"Skipping documented tests removes the safety net that catches real issues."},
       {q:"The full pipeline ends with...", opts:["Requirement Analysis","RTM Update","Test Scenario","Test Data"], correct:1, exp:"Updating the RTM closes the loop, confirming coverage after execution and recording."}
     ]
   }
@@ -411,7 +411,7 @@ const BOSS_STAGES = [
 
 return {
   lead: "Your third assignment as a QA OPS recruit. Learn to design testing itself — scenarios, test cases, test data, and traceability — like a working QA Engineer.",
-  brief: "by the end of this case file you'll be able to analyze requirements, write professional test scenarios and test cases, design effective test data, apply boundary value analysis and risk-based prioritization, build a Requirement Traceability Matrix, and execute and record results like a real QA Engineer.",
+  brief: "by the end of this module you'll be able to analyze requirements, write professional test scenarios and test cases, design effective test data, apply boundary value analysis and risk-based prioritization, build a Requirement Traceability Matrix, and execute and record results like a real QA Engineer.",
   outcomes: ["15 hands-on chapters, each with a unique interactive exercise","A full Mini QA Project practicing the entire pipeline solo","A realistic Final Boss mission testing NimbusCart's Shopping Cart end-to-end, including an RTM"],
   chapters: CHAPTERS,
   final: { title: "The NimbusCart Shopping Cart Assignment", stages: BOSS_STAGES,

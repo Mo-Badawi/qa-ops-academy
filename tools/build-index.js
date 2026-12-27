@@ -22,7 +22,7 @@ function build() {
       INDEX[id] = [];
       QA.packs.api.levels.forEach((lv, n) => {
         if (!QA.API_SPLIT[id].includes(lv.rank)) return; const lid = `${id}-${lv.id}`;
-        QA.onQuiz = (qs, base) => qs.forEach((q, i) => ask(`${lid}-q${base + i}`, q.en.q, q.en.opts, q.correct, "", [q.ar.q, q.ar.opts]));
+        QA.onQuiz = (qs, base) => qs.forEach((q, i) => ask(`${lid}-q${base + i}`, q.en.q, q.en.opts, q.correct, clean(q.en.why || "").replace(/&lt;/g, "<"), [q.ar.q, q.ar.opts, clean(q.ar.why || "").replace(/&lt;/g, "<")]));
         const host = {}; QA.packs.api.render(host, lv.id);
         (QA.API_QUIZ[lv.id] || []).forEach((q, i) => ask(`${lid}-k${i}`, q[0], q[1], q[2], q[3], q[4]));
         INDEX[id].push({ id: lid, key: lv.id, n, t: clean(lv.title.en), a: lv.title.ar, k: "api", s: clean(lv.sub.en).toLowerCase() });

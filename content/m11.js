@@ -1,10 +1,10 @@
-/* Case File 11. Content only: the engine lives in js/lesson.js and js/widgets.js. */
+/* m11. Content only: the engine lives in js/lesson.js and js/widgets.js. */
 QA.module("m11", function (h) {
 const CHAPTERS = [
   {
     id:"c1", num:1, title:"Introduction to Performance Testing", eyebrow:"Sector: Performance Foundations",
     badge:"Performance Recruit",
-    story:"The Handler opens Case File 11. <b>\u201cA feature that works correctly but takes 8 seconds to load is still broken, recruit. Welcome to performance testing.\u201d</b>",
+    story:"The Handler opens the performance module. <b>\u201cA feature that works correctly but takes 8 seconds to load is still broken, recruit. Welcome to performance testing.\u201d</b>",
     objectives:["Define performance testing","Understand what it verifies beyond functional correctness","Recognize performance as a real, measurable quality attribute"],
     explainHTML:`<p><strong>Performance testing</strong> verifies how a system behaves under expected and extreme conditions — how fast it responds, how much traffic it handles, and how it degrades under pressure. It's a distinct discipline from functional testing: a feature can be functionally perfect and still fail performance expectations.</p>`,
     tip:"Performance testing answers 'how fast/how much', while functional testing answers 'does it work correctly' — both are needed for a genuinely production-ready system.",
@@ -18,9 +18,9 @@ const CHAPTERS = [
         {label:"No — functional testing is actually irrelevant once performance is verified", correct:false, feedback:"Incorrect — both are necessary; neither replaces the other."}
       ]},
     quiz:[
-      {q:"Performance testing primarily verifies...", opts:["Only visual design","How fast and how much a system can handle, and how it behaves under pressure","Only functional correctness","Only security"], correct:1, exp:"Performance testing is about speed, scale, and degradation under load."},
-      {q:"Can a feature be functionally perfect but still fail performance expectations?", opts:["No, that's impossible","Yes — the two are distinct quality attributes","Only for mobile apps","Only for databases"], correct:1, exp:"Functional correctness and performance are independent concerns."},
-      {q:"A checkout that correctly processes every order but takes 6 seconds under real traffic is...", opts:["Perfectly production-ready","A genuine performance defect, even though functionally correct","Impossible to happen","Only a cosmetic issue"], correct:1, exp:"Slow-but-correct is still a real, reportable performance problem."}
+      {q:"Performance testing primarily verifies...", opts:["Only visual design","How the system behaves under load","Only functional correctness","Whether each feature returns the right result for one user"], correct:1, exp:"Performance testing is about speed, scale, and degradation under load."},
+      {q:"Can a feature be functionally perfect but still fail performance expectations?", opts:["No, that's impossible","Yes, they are separate qualities","Only for mobile apps","Yes, but only if the tests were written before the feature"], correct:1, exp:"Functional correctness and performance are independent concerns."},
+      {q:"A checkout that correctly processes every order but takes 6 seconds under real traffic is...", opts:["Perfectly production-ready","A performance defect","A functional defect in the payment service","Only a cosmetic issue"], correct:1, exp:"Slow-but-correct is still a real, reportable performance problem."}
     ]
   },
   {
@@ -41,8 +41,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Slow response times most directly risk...", opts:["Nothing measurable","User abandonment and lost sales","Only developer inconvenience","Only server costs"], correct:1, exp:"Users leave slow experiences, directly costing the business."},
-      {q:"Why frame performance testing investment in business terms for leadership?", opts:["It doesn't matter how it's framed","Business impact (lost sales, abandonment) resonates more than technical metrics alone","Leadership never cares about performance","Technical framing is always more persuasive"], correct:1, exp:"Connecting to real business outcomes is the most effective advocacy."},
-      {q:"Why is peak traffic (like a sale event) a particularly high-risk time for performance issues?", opts:["Peak traffic never causes issues","It's exactly when both traffic and revenue stakes are highest simultaneously","Performance never varies with traffic","Sales events have no real traffic increase"], correct:1, exp:"High-stakes moments amplify the real cost of performance failures."}
+      {q:"Why frame performance testing investment in business terms for leadership?", opts:["Technical numbers are confidential and should not leave the team","Lost sales mean more to them than milliseconds","Leadership never cares about performance","Technical framing is always more persuasive"], correct:1, exp:"Connecting to real business outcomes is the most effective advocacy."},
+      {q:"Why is peak traffic (like a sale event) a particularly high-risk time for performance issues?", opts:["Servers switch to a slower mode when many orders come in together","Traffic and lost revenue are both at their highest","Performance never varies with traffic","Sales events have no real traffic increase"], correct:1, exp:"High-stakes moments amplify the real cost of performance failures."}
     ]
   },
   {
@@ -53,7 +53,7 @@ const CHAPTERS = [
     explainHTML:`<p><strong>Load</strong> testing verifies normal expected traffic. <strong>Stress</strong> testing pushes beyond normal to find the breaking point. <strong>Spike</strong> testing verifies sudden, extreme traffic bursts. <strong>Endurance</strong> (soak) testing verifies sustained load over a long period, catching issues like memory leaks. <strong>Volume</strong> testing verifies large data volumes. <strong>Capacity</strong> testing finds the maximum sustainable load. <strong>Scalability</strong> testing verifies the system scales well as resources are added.</p>`,
     tip:"Match the test type to the actual question you're trying to answer — 'will we survive normal traffic' (load) is a very different question from 'where do we actually break' (stress).",
     mistake:"Running only load tests and never stress or spike tests, leaving the team with no idea where the system's real breaking point actually is.",
-    example:"NimbusCart's Final Boss mission (Case File 11) will require load, stress, spike, and endurance testing — each answering a genuinely different question about production readiness.",
+    example:"NimbusCart's Final Boss mission (the performance module) will require load, stress, spike, and endurance testing — each answering a genuinely different question about production readiness.",
     activity:{ type:"matching", instructions:"Click a test type, then click the question it answers.",
       pairs:[
         {term:"Load Testing", def:"Can the system handle normal, expected traffic?"},
@@ -62,9 +62,9 @@ const CHAPTERS = [
         {term:"Endurance Testing", def:"Does the system stay stable under sustained load over a long period?"}
       ]},
     quiz:[
-      {q:"Stress testing's purpose is to...", opts:["Verify only normal traffic","Push beyond normal load to find the actual breaking point","Test only visual design","Replace load testing entirely"], correct:1, exp:"Stress testing deliberately seeks the failure point."},
-      {q:"Endurance (soak) testing is especially good at catching...", opts:["Typos","Issues like memory leaks that only surface over sustained, long-running load","Only UI bugs","Database schema errors"], correct:1, exp:"Long-duration testing surfaces slow-building issues load testing alone misses."},
-      {q:"Why run more than just load testing?", opts:["Load testing alone answers every performance question","Different test types answer genuinely different questions, like where the system breaks or how it handles bursts","Load testing is the only real performance test type","Stress and spike testing are the same thing"], correct:1, exp:"Comprehensive performance testing needs multiple, distinct test types."}
+      {q:"Stress testing's purpose is to...", opts:["Verify only normal traffic","Find the point where the system breaks","Confirm that the system copes with an ordinary working day","Replace load testing entirely"], correct:1, exp:"Stress testing deliberately seeks the failure point."},
+      {q:"Endurance (soak) testing is especially good at catching...", opts:["Failures caused by a sudden burst of new users","Memory leaks that grow slowly","Only UI bugs","Database schema errors"], correct:1, exp:"Long-duration testing surfaces slow-building issues load testing alone misses."},
+      {q:"Why run more than just load testing?", opts:["Load testing alone answers every performance question","Each type answers a different question","Load testing is the only real performance test type","Each type has to be run by a different team to be reliable"], correct:1, exp:"Comprehensive performance testing needs multiple, distinct test types."}
     ]
   },
   {
@@ -85,8 +85,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Why report p95 alongside the average response time?", opts:["It's unnecessary — average alone is sufficient","A fast average can hide a meaningful percentage of much slower real requests","p95 always equals the average","Percentiles are only used in academic research"], correct:1, exp:"Percentiles reveal the real experience of the slower tail of users."},
-      {q:"Throughput measures...", opts:["A single request's speed","How many requests the system handles per unit time","Only error rate","Only CPU usage"], correct:1, exp:"Throughput is about volume handled, not individual request speed."},
-      {q:"An average response time of 200ms with a p95 of 2 seconds means...", opts:["Everything is uniformly fast","A meaningful share of real users experience a much slower 2-second response","There's a measurement error","p95 is irrelevant here"], correct:1, exp:"The gap between average and p95 reveals a real, painful tail of slow requests."}
+      {q:"Throughput measures...", opts:["A single request's speed","Requests handled per unit of time","Only error rate","The time between a request and the first byte of the reply"], correct:1, exp:"Throughput is about volume handled, not individual request speed."},
+      {q:"An average response time of 200ms with a p95 of 2 seconds means...", opts:["Everything is uniformly fast","One request in twenty takes 2 seconds or more","There's a measurement error","The server was fast at first and became slower during the test"], correct:1, exp:"The gap between average and p95 reveals a real, painful tail of slow requests."}
     ]
   },
   {
@@ -97,7 +97,7 @@ const CHAPTERS = [
     explainHTML:`<p>A <strong>bottleneck</strong> is whatever resource is limiting overall system performance — CPU, memory, database query performance, network bandwidth, or a slow downstream dependency. Investigation means checking each resource systematically, not guessing.</p>`,
     tip:"Monitor CPU, memory, and database query time simultaneously during a load test — the bottleneck is often not where you'd initially assume.",
     mistake:"Assuming the application code itself is always the bottleneck, when it's often actually a slow, unindexed database query or an external dependency.",
-    example:"A slow NimbusCart product search might be limited by an unindexed database query, not by the API server's own code — exactly the kind of thing Case File 08's SQL skills help diagnose.",
+    example:"A slow NimbusCart product search might be limited by an unindexed database query, not by the API server's own code — exactly the kind of thing the SQL module's skills help diagnose.",
     activity:{ type:"matching", instructions:"Click a bottleneck source, then click a realistic symptom.",
       pairs:[
         {term:"CPU-bound bottleneck", def:"High CPU usage correlates directly with response time degradation"},
@@ -106,7 +106,7 @@ const CHAPTERS = [
         {term:"Network bottleneck", def:"Requests queue up waiting for available bandwidth"}
       ]},
     quiz:[
-      {q:"A bottleneck is best described as...", opts:["Any random slow component","The specific resource actually limiting overall system performance","Always the application code","Something that never changes"], correct:1, exp:"The bottleneck is whichever resource is the true limiting factor."},
+      {q:"A bottleneck is best described as...", opts:["The oldest part of the code that nobody wants to change","The resource that limits the whole system","Always the application code","Something that never changes"], correct:1, exp:"The bottleneck is whichever resource is the true limiting factor."},
       {q:"Why check multiple resources (CPU, memory, database) during investigation, not just guess?", opts:["Guessing is always correct","The real bottleneck is often not where you'd initially assume","Only CPU ever matters","It's unnecessary to check anything"], correct:1, exp:"Systematic investigation avoids wasting time on the wrong assumption."},
       {q:"A slow, unindexed database query under load is an example of a...", opts:["Network bottleneck","Database bottleneck","CPU bottleneck","Memory bottleneck"], correct:1, exp:"Query performance issues are a classic database-layer bottleneck."}
     ]
@@ -128,9 +128,9 @@ const CHAPTERS = [
         {label:"Nothing — caching is irrelevant to performance testing", correct:false, feedback:"Incorrect — caching directly and significantly affects measured performance."}
       ]},
     quiz:[
-      {q:"Caching's core benefit is...", opts:["Making every request slower","Serving a previously computed result instantly, without redoing the full work","Increasing database load","Removing the need for testing"], correct:1, exp:"Caching avoids redundant, repeated computation."},
-      {q:"A CDN primarily helps by...", opts:["Slowing down static content delivery","Caching static content geographically close to users, reducing network latency","Replacing the need for a database","Only working for videos"], correct:1, exp:"CDNs reduce the physical distance data has to travel."},
-      {q:"Why note cache state (cold vs warm) when reporting performance numbers?", opts:["It's irrelevant","The two states can produce dramatically different, both-valid numbers that shouldn't be conflated","Cache state never affects performance","Only warm cache numbers are ever real"], correct:1, exp:"Conflating cold and warm cache results is misleading."}
+      {q:"Caching's core benefit is...", opts:["Making every request slower","Reusing a result that is already computed","Compressing each response before it is sent to the user","Removing the need for testing"], correct:1, exp:"Caching avoids redundant, repeated computation."},
+      {q:"A CDN primarily helps by...", opts:["Slowing down static content delivery","Serving files from a place near the user","Replacing the need for a database","Moving the database to the country with the most users"], correct:1, exp:"CDNs reduce the physical distance data has to travel."},
+      {q:"Why note cache state (cold vs warm) when reporting performance numbers?", opts:["A warm cache hides errors, so those numbers have to be deleted","The two states give very different numbers","Cache state never affects performance","Only warm cache numbers are ever real"], correct:1, exp:"Conflating cold and warm cache results is misleading."}
     ]
   },
   {
@@ -151,7 +151,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"A good performance test strategy defines pass/fail criteria...", opts:["After seeing the results, to match them","Before running the test","Never — criteria aren't necessary","Only if the test fails"], correct:1, exp:"Predefined criteria keep the strategy objective."},
-      {q:"Realistic workload modeling means...", opts:["Assuming every user only does one thing","Reflecting what real users actually do, and in what realistic proportion","Ignoring real usage patterns entirely","Testing only the login page"], correct:1, exp:"Accurate traffic modeling produces meaningful, representative results."},
+      {q:"Realistic workload modeling means...", opts:["Assuming every user only does one thing","Copying what real users do, in proportion","Ignoring real usage patterns entirely","Sending the same number of requests to each endpoint you have"], correct:1, exp:"Accurate traffic modeling produces meaningful, representative results."},
       {q:"Why is a clear objective important before testing?", opts:["It's not important","Without one, results are hard to interpret meaningfully","Objectives slow down testing for no reason","Only developers need objectives"], correct:1, exp:"A clear goal gives the resulting numbers real meaning."}
     ]
   },
@@ -172,8 +172,8 @@ const CHAPTERS = [
         {term:"Listener", def:"Collects and displays test results"}
       ]},
     quiz:[
-      {q:"JMeter is best described as...", opts:["A code-only, GUI-less tool","A free, GUI-based performance testing tool built around visual Test Plans","A database testing tool only","A mobile-only testing tool"], correct:1, exp:"JMeter's defining feature is its visual Test Plan builder."},
-      {q:"Why avoid running large-scale load tests through JMeter's GUI mode?", opts:["The GUI has no real downside","The GUI itself consumes resources that can skew the very results being measured","GUI mode is required for accurate results","JMeter has no non-GUI mode"], correct:1, exp:"Headless/command-line mode is the standard for real large-scale runs."},
+      {q:"JMeter is best described as...", opts:["A paid service that runs load tests from several countries","A free tool built around visual test plans","A database testing tool only","A mobile-only testing tool"], correct:1, exp:"JMeter's defining feature is its visual Test Plan builder."},
+      {q:"Why avoid running large-scale load tests through JMeter's GUI mode?", opts:["The GUI has no real downside","The GUI uses resources and skews the results","GUI mode is required for accurate results","The GUI sends its requests one after another instead of in parallel"], correct:1, exp:"Headless/command-line mode is the standard for real large-scale runs."},
       {q:"A JMeter Sampler defines...", opts:["The number of virtual users","An actual request to send, like an HTTP request","How results are displayed","A wait time between requests"], correct:1, exp:"Samplers are the actual actions/requests being tested."}
     ]
   },
@@ -195,8 +195,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Ramp-Up Period controls...", opts:["How many users are simulated","How many seconds arrival of all virtual users is spread across","The wait time between individual requests","The response code to check"], correct:1, exp:"Ramp-up avoids an unrealistic all-at-once user arrival."},
-      {q:"Why avoid a ramp-up of 0-1 seconds for many users?", opts:["It's the most realistic option","It creates an unrealistic instant burst instead of a realistic gradual arrival","Ramp-up doesn't matter at all","Short ramp-up is always required"], correct:1, exp:"Real users don't all arrive in the same instant."},
-      {q:"Loop Count controls...", opts:["The number of virtual users","How many times each virtual user repeats their configured actions","The ramp-up duration","The assertion type"], correct:1, exp:"Loop Count repeats the user's action sequence that many times."}
+      {q:"Why avoid a ramp-up of 0-1 seconds for many users?", opts:["It's the most realistic option","All the users arrive at the same moment","JMeter needs several seconds to create the report for each user","Short ramp-up is always required"], correct:1, exp:"Real users don't all arrive in the same instant."},
+      {q:"Loop Count controls...", opts:["The number of virtual users","How often each user repeats the actions","The ramp-up duration","How many seconds each user waits between two actions"], correct:1, exp:"Loop Count repeats the user's action sequence that many times."}
     ]
   },
   {
@@ -216,9 +216,9 @@ const CHAPTERS = [
         {key:"assertcode", label:"Response Assertion: Status Code", type:"number", placeholder:"e.g. 200", check:(v)=> v===200, hint:"A successful login should return 200."}
       ]},
     quiz:[
-      {q:"Without any assertions, a JMeter test only measures...", opts:["Correctness only","Speed only, without verifying the response was actually correct","Nothing at all","Only error rate"], correct:1, exp:"Assertions are what add correctness verification on top of raw timing."},
-      {q:"A fast response that's actually a 500 error, with no assertion checking status code, would appear as...", opts:["An obvious failure","A false positive — it looks like a successful, fast result", "Impossible to happen","Automatically flagged regardless"], correct:1, exp:"Without assertions, JMeter can't distinguish a fast success from a fast failure."},
-      {q:"An HTTP Request Sampler defines...", opts:["The number of virtual users","The actual request to send — method, path, and body","The response assertion only","The ramp-up period"], correct:1, exp:"Samplers configure what request is actually made."}
+      {q:"Without any assertions, a JMeter test only measures...", opts:["Correctness only","Speed, not correctness","The number of users, but not how long they waited","Only error rate"], correct:1, exp:"Assertions are what add correctness verification on top of raw timing."},
+      {q:"A fast response that's actually a 500 error, with no assertion checking status code, would appear as...", opts:["A timeout that is left out of the final report","A successful, fast result", "Impossible to happen","Automatically flagged regardless"], correct:1, exp:"Without assertions, JMeter can't distinguish a fast success from a fast failure."},
+      {q:"An HTTP Request Sampler defines...", opts:["The number of virtual users","The method, path and body of a request","The response assertion only","The number of users and how quickly they are started"], correct:1, exp:"Samplers configure what request is actually made."}
     ]
   },
   {
@@ -238,9 +238,9 @@ const CHAPTERS = [
         {key:"controller", label:"Controller", type:"select", options:["Simple Controller","Loop Controller","If Controller"], check:(v)=> v==="If Controller", hint:"An If Controller lets checkout only run conditionally, based on login's result."}
       ]},
     quiz:[
-      {q:"A Timer's purpose in a JMeter test is to...", opts:["Speed up the test artificially","Add realistic pauses between requests, modeling real user think-time","Replace the need for a Thread Group","Count the number of errors"], correct:1, exp:"Timers simulate the natural pacing of real user behavior."},
-      {q:"Why prefer a Uniform Random Timer over a fixed Constant Timer?", opts:["They're identical","Real human think-time naturally varies, which a random range models better","Constant timers are always more realistic","Random timers are faster to configure"], correct:1, exp:"Varying delay better reflects genuine human behavior."},
-      {q:"An If Controller is useful for...", opts:["Setting the number of virtual users","Adding conditional logic, like only running checkout if login succeeded","Displaying results","Adding a fixed delay"], correct:1, exp:"Controllers add branching logic to a test plan's flow."}
+      {q:"A Timer's purpose in a JMeter test is to...", opts:["Speed up the test artificially","Copy the pauses of real users","Replace the need for a Thread Group","Stop the test when it has run for too long"], correct:1, exp:"Timers simulate the natural pacing of real user behavior."},
+      {q:"Why prefer a Uniform Random Timer over a fixed Constant Timer?", opts:["A random timer lets JMeter create more users on the same machine","Real people do not pause for a fixed time","Constant timers are always more realistic","Random timers are faster to configure"], correct:1, exp:"Varying delay better reflects genuine human behavior."},
+      {q:"An If Controller is useful for...", opts:["Setting the number of virtual users","Running a step only if another succeeded","Repeating a step until the response time is acceptable","Adding a fixed delay"], correct:1, exp:"Controllers add branching logic to a test plan's flow."}
     ]
   },
   {
@@ -262,7 +262,7 @@ const CHAPTERS = [
     quiz:[
       {q:"View Results Tree is best used for...", opts:["Large-scale load test runs","Small-scale debugging, due to its resource overhead","Replacing the Summary Report entirely","Configuring Thread Groups"], correct:1, exp:"Its detail comes at a resource cost too heavy for large runs."},
       {q:"Why disable heavy listeners before a real large-scale load test?", opts:["It doesn't matter","The listener itself can become a bottleneck, skewing the very results being measured","Listeners are required to be disabled by JMeter","Disabling listeners prevents any results from being collected"], correct:1, exp:"Resource-heavy listeners can distort load test accuracy."},
-      {q:"A Summary Report's Error % metric shows...", opts:["Response time only","The percentage of requests that failed during the test","The number of virtual users","The ramp-up period"], correct:1, exp:"Error % is a direct correctness/reliability signal from the test run."}
+      {q:"A Summary Report's Error % metric shows...", opts:["The share of requests that were slower than average","The share of requests that failed","The number of virtual users","The ramp-up period"], correct:1, exp:"Error % is a direct correctness/reliability signal from the test run."}
     ]
   },
   {
@@ -284,7 +284,7 @@ const CHAPTERS = [
     quiz:[
       {q:"Parameterization is used to...", opts:["Hardcode identical data for every virtual user","Feed different, varied data to each virtual user for a more realistic test","Remove the need for assertions","Slow down the test intentionally"], correct:1, exp:"Parameterization avoids unrealistic, identical-data test runs."},
       {q:"Correlation is necessary because...", opts:["All values stay the same across every test run","Dynamic values like tokens change between runs, so hardcoding them breaks replay","Correlation is only relevant to GET requests","JMeter doesn't support dynamic values at all"], correct:1, exp:"Without correlation, dynamic values captured once quickly go stale."},
-      {q:"A test failing with 401 Unauthorized on replay, after working during recording, most likely indicates...", opts:["A random unrelated bug","A hardcoded, now-expired token that needed correlation instead", "Too many virtual users","A missing Thread Group"], correct:1, exp:"This is the classic symptom of missing correlation on a dynamic auth token."}
+      {q:"A test failing with 401 Unauthorized on replay, after working during recording, most likely indicates...", opts:["The server blocks any request that was recorded earlier","An expired token was hardcoded", "Too many virtual users","A missing Thread Group"], correct:1, exp:"This is the classic symptom of missing correlation on a dynamic auth token."}
     ]
   },
   {
@@ -304,7 +304,7 @@ const CHAPTERS = [
       thresholds:{ p95:500, errorRatePct:0 }
     },
     quiz:[
-      {q:"This lab's load test sends...", opts:["Simulated, fabricated numbers","Genuine concurrent fetch() requests to the real, running backend","Requests to a mock JSON file","Nothing — it's purely illustrative"], correct:1, exp:"This lab measures real, live server behavior."},
+      {q:"You press Run in the load lab and the numbers differ each time. Why?", opts:["They are picked at random from a prepared list","They are measured on your machine","The server returns a different set of products each time","The first run uses fewer users than the ones that follow it"], correct:1, exp:"These are real timings, so they vary. Repeat a run and compare the shape before you draw a conclusion."},
       {q:"Why run a load test more than once before drawing conclusions?", opts:["It's unnecessary — one run is always definitive","Natural variance means a single run might not represent typical behavior","Repeated runs always produce identical results","Running twice is required by JMeter specifically"], correct:1, exp:"Multiple runs account for natural performance variance."},
       {q:"A 0% error rate threshold in this lab means...", opts:["Some errors are always expected","Every single request during the test should complete successfully","Error rate is irrelevant to this test","100% of requests should fail"], correct:1, exp:"A 0% threshold requires full, real reliability under the tested load."}
     ]
@@ -326,9 +326,9 @@ const CHAPTERS = [
       thresholds:null
     },
     quiz:[
-      {q:"Comparing response times at 10 vs 20 virtual users helps reveal...", opts:["Nothing useful","Whether the system holds steady or starts to degrade as concurrency increases","Only the ramp-up period","Only the HTTP method used"], correct:1, exp:"Comparing across load levels is exactly how degradation patterns are found."},
-      {q:"Why does this chapter's lab have no strict pass/fail threshold?", opts:["Thresholds are never useful","This exercise focuses on interpretation and observation rather than a binary pass/fail check","It's a mistake in the module","Load labs never have thresholds"], correct:1, exp:"Some exercises are about analysis skill, not just hitting a number."},
-      {q:"A system staying fast at low load but degrading sharply at higher load has revealed...", opts:["Nothing meaningful","Something real and useful about its actual capacity limits","A testing tool malfunction","That load testing is unnecessary"], correct:1, exp:"This is exactly the kind of real, actionable finding load testing produces."}
+      {q:"Comparing response times at 10 vs 20 virtual users helps reveal...", opts:["Whether both runs return the same list of products","Whether it slows down as load grows","Only the ramp-up period","Only the HTTP method used"], correct:1, exp:"Comparing across load levels is exactly how degradation patterns are found."},
+      {q:"You have no agreed limit for response time yet. What can a load test still give you?", opts:["Proof that the system is fast enough for real users","A baseline to compare with later","The exact number of users who will visit on a busy day","Nothing, because a test without a limit has no use at all"], correct:1, exp:"Record the numbers first. A baseline helps you agree on a limit and notice when things get worse."},
+      {q:"A system staying fast at low load but degrading sharply at higher load has revealed...", opts:["A fault in the tool, which cannot create enough users","A limit of its capacity","A testing tool malfunction","That load testing is unnecessary"], correct:1, exp:"This is exactly the kind of real, actionable finding load testing produces."}
     ]
   },
   {
@@ -349,8 +349,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"k6 tests are written as...", opts:["A visual drag-and-drop tree","Real JavaScript code","XML configuration only","A spreadsheet"], correct:1, exp:"k6's defining feature is code-first, JavaScript-based test authoring."},
-      {q:"Why is k6's code-based approach a genuine advantage for some teams?", opts:["It isn't an advantage at all","Scripts are version-controlled and integrate naturally into CI and code review","Code-based tools are always strictly better","JMeter can't be version-controlled at all"], correct:1, exp:"Code-first tooling fits naturally into a code-centric development workflow."},
-      {q:"k6's check() function is used to...", opts:["Configure virtual users","Verify a response meets expectations, k6's assertion mechanism","Generate an HTML report","Set the test duration"], correct:1, exp:"check() is how k6 tests verify correctness, not just measure speed."}
+      {q:"Why is k6's code-based approach a genuine advantage for some teams?", opts:["Scripts need fewer users to reach the same load on a server","Scripts can be reviewed and versioned","Code-based tools are always strictly better","JMeter can't be version-controlled at all"], correct:1, exp:"Code-first tooling fits naturally into a code-centric development workflow."},
+      {q:"k6's check() function is used to...", opts:["Configure virtual users","Verify that a response is correct","Generate an HTML report","Stop the script when the server becomes too slow"], correct:1, exp:"check() is how k6 tests verify correctness, not just measure speed."}
     ]
   },
   {
@@ -375,7 +375,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"In a k6 script, the default exported function...", opts:["Configures virtual users only","Contains the actual test logic each virtual user runs","Only runs once total, regardless of virtual users","Generates the HTML report"], correct:1, exp:"The default function is what each VU actually executes, repeatedly."},
-      {q:"Why include sleep() in a k6 script?", opts:["It's unnecessary","Without it, virtual users hammer the server unrealistically fast, back-to-back","sleep() replaces the need for check()","sleep() configures virtual users"], correct:1, exp:"Pacing makes the simulated traffic more realistic."},
+      {q:"Why include sleep() in a k6 script?", opts:["The server needs a moment to clear the results of the last request","Real users pause between their actions","sleep() replaces the need for check()","sleep() configures virtual users"], correct:1, exp:"Pacing makes the simulated traffic more realistic."},
       {q:"Forgetting check() in a k6 script means...", opts:["The script won't run at all","The script measures speed without verifying the responses were actually correct","Nothing changes","check() is required for the script to even parse"], correct:1, exp:"Without checks, correctness goes unverified — only timing is measured."}
     ]
   },
@@ -397,9 +397,9 @@ const CHAPTERS = [
         {regex:/check\s*\([\s\S]*?status\s*<\s*500/, label:"Checks status < 500 (never a server crash), not a strict 200 equality"}
       ]},
     quiz:[
-      {q:"A correct stress test pass condition should verify...", opts:["Every single request returns exactly 200","The server never crashes (5xx), even while gracefully throttling (429) under pressure","Nothing — stress tests don't need checks","Only that the test finishes running"], correct:1, exp:"Graceful degradation, not universal success, is the correct bar for a stress test."},
+      {q:"A correct stress test pass condition should verify...", opts:["Every single request returns exactly 200","The server never returns a 5xx error","Nothing — stress tests don't need checks","The response time stays the same from the first user to the last"], correct:1, exp:"Graceful degradation, not universal success, is the correct bar for a stress test."},
       {q:"A clean 429 Too Many Requests during a deliberate stress test represents...", opts:["A critical bug that must be fixed immediately","The rate limiter working exactly as designed under intentional pressure","A server crash","An impossible response"], correct:1, exp:"429 under deliberate stress is expected, graceful behavior."},
-      {q:"stages: [...] in k6 options configures...", opts:["A single fixed number of virtual users","A ramping pattern of virtual users changing over multiple time periods","Only the test's duration","Response assertions"], correct:1, exp:"Stages let load ramp up, hold, and ramp down over the test's timeline."}
+      {q:"stages: [...] in k6 options configures...", opts:["A single fixed number of virtual users","A number of users that changes over time","Only the test's duration","A list of pages that every user visits one after another"], correct:1, exp:"Stages let load ramp up, hold, and ramp down over the test's timeline."}
     ]
   },
   {
@@ -419,20 +419,20 @@ const CHAPTERS = [
         {label:"Neither tool matters — the choice is arbitrary", correct:false, feedback:"Incorrect — the choice genuinely does matter and should be grounded in real team context."}
       ]},
     quiz:[
-      {q:"JMeter's relative strength includes...", opts:["Being code-only","GUI-based configuration and broad protocol support","No plugin ecosystem","Being unusable in CI/CD"], correct:1, exp:"JMeter's visual approach and protocol breadth are real strengths."},
-      {q:"k6's relative strength includes...", opts:["No CI/CD compatibility","A lightweight, code-first approach that fits naturally into CI/CD and version control","GUI-only configuration","No scripting capability"], correct:1, exp:"k6's code-first nature is its core CI/CD-friendly advantage."},
-      {q:"Is there a universally 'correct' tool between JMeter and k6?", opts:["Yes, k6 is always better","Yes, JMeter is always better","No — the right choice depends on team skills, workflow, and protocol needs","No, neither tool is ever appropriate"], correct:2, exp:"This is a genuine, context-dependent tradeoff, not a fixed answer."}
+      {q:"JMeter's relative strength includes...", opts:["Scripts in JavaScript that are easy to review in Git","A GUI and support for many protocols","No plugin ecosystem","Being unusable in CI/CD"], correct:1, exp:"JMeter's visual approach and protocol breadth are real strengths."},
+      {q:"k6's relative strength includes...", opts:["A visual editor in which testers can record a browser session","A code-first style that suits CI/CD","GUI-only configuration","No scripting capability"], correct:1, exp:"k6's code-first nature is its core CI/CD-friendly advantage."},
+      {q:"Is there a universally 'correct' tool between JMeter and k6?", opts:["No, a team has to run both tools and use the average of the results","Yes, JMeter is always better","No, it depends on the team and the job","No, neither tool is ever appropriate"], correct:2, exp:"This is a genuine, context-dependent tradeoff, not a fixed answer."}
     ]
   },
   {
     id:"c20", num:20, title:"Mini Company Simulation — Design a Test Strategy", eyebrow:"Sector: Strategy",
     badge:"Strategy Practitioner",
     story:"The Handler: <b>\u201cOne more practice run before your final assessment. Put the whole pipeline together.\u201d</b>",
-    objectives:["Sequence a complete performance testing workflow","Connect every concept from this case file into one coherent process","Prepare for the Final Boss production-readiness assessment"],
+    objectives:["Sequence a complete performance testing workflow","Connect every concept from this module into one coherent process","Prepare for the Final Boss production-readiness assessment"],
     explainHTML:`<p>The complete workflow: <strong>Define objectives \u2192 Model realistic workload \u2192 Set pass/fail criteria \u2192 Build the test (JMeter or k6) \u2192 Execute \u2192 Analyze results \u2192 Identify bottlenecks \u2192 Report findings \u2192 Recommend improvements</strong>.</p>`,
     tip:"When a real performance investigation feels overwhelming, this sequence is your anchor — it tells you what should be happening right now, and what comes next.",
     mistake:"Jumping straight to running a tool (JMeter or k6) without first defining objectives and pass/fail criteria — this produces numbers nobody can properly interpret.",
-    example:"NimbusCart's own Case File 11 development followed exactly this sequence — objectives first, then real tests, then analysis, then a documented, verified fix.",
+    example:"NimbusCart's own development followed exactly this sequence — objectives first, then real tests, then analysis, then a documented, verified fix.",
     activity:{ type:"order", instructions:"Arrange the complete performance testing workflow in the correct order.",
       items:["Define clear objectives","Model realistic workload and traffic patterns","Set measurable pass/fail criteria","Build the test in JMeter or k6","Execute the test","Analyze results and identify bottlenecks","Report findings and recommend improvements"]},
     quiz:[
@@ -512,7 +512,7 @@ const BOSS_STAGES = [
 
 return {
   lead: "Your eleventh assignment as a QA OPS recruit. Learn JMeter, k6, and load testing — using a real lab that sends genuine traffic to a real running server.",
-  brief: "by the end of this case file you'll understand performance testing types and metrics, be able to configure a JMeter test plan conceptually, write real k6 scripts, and run genuine load tests to find real bottlenecks.",
+  brief: "by the end of this module you'll understand performance testing types and metrics, be able to configure a JMeter test plan conceptually, write real k6 scripts, and run genuine load tests to find real bottlenecks.",
   outcomes: ["20 hands-on chapters, including a real load-testing lab against a live server","An honest JMeter Test Plan Builder and real k6 script-writing exercises","A Final Boss production-readiness assessment across load, stress, and reporting"],
   chapters: CHAPTERS,
   final: { title: "NimbusCart — Performance QA Production Readiness Assessment", stages: BOSS_STAGES,

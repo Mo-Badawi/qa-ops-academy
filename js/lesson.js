@@ -79,7 +79,7 @@
     };
     const check = async (rows) => {
       const sec = document.createElement("section"); sec.className = "l-check"; if (M.pack === "api") { body.after(sec); } else body.appendChild(sec);
-      const was = S.done[lid] ? `<p class="fb yes">${T("You finished this on", "خلصت هالدرس بتاريخ")} ${S.done[lid]}.</p>` : "";
+      const was = S.done[lid] ? `<p class="fb yes">${T("You finished this on", "خلصت هالدرس بتاريخ")} ${esc(S.done[lid])}.</p>` : "";
       if (rows.length) { sec.innerHTML = `<h2>${T("Check yourself", "افحص حالك")}</h2><div class="qs"></div><div class="l-done">${was}</div>`; QA.quiz($(".qs", sec), rows, { done: complete }); }
       else { sec.innerHTML = `<div class="l-done">${was || `<button type="button" class="btn pri">${T("Mark this lesson complete", "علّم الدرس كمكتمل")}</button>`}</div>`; const b = $("button", sec); if (b) b.onclick = complete; }
     };
@@ -113,7 +113,7 @@
   QA.viewFinal = async (host, m) => {
     const S = QA.S, M = QA.M[m]; host.innerHTML = `<p class="loading">Loading…</p>`; const f = (await QA.content(m)).final, prev = S.finals[m];
     S.last = m + "-final"; QA.save();
-    host.innerHTML = `<article class="lesson" style="--lc:var(--l${M.line.id})"><header class="l-head"><p>${QA.lineTag(m)} <span>${T("Final", "التقييم النهائي")}</span></p><h1>${esc(f.title)}</h1>${prev && !prev.imported ? `<p>${T("Cleared on", "انجزته بتاريخ")} ${prev.at}${prev.total ? `, ${prev.clean} of ${prev.total} right first time` : ""}. ${T("You can run it again.", "بتقدر تعيده.")}</p>` : ""}</header><div class="l-body" dir="ltr" lang="en">${enOnly()}<div class="js-f"></div></div></article>`;
+    host.innerHTML = `<article class="lesson" style="--lc:var(--l${M.line.id})"><header class="l-head"><p>${QA.lineTag(m)} <span>${T("Final", "التقييم النهائي")}</span></p><h1>${esc(f.title)}</h1>${prev && !prev.imported ? `<p>${T("Cleared on", "انجزته بتاريخ")} ${esc(prev.at)}${prev.total ? `, ${prev.clean} of ${prev.total} right first time` : ""}. ${T("You can run it again.", "بتقدر تعيده.")}</p>` : ""}</header><div class="l-body" dir="ltr" lang="en">${enOnly()}<div class="js-f"></div></div></article>`;
     const box = $(".js-f", host), nx = QA.order[QA.order.indexOf(m) + 1];
     const finish = (clean, total) => {
       const first = !S.finals[m] || S.finals[m].imported; if (first || clean >= S.finals[m].clean) S.finals[m] = { at: QA.day(), clean, total };

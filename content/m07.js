@@ -1,10 +1,10 @@
-/* Case File 07. Content only: the engine lives in js/lesson.js and js/widgets.js. */
+/* m07. Content only: the engine lives in js/lesson.js and js/widgets.js. */
 QA.module("m07", function (h) {
 const CHAPTERS = [
   {
     id:"c1", num:1, title:"What is an API?", eyebrow:"Sector: API Foundations",
     badge:"API Recruit",
-    story:"The Handler opens Case File 07 — the thickest one yet. <b>\u201cEverything you test from here on talks to a real, running backend, recruit. No more pretend data.\u201d</b>",
+    story:"The Handler opens the API module — the thickest one yet. <b>\u201cEverything you test from here on talks to a real, running backend, recruit. No more pretend data.\u201d</b>",
     objectives:["Define what an API is","Explain why APIs exist","Recognize NimbusCart's API as a real system you'll test directly"],
     explainHTML:`
       <p>An <strong>API</strong> (Application Programming Interface) is a defined way for one piece of software to request something from another, without needing to know its internal implementation. APIs exist so the frontend (what a shopper sees), backend (business logic), and database (stored data) can each change independently, as long as the contract between them stays consistent.</p>`,
@@ -19,8 +19,8 @@ const CHAPTERS = [
         {term:"Request / Response", def:"The message sent by the client, and the reply sent back by the server"}
       ]},
     quiz:[
-      {q:"An API is best described as...", opts:["A user interface for humans only","A defined way for software to request something from other software","A type of database","A programming language"], correct:1, exp:"APIs define how software components request things from each other."},
-      {q:"Why do APIs exist?", opts:["To make software slower","So frontend, backend, and database can change independently as long as the contract holds","To replace the need for databases","To eliminate the need for testing"], correct:1, exp:"APIs decouple systems so each side can evolve independently."},
+      {q:"An API is best described as...", opts:["A user interface for humans only","A defined way for software to ask other software","A shared database that two applications can read from and write to","A programming language"], correct:1, exp:"APIs define how software components request things from each other."},
+      {q:"Why do APIs exist?", opts:["So the frontend can read the database without going through a server","So each part can change behind a stable contract","To replace the need for databases","To eliminate the need for testing"], correct:1, exp:"APIs decouple systems so each side can evolve independently."},
       {q:"'Testing the API' means...", opts:["Only clicking through the website UI","Working directly against the API itself, bypassing the UI","Reading the source code only","Testing only the database"], correct:1, exp:"API testing interacts with the API directly, not through the UI."}
     ]
   },
@@ -43,9 +43,9 @@ const CHAPTERS = [
         {label:"Response", detail:"The server sends back a status code and (usually) a JSON body describing the result."}
       ]},
     quiz:[
-      {q:"In client-server architecture, the client is...", opts:["Always the database","The program initiating the request, like a browser or Postman","The same thing as the server","A type of HTTP method"], correct:1, exp:"The client is whatever initiates the request."},
-      {q:"REST organizes APIs around...", opts:["Verbs in the URL","Resources, accessed via standard HTTP methods","Random endpoint names","XML only"], correct:1, exp:"REST treats things like /products as nouns/resources, not verb-based URLs."},
-      {q:"A RESTful URL like /getAllProducts is considered...", opts:["The correct RESTful convention","A violation of REST convention — the method (GET) should carry the verb, not the URL","Required for all APIs","Only used for POST requests"], correct:1, exp:"REST convention puts the action in the HTTP method, not the URL text."}
+      {q:"In client-server architecture, the client is...", opts:["The machine that stores the data and sends the reply","The program that starts the request","The same thing as the server","A type of HTTP method"], correct:1, exp:"The client is whatever initiates the request."},
+      {q:"REST organizes APIs around...", opts:["Verbs in the URL","Resources and standard HTTP methods","Random endpoint names","Functions that are named in the address of each request"], correct:1, exp:"REST treats things like /products as nouns/resources, not verb-based URLs."},
+      {q:"A RESTful URL like /getAllProducts is considered...", opts:["The correct RESTful convention","Wrong, because the method already carries the verb","Right, because the address should describe the action being performed","Only used for POST requests"], correct:1, exp:"REST convention puts the action in the HTTP method, not the URL text."}
     ]
   },
   {
@@ -87,8 +87,8 @@ const CHAPTERS = [
       answers:{BLANK1:"page=2&category=Electronics&sortBy=price"}},
     quiz:[
       {q:"A path parameter typically identifies...", opts:["How results should be sorted","Which specific resource is being addressed","The response format","The HTTP method"], correct:1, exp:"Path parameters answer 'which one' — a specific resource."},
-      {q:"A query parameter is used to...", opts:["Identify a specific resource","Modify the request, like filtering, sorting, or paginating","Replace the HTTP method","Encrypt the request"], correct:1, exp:"Query parameters modify how the request is handled, not which resource it targets."},
-      {q:"Why avoid putting a filter directly into the URL path instead of as a query parameter?", opts:["It's actually preferred REST style","It breaks the convention that the path should identify the resource, not modify the request","Paths can't contain any parameters","Query parameters are deprecated"], correct:1, exp:"Filters belong in the query string, not baked into the resource path."}
+      {q:"A query parameter is used to...", opts:["Identify a specific resource","Filter, sort or page the results","Replace the HTTP method","Send a new record for the server to store"], correct:1, exp:"Query parameters modify how the request is handled, not which resource it targets."},
+      {q:"Why avoid putting a filter directly into the URL path instead of as a query parameter?", opts:["It's actually preferred REST style","The path should identify the resource","Paths can't contain any parameters","Browsers remove any filter that is written into the path"], correct:1, exp:"Filters belong in the query string, not baked into the resource path."}
     ]
   },
   {
@@ -111,7 +111,7 @@ const CHAPTERS = [
     quiz:[
       {q:"Headers carry...", opts:["The actual resource data being created","Metadata about the request or response, separate from the body", "Only error messages","Nothing important"], correct:1, exp:"Headers are metadata, distinct from the request/response body content."},
       {q:"The Authorization header commonly carries...", opts:["The request body","Credentials, like a Bearer token","The response status code","The server's IP address"], correct:1, exp:"Authorization is where credentials like tokens are attached."},
-      {q:"Forgetting Content-Type: application/json when sending JSON risks...", opts:["No effect at all","The server failing to correctly parse a perfectly valid JSON body","Automatic encryption","A faster response"], correct:1, exp:"The server relies on Content-Type to know how to interpret the body."}
+      {q:"Forgetting Content-Type: application/json when sending JSON risks...", opts:["The browser converting the JSON body into a plain HTML form","The server failing to read a valid JSON body","Automatic encryption","A faster response"], correct:1, exp:"The server relies on Content-Type to know how to interpret the body."}
     ]
   },
   {
@@ -134,8 +134,8 @@ const CHAPTERS = [
         {term:"500", def:"Internal Server Error — the server itself failed"}
       ]},
     quiz:[
-      {q:"A 4xx status code generally means...", opts:["The server crashed","The client did something wrong, like bad input or missing auth","The request always succeeded","The response is cached"], correct:1, exp:"4xx codes point to a problem with the client's request."},
-      {q:"Is every non-200 response automatically a bug?", opts:["Yes, always","No — many 4xx responses correctly reject bad input as designed","Only 500s count as real responses","Yes, unless it's a 201"], correct:1, exp:"A correct 4xx rejection of invalid input is the API working as intended."},
+      {q:"A 4xx status code generally means...", opts:["The server is overloaded, so the client should retry","Something is wrong with the request","The request always succeeded","The response is cached"], correct:1, exp:"4xx codes point to a problem with the client's request."},
+      {q:"Is every non-200 response automatically a bug?", opts:["No, a response is only a bug if the server also takes too long to send it","No, a 4xx can be the correct answer to bad input","Only 500s count as real responses","Yes, unless it's a 201"], correct:1, exp:"A correct 4xx rejection of invalid input is the API working as intended."},
       {q:"A 500 Internal Server Error should be treated as...", opts:["Normal and expected","Always worth a bug report — servers shouldn't crash even on bad input","The same as a 400","Something only developers need to know about"], correct:1, exp:"5xx errors indicate the server itself failed, which should always be reported."}
     ]
   },
@@ -161,7 +161,7 @@ const CHAPTERS = [
     quiz:[
       {q:"Valid JSON keys and string values must use...", opts:["Single quotes","Double quotes","No quotes at all","Backticks"], correct:1, exp:"Standard JSON requires double quotes for keys and string values."},
       {q:"A trailing comma after the last key-value pair is...", opts:["Required by JSON","A syntax error that strict parsers will reject","Optional and always accepted","Only allowed in XML"], correct:1, exp:"JSON does not allow a trailing comma before the closing brace."},
-      {q:"Why check JSON syntax first when a request 'fails for no reason'?", opts:["It's rarely the actual cause","JSON syntax mistakes in the request body are a very common, easy-to-miss cause of failures","JSON syntax never causes failures","Only headers can cause failures"], correct:1, exp:"Malformed JSON is one of the most common real-world causes of unexplained request failures."}
+      {q:"Why check JSON syntax first when a request 'fails for no reason'?", opts:["Servers skip the authentication step whenever the JSON is not valid","A small syntax slip in the body is a common cause","JSON syntax never causes failures","Only headers can cause failures"], correct:1, exp:"Malformed JSON is one of the most common real-world causes of unexplained request failures."}
     ]
   },
   {
@@ -184,7 +184,7 @@ const CHAPTERS = [
     quiz:[
       {q:"Authentication answers the question...", opts:["What am I allowed to do?","Who are you?","How fast is the server?","What format is the response?"], correct:1, exp:"Authentication is about verifying identity."},
       {q:"A valid, logged-in user attempting an action their role doesn't permit should typically get...", opts:["401 Unauthorized","403 Forbidden","200 OK","404 Not Found"], correct:1, exp:"Valid identity + insufficient permission = 403 Forbidden."},
-      {q:"A 403 Forbidden response means...", opts:["Login itself failed","The user is authenticated but not authorized for that specific action","The server crashed","The resource doesn't exist"], correct:1, exp:"403 confirms identity was fine, but permission was not."}
+      {q:"A 403 Forbidden response means...", opts:["Login itself failed","You are signed in but not allowed to do this","You are not signed in, so the server asks for your credentials","The resource doesn't exist"], correct:1, exp:"403 confirms identity was fine, but permission was not."}
     ]
   },
   {
@@ -206,7 +206,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"A JWT is best described as...", opts:["Encrypted and completely private","A self-contained, signed piece of data proving identity","A type of cookie only","A database table"], correct:1, exp:"JWTs are signed (verifiable) but not encrypted (not secret)."},
-      {q:"Why doesn't a JWT-based API need to store session state?", opts:["It has to store state anyway","The token itself is self-contained and can be verified on every request","JWTs expire immediately","It's impossible to verify a JWT"], correct:1, exp:"Self-contained tokens let the server stay stateless."},
+      {q:"Why doesn't a JWT-based API need to store session state?", opts:["It has to store state anyway","The token itself carries what the server must verify","The server saves each token in memory until the user signs out again","It's impossible to verify a JWT"], correct:1, exp:"Self-contained tokens let the server stay stateless."},
       {q:"A common mistake about JWTs is assuming...", opts:["They can be verified","They are encrypted and therefore private","They expire","They are sent in headers"], correct:1, exp:"JWT payloads are signed, not encrypted — never store secrets inside one."}
     ]
   },
@@ -228,8 +228,8 @@ const CHAPTERS = [
         {label:'{"productId": "4", "quantity": "two"}', correct:false, feedback:"Incorrect types — productId and quantity should be numbers, not strings."}
       ]},
     quiz:[
-      {q:"The request body is used to...", opts:["Carry metadata only","Carry the actual data being sent with the request","Replace the URL entirely","Store the response"], correct:1, exp:"The body holds the real payload of data being sent."},
-      {q:"A common cause of confusing 400 errors is...", opts:["Correct field names used consistently","Guessed, mistyped field names that don't match the API's documented ones","Using GET instead of POST","Too many headers"], correct:1, exp:"A typo'd or guessed field name is a very common real-world 400 cause."},
+      {q:"The request body is used to...", opts:["Carry metadata only","Carry the data being sent","Replace the URL entirely","Tell the server which format the reply should use"], correct:1, exp:"The body holds the real payload of data being sent."},
+      {q:"A common cause of confusing 400 errors is...", opts:["Correct field names used consistently","Field names that do not match the documentation","Using GET instead of POST","A server that is too busy to handle another request at the moment"], correct:1, exp:"A typo'd or guessed field name is a very common real-world 400 cause."},
       {q:"On NimbusCart's API, request and response bodies are almost always in...", opts:["XML","Plain text","JSON","CSV"], correct:2, exp:"JSON is the standard format used throughout this API."}
     ]
   },
@@ -252,8 +252,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Swagger UI is generated from...", opts:["Manually written HTML","An OpenAPI specification","The database schema directly","Nothing — it's written by hand each time"], correct:1, exp:"Swagger UI renders an OpenAPI spec into interactive documentation."},
-      {q:"Why skim the full endpoint list before testing?", opts:["It's not useful","It often reveals related endpoints (like DELETE) you might otherwise forget to test","Swagger only shows one endpoint at a time","It replaces the need for testing entirely"], correct:1, exp:"A full skim surfaces the complete scope of what needs testing."},
-      {q:"A thorough tester using Swagger's documented error responses will...", opts:["Ignore them entirely","Deliberately trigger documented error cases (like 422) to confirm they actually happen","Only test the happy path","Assume all error codes are typos"], correct:1, exp:"Documented error responses should be deliberately verified, not assumed."}
+      {q:"Why skim the full endpoint list before testing?", opts:["It shows which endpoints the developers have already tested","It reveals related endpoints you might forget","Swagger only shows one endpoint at a time","It replaces the need for testing entirely"], correct:1, exp:"A full skim surfaces the complete scope of what needs testing."},
+      {q:"A thorough tester using Swagger's documented error responses will...", opts:["Report every documented error as a defect that has to be fixed","Trigger each one to confirm it really happens","Only test the happy path","Assume all error codes are typos"], correct:1, exp:"Documented error responses should be deliberately verified, not assumed."}
     ]
   },
   {
@@ -274,9 +274,9 @@ const CHAPTERS = [
         {front:"gRPC", back:"A compact binary format with strict contracts, often used service-to-service."}
       ]},
     quiz:[
-      {q:"GraphQL's key characteristic is...", opts:["Clients request exactly the fields they need in one flexible query","It only works over XML","It has no query language at all","It requires a separate URL per field"], correct:0, exp:"GraphQL's flexible querying is its defining feature."},
-      {q:"WebSockets are best suited for...", opts:["One-off, stateless requests","Real-time, two-way communication over a persistent connection","Only file downloads","Replacing databases"], correct:1, exp:"WebSockets keep a connection open for ongoing two-way communication."},
-      {q:"Why not test a GraphQL API exactly like a REST API?", opts:["They're always tested identically","GraphQL typically uses a single POST endpoint with a query in the body, not many resource URLs","GraphQL doesn't support testing","REST doesn't use HTTP"], correct:1, exp:"GraphQL's single-endpoint, query-based shape changes the testing approach."}
+      {q:"GraphQL's key characteristic is...", opts:["Clients ask for exactly the fields they need","Each type of data has its own URL and its own set of methods","It has no query language at all","It requires a separate URL per field"], correct:0, exp:"GraphQL's flexible querying is its defining feature."},
+      {q:"WebSockets are best suited for...", opts:["One-off, stateless requests","Live, two-way communication","Large file uploads that must survive a lost connection","Replacing databases"], correct:1, exp:"WebSockets keep a connection open for ongoing two-way communication."},
+      {q:"Why not test a GraphQL API exactly like a REST API?", opts:["They're always tested identically","It usually has one endpoint, with a query in the body","GraphQL doesn't support testing","It replies with XML, so JSON assertions cannot be used on the response"], correct:1, exp:"GraphQL's single-endpoint, query-based shape changes the testing approach."}
     ]
   },
   {
@@ -296,9 +296,9 @@ const CHAPTERS = [
         {label:"Response body includes status: \"ok\"", check:(r)=> !!(r.json && r.json.status==="ok")}
       ]},
     quiz:[
-      {q:"This module's Postman simulator sends...", opts:["Simulated, hardcoded fake responses","Real fetch() requests to a real running backend","Requests only visible to the developer","No requests at all"], correct:1, exp:"Every response in this module comes from the actual running NimbusCart API."},
-      {q:"Why check a health endpoint first in a new environment?", opts:["It's not useful","It confirms the server is reachable before you invest time in deeper testing","Health checks replace all other testing","It's required by HTTP"], correct:1, exp:"Confirming basic reachability first saves time debugging the wrong problem."},
-      {q:"GET /api/health exists specifically to...", opts:["Delete test data","Let testers and monitoring tools quickly confirm the server is alive","Log users out","Change product prices"], correct:1, exp:"Health checks are a standard, lightweight reachability confirmation."}
+      {q:"A health check returns 200, but the product list fails. What does that tell you?", opts:["The health check is wrong and has to be removed from the API","The server is running, but the fault is behind it","The product list is cached in the browser that you are using","Nothing, because both answers come from the same endpoint"], correct:1, exp:"A health check only shows that the process answers. The database or the endpoint's own code can still be broken."},
+      {q:"Why check a health endpoint first in a new environment?", opts:["It clears old test data before the first real request","It shows the server is reachable at all","Health checks replace all other testing","It's required by HTTP"], correct:1, exp:"Confirming basic reachability first saves time debugging the wrong problem."},
+      {q:"GET /api/health exists specifically to...", opts:["Delete test data","Confirm quickly that the server is alive","List every endpoint together with its average response time","Change product prices"], correct:1, exp:"Health checks are a standard, lightweight reachability confirmation."}
     ]
   },
   {
@@ -325,8 +325,8 @@ const CHAPTERS = [
         {label:"Response includes the user's email", check:(r)=> !!(r.json && r.json.user && r.json.user.email==="shopper@nimbuscart.com")}
       ]},
     quiz:[
-      {q:"A successful login response should include...", opts:["Nothing but a 200 status","A token the client can use for future authenticated requests","The user's password in plain text","A redirect to another site"], correct:1, exp:"The token is what enables subsequent authenticated calls."},
-      {q:"Why save a token as a reusable variable instead of hardcoding it?", opts:["It doesn't matter either way","A fresh login later would break every hardcoded copy, while a variable updates automatically","Hardcoding is always faster and safer","Variables are not supported in real testing"], correct:1, exp:"Variables stay current; hardcoded copies go stale after the next login."},
+      {q:"A successful login response should include...", opts:["The user's role and password, so the client can check them","A token for later requests","The user's password in plain text","A redirect to another site"], correct:1, exp:"The token is what enables subsequent authenticated calls."},
+      {q:"Why save a token as a reusable variable instead of hardcoding it?", opts:["A variable keeps the token valid for longer than the server allows","One update reaches every request that uses it","Hardcoding is always faster and safer","Variables are not supported in real testing"], correct:1, exp:"Variables stay current; hardcoded copies go stale after the next login."},
       {q:"What should this simulator do with the extracted token after a successful login?", opts:["Discard it immediately","Save it as a variable, like {{token}}, for reuse in later requests","Display it in plain text on the login page","Nothing — tokens aren't reusable"], correct:1, exp:"Saving it as a variable enables the request-chaining used in later missions."}
     ]
   },
@@ -348,8 +348,8 @@ const CHAPTERS = [
         {label:"Response includes an email field", check:(r)=> !!(r.json && r.json.email)}
       ]},
     quiz:[
-      {q:"GET /api/auth/profile requires...", opts:["Nothing at all","A valid Authorization: Bearer <token> header","A request body","A query parameter only"], correct:1, exp:"This is a protected endpoint requiring a valid token."},
-      {q:"Why deliberately test this request with the Authorization header removed?", opts:["It's not useful","A good tester verifies the failure case, not just the success case","It's required to get a 200","It makes the request faster"], correct:1, exp:"Confirming the endpoint correctly rejects missing credentials is essential negative testing."},
+      {q:"GET /api/auth/profile requires...", opts:["The user's email and password in the request body","A valid Bearer token in the header","A request body","A query parameter only"], correct:1, exp:"This is a protected endpoint requiring a valid token."},
+      {q:"Why deliberately test this request with the Authorization header removed?", opts:["To find out if the token was saved correctly by the login request","To verify that access is really refused","It's required to get a 200","It makes the request faster"], correct:1, exp:"Confirming the endpoint correctly rejects missing credentials is essential negative testing."},
       {q:"If removing the Authorization header did NOT change the result from 200 to 401, that would be...", opts:["Normal and expected","A serious, reportable security bug","A caching issue only","Impossible to happen"], correct:1, exp:"An endpoint that ignores missing auth is a real security defect."}
     ]
   },
@@ -372,7 +372,7 @@ const CHAPTERS = [
         {label:"Pagination metadata is present with a numeric total", check:(r)=> !!(r.json && r.json.pagination && typeof r.json.pagination.total === "number")}
       ]},
     quiz:[
-      {q:"A thorough pagination test should verify...", opts:["Only that some data came back","That the returned count actually matches the requested limit, plus accurate metadata","Only the response time","Only the status code"], correct:1, exp:"Real pagination bugs often hide in count mismatches, not just missing data."},
+      {q:"A thorough pagination test should verify...", opts:["Only that some data came back","The number of items matches the requested limit","Only the response time","Every page returns the same items when you ask for it again"], correct:1, exp:"Real pagination bugs often hide in count mismatches, not just missing data."},
       {q:"Why use a small limit like 2 or 3 when testing pagination?", opts:["Small limits are required by the API","It's much easier to manually verify a tiny page of results","Large limits always fail","It's faster for the server only"], correct:1, exp:"Small pages make manual verification of correctness realistic."},
       {q:"Receiving 5 items when limit=3 was requested is...", opts:["Perfectly fine","A real, reportable pagination bug","Impossible to happen","Only a display issue"], correct:1, exp:"The API failing to respect its own documented limit is a genuine defect."}
     ]
@@ -394,9 +394,9 @@ const CHAPTERS = [
         {label:"Response includes a clear error message", check:(r)=> !!(r.json && r.json.message)}
       ]},
     quiz:[
-      {q:"Negative testing means...", opts:["Only testing valid, expected input","Deliberately sending invalid input or requesting things that don't exist","Refusing to test an API at all","Testing only the UI"], correct:1, exp:"Negative testing deliberately probes failure paths, not just the happy path."},
+      {q:"Negative testing means...", opts:["Only testing valid, expected input","Sending invalid input on purpose","Refusing to test an API at all","Testing only the features that customers complained about"], correct:1, exp:"Negative testing deliberately probes failure paths, not just the happy path."},
       {q:"Requesting a nonexistent product ID should correctly return...", opts:["200 OK with empty data","A clean 404 Not Found with a clear message","500 Internal Server Error","No response at all"], correct:1, exp:"A well-built API handles this gracefully with a clear 404, not a crash."},
-      {q:"Skipping negative testing risks...", opts:["Nothing important","Broken error handling shipping straight to production","Faster development only","Better test coverage"], correct:1, exp:"Untested failure paths are exactly where real production bugs hide."}
+      {q:"Skipping negative testing risks...", opts:["Slower responses for the requests that are valid","Broken error handling in production","Faster development only","Better test coverage"], correct:1, exp:"Untested failure paths are exactly where real production bugs hide."}
     ]
   },
   {
@@ -421,7 +421,7 @@ const CHAPTERS = [
         {label:"Response includes the new cart item's id", check:(r)=> !!(r.json && r.json.id)}
       ]},
     quiz:[
-      {q:"A successful POST /api/cart response should return...", opts:["200 OK with no body","201 Created, with the new cart item's id","404 Not Found","No status code"], correct:1, exp:"201 Created is the standard response for a successfully created resource."},
+      {q:"A successful POST /api/cart response should return...", opts:["200 OK with no body","201 Created, with the new item's id","200 OK, with every product in the catalogue","No status code"], correct:1, exp:"201 Created is the standard response for a successfully created resource."},
       {q:"Why fetch a resource back after creating it with POST?", opts:["It's unnecessary — 201 alone proves it worked","To confirm the data was actually persisted, not just accepted","Fetching after POST always fails","It replaces the need for a request body"], correct:1, exp:"A round-trip confirmation is a more thorough test than trusting the creation response alone."},
       {q:"POST /api/cart requires which two fields in the body?", opts:["username and password","productId and quantity","title and price","email and token"], correct:1, exp:"These are the documented required fields for adding a cart item."}
     ]
@@ -529,7 +529,7 @@ const BOSS_STAGES = [
 
 return {
   lead: "Your seventh assignment as a QA OPS recruit. Learn to test REST APIs professionally, using a real Postman-style simulator against a real running backend.",
-  brief: "by the end of this case file you'll understand REST, HTTP, JSON, authentication, and API documentation — and you'll have sent real authenticated requests, verified real JSON responses, and tested real error handling against a live server.",
+  brief: "by the end of this module you'll understand REST, HTTP, JSON, authentication, and API documentation — and you'll have sent real authenticated requests, verified real JSON responses, and tested real error handling against a live server.",
   outcomes: ["18 hands-on chapters, including a real Postman-style request simulator","Live missions that authenticate, browse products, and shop against a real backend","A realistic Final Boss project: full CRUD, negative testing, and a test report — all against real endpoints"],
   chapters: CHAPTERS,
   final: { title: "NimbusCart API — Full Testing Project", stages: BOSS_STAGES,

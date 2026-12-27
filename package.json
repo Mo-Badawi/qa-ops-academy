@@ -8,7 +8,8 @@
     "start": "node tools/serve.js",
     "build": "node tools/build-index.js",
     "test": "node tools/build-index.js --check && node --test tests/*.test.js",
-    "e2e": "playwright test"
+    "e2e": "playwright test --project=desktop --project=phone",
+    "e2e:real": "playwright test --project=real-api"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

@@ -1,13 +1,13 @@
-/* Case File 10. Content only: the engine lives in js/lesson.js and js/widgets.js. */
+/* m10. Content only: the engine lives in js/lesson.js and js/widgets.js. */
 QA.module("m10", function (h) {
 const CHAPTERS = [
   {
     id:"c1", num:1, title:"Introduction to Mobile Testing", eyebrow:"Sector: Mobile Foundations",
     badge:"Mobile Recruit",
-    story:"The Handler opens Case File 10. <b>\u201cNimbusCart isn't just a website anymore, recruit. Most of our customers now shop from their phones.\u201d</b>",
+    story:"The Handler opens the mobile module. <b>\u201cNimbusCart isn't just a website anymore, recruit. Most of our customers now shop from their phones.\u201d</b>",
     objectives:["Understand what mobile testing covers beyond web testing","Recognize mobile-specific concerns (interruptions, connectivity, device diversity)","See mobile testing as an extension of, not a replacement for, your existing QA skills"],
     explainHTML:`<p><strong>Mobile testing</strong> verifies an application works correctly on real mobile devices — covering everything web testing does, plus mobile-specific concerns: interruptions (calls, notifications), variable connectivity, wildly diverse screen sizes, and OS-level permissions.</p>`,
-    tip:"Every manual testing, bug reporting, and API validation skill from Case Files 01-08 still applies directly to mobile — this module adds to that foundation, it doesn't replace it.",
+    tip:"Every manual testing, bug reporting, and API validation skill from the earlier modules still applies directly to mobile — this module adds to that foundation, it doesn't replace it.",
     mistake:"Treating mobile testing as 'just web testing on a smaller screen' — interruptions, connectivity changes, and OS permissions have no real web equivalent.",
     example:"A phone call interrupting NimbusCart's checkout flow is a uniquely mobile scenario with no direct desktop-web equivalent.",
     activity:{ type:"decision", instructions:"Decide the correct framing for mobile testing.",
@@ -18,9 +18,9 @@ const CHAPTERS = [
         {label:"No — mobile testing has nothing in common with web testing at all", correct:false, feedback:"Incorrect — core skills like requirement-based test design and clear bug reporting transfer directly."}
       ]},
     quiz:[
-      {q:"Mobile testing covers everything web testing does, plus...", opts:["Nothing additional","Mobile-specific concerns like interruptions, connectivity, and permissions","Only visual design","Only performance"], correct:1, exp:"Mobile adds genuinely new risk categories on top of the existing web testing foundation."},
+      {q:"Mobile testing covers everything web testing does, plus...", opts:["Nothing additional","Interruptions, connectivity and permissions","Only visual design","A second set of test cases for each phone model on sale"], correct:1, exp:"Mobile adds genuinely new risk categories on top of the existing web testing foundation."},
       {q:"Which is a uniquely mobile testing scenario?", opts:["Verifying a button click works","A phone call interrupting checkout mid-flow","Checking a status code","Validating a SQL query"], correct:1, exp:"Interruptions like incoming calls have no direct desktop-web equivalent."},
-      {q:"Do skills from previous Case Files (bug reporting, test design) still apply to mobile?", opts:["No, they're irrelevant now","Yes — mobile testing builds directly on those existing foundations","Only API testing skills apply","Only SQL skills apply"], correct:1, exp:"This module extends, rather than replaces, the skills built across the whole course."}
+      {q:"Which skill do you use the same way on web and on mobile?", opts:["Handling an incoming call while a payment is being made","Writing a bug report others can reproduce","Checking that the app asks for the location permission","Testing what happens when the phone switches to 5 percent battery"], correct:1, exp:"Steps, expected result, actual result and environment stay the same. Only the environment details grow."}
     ]
   },
   {
@@ -41,8 +41,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Android's device ecosystem is generally characterized by...", opts:["A single controlled device type","Significant fragmentation across manufacturers and OS versions","Identical hardware across all devices","No OS version differences at all"], correct:1, exp:"Android's open ecosystem leads to real fragmentation."},
-      {q:"Why does iOS testing typically need less device coverage than Android?", opts:["iOS apps never have bugs","A smaller, more controlled device ecosystem reduces hardware/OS variability","iOS doesn't need testing at all","Android has fewer devices"], correct:1, exp:"Apple's controlled hardware lineup narrows the realistic device matrix."},
-      {q:"Why check real analytics before deciding device coverage priorities?", opts:["Guessing is always accurate","Real usage data reflects which devices/versions actual users run, not assumptions","Analytics are irrelevant to testing","It's required by app stores"], correct:1, exp:"Coverage decisions should be grounded in actual user data."}
+      {q:"Why does iOS testing typically need less device coverage than Android?", opts:["Apple tests every app on all of its devices before it is released","There are fewer models and versions in use","iOS doesn't need testing at all","Android has fewer devices"], correct:1, exp:"Apple's controlled hardware lineup narrows the realistic device matrix."},
+      {q:"Why check real analytics before deciding device coverage priorities?", opts:["It shows which phones are the easiest to automate","It shows what your users really have","Analytics are irrelevant to testing","It's required by app stores"], correct:1, exp:"Coverage decisions should be grounded in actual user data."}
     ]
   },
   {
@@ -53,7 +53,7 @@ const CHAPTERS = [
     explainHTML:`<p>A <strong>native</strong> app is built specifically for one platform (Swift/Kotlin), with full access to device features. A <strong>hybrid</strong> app wraps web technology inside a native shell (like a WebView) — NimbusCart's mobile web pages could be wrapped this way. A <strong>mobile web</strong> app is simply a website accessed through a mobile browser, with no installation at all.</p>`,
     tip:"Ask 'does this need to be installed from an app store?' as a quick first signal — if not, you're likely looking at mobile web, not native or hybrid.",
     mistake:"Assuming every app icon on a home screen represents a fully native app — many are hybrid wrappers around web content.",
-    example:"NimbusCart's real storefront (built in Case File 07) is mobile web today; wrapping it in a native shell would make it hybrid.",
+    example:"NimbusCart's real storefront (built in the API module) is mobile web today; wrapping it in a native shell would make it hybrid.",
     activity:{ type:"sorting", instructions:"Sort each description into Native, Hybrid, or Web.",
       buckets:["Native","Hybrid","Web"],
       items:[
@@ -62,12 +62,12 @@ const CHAPTERS = [
         {label:"A website accessed through a mobile browser, no installation", bucket:2},
         {label:"Full, direct access to native device features and APIs", bucket:0},
         {label:"One shared codebase across platforms via web technology", bucket:1},
-        {label:"NimbusCart's real storefront, as built in Case File 07", bucket:2}
+        {label:"NimbusCart's real storefront, as built in the API module", bucket:2}
       ]},
     quiz:[
-      {q:"A native app is built...", opts:["Only using web technology","Specifically for one platform, like Swift for iOS or Kotlin for Android","Without any installation","Only for iOS"], correct:1, exp:"Native apps are platform-specific, with full device API access."},
+      {q:"A native app is built...", opts:["Only using web technology","For one platform, such as iOS or Android","Without any installation","With HTML and CSS that run inside the phone's browser"], correct:1, exp:"Native apps are platform-specific, with full device API access."},
       {q:"A hybrid app is best described as...", opts:["A pure native app","Web technology wrapped inside a native shell","A website with no app wrapper at all","Only usable offline"], correct:1, exp:"Hybrid apps combine web content with a native container."},
-      {q:"Which quick question helps identify mobile web apps?", opts:["Does it need to be installed from an app store?","Does it use a database?","Is it written in Java?","Does it have a logo?"], correct:0, exp:"No installation requirement is a strong signal of mobile web."}
+      {q:"Which quick question helps identify mobile web apps?", opts:["Is it opened in a browser, without installing?","Does it use a database?","Is it written in Java?","Does it keep working when the phone has no connection?"], correct:0, exp:"No installation requirement is a strong signal of mobile web."}
     ]
   },
   {
@@ -88,8 +88,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"APK is the installable package format for...", opts:["iOS","Android","Windows","macOS"], correct:1, exp:"APK is Android's app package format."},
-      {q:"Why confirm the exact build number before testing?", opts:["It doesn't matter","'It works' means little without knowing precisely which build was verified","Build numbers are optional","Only developers care about build numbers"], correct:1, exp:"Precise build identification is essential for meaningful test results."},
-      {q:"Why might QA install an APK/IPA directly instead of through an app store?", opts:["It's never done this way","To test a not-yet-released build before it reaches the public store","App stores don't support Android/iOS","It's required by law"], correct:1, exp:"Direct installation lets QA test pre-release builds."}
+      {q:"Why confirm the exact build number before testing?", opts:["The app store rejects test reports that have no build number","A result only counts for the build it came from","Build numbers are optional","Only developers care about build numbers"], correct:1, exp:"Precise build identification is essential for meaningful test results."},
+      {q:"Why might QA install an APK/IPA directly instead of through an app store?", opts:["It's never done this way","To test a build before it is released","App stores don't support Android/iOS","To avoid the permission dialogs that store versions show"], correct:1, exp:"Direct installation lets QA test pre-release builds."}
     ]
   },
   {
@@ -110,8 +110,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"ADB stands for...", opts:["Android Development Board","Android Debug Bridge","App Data Backup","Automated Device Builder"], correct:1, exp:"ADB is Android Debug Bridge."},
-      {q:"adb logcat is used to...", opts:["Install an app","Stream a device's live system log","Take a screenshot","Reboot the device"], correct:1, exp:"logcat shows the live system log, valuable for crash investigation."},
-      {q:"Why might QA use adb install instead of an app store install?", opts:["It's never useful","It's faster and more precise for installing a specific test build","adb install doesn't actually work","App stores are required for testing"], correct:1, exp:"Direct installation is a common, efficient QA workflow."}
+      {q:"adb logcat is used to...", opts:["Record the screen while a test is running","Read a device's live system log","Take a screenshot","Reboot the device"], correct:1, exp:"logcat shows the live system log, valuable for crash investigation."},
+      {q:"Why might QA use adb install instead of an app store install?", opts:["It removes the need to sign the app before it is installed","It installs exactly the build you want","adb install doesn't actually work","App stores are required for testing"], correct:1, exp:"Direct installation is a common, efficient QA workflow."}
     ]
   },
   {
@@ -132,7 +132,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"The term used for a virtual Android device is...", opts:["Simulator","Emulator","Device Farm","ADB"], correct:1, exp:"Android uses 'emulator'; iOS uses 'simulator' — a common terminology distinction."},
-      {q:"Why can't emulators/simulators fully replace real devices?", opts:["They can fully replace them","They can't fully replicate real hardware behavior like battery, GPS, and real network conditions","Emulators are always more accurate","Real devices are obsolete"], correct:1, exp:"Certain hardware-dependent behaviors genuinely require real devices."},
+      {q:"Why can't emulators/simulators fully replace real devices?", opts:["They can fully replace them","Battery, GPS and real networks behave differently","Emulators are always more accurate","They run an older version of the operating system than real phones"], correct:1, exp:"Certain hardware-dependent behaviors genuinely require real devices."},
       {q:"A device farm's main value is...", opts:["Replacing all testing with automation","Letting teams scale real-device coverage without owning every device", "Running only emulators","Eliminating the need for real devices entirely"], correct:1, exp:"Device farms provide broad real-device access as a shared cloud resource."}
     ]
   },
@@ -142,7 +142,7 @@ const CHAPTERS = [
     story:"The Handler: <b>\u201cJust like Selenium controls a browser, Appium controls a mobile device. Learn the shape.\u201d</b>",
     objectives:["Understand Appium as a WebDriver-protocol-based mobile automation tool","Understand Appium's client-server architecture","Recognize Appium's cross-platform design (Android + iOS)"],
     explainHTML:`<p><strong>Appium</strong> automates mobile apps using the same WebDriver protocol as Selenium. Your test code (the <strong>client</strong>, e.g. Java) sends commands to the <strong>Appium Server</strong>, which translates them into platform-specific driver commands (UiAutomator2 for Android, XCUITest for iOS) that actually control the device or emulator.</p>`,
-    tip:"Because Appium uses the same WebDriver protocol as Selenium, much of what you learned in Case File 09 (waits, Page Object Model, TestNG) transfers directly to mobile automation.",
+    tip:"Because Appium uses the same WebDriver protocol as Selenium, much of what you learned in the Selenium module (waits, Page Object Model, TestNG) transfers directly to mobile automation.",
     mistake:"Assuming Appium only works for native apps — it can also automate mobile web and hybrid apps, using the same underlying architecture.",
     example:"A NimbusCart mobile Appium test sends a 'tap login button' command through the Appium Server, which relays it to UiAutomator2 running on the actual Android device.",
     activity:{ type:"diagram", instructions:"Click through each layer of Appium's architecture.",
@@ -154,7 +154,7 @@ const CHAPTERS = [
         {label:"Device / Emulator", detail:"Where the real app interaction actually happens."}
       ]},
     quiz:[
-      {q:"Appium is built on the same protocol as...", opts:["A completely unrelated custom protocol","Selenium's WebDriver protocol","HTTP alone, with no relation to Selenium","SQL"], correct:1, exp:"Appium reuses the WebDriver protocol, enabling familiar patterns from Case File 09."},
+      {q:"Appium is built on the same protocol as...", opts:["A completely unrelated custom protocol","Selenium's WebDriver protocol","HTTP alone, with no relation to Selenium","SQL"], correct:1, exp:"Appium reuses the WebDriver protocol, enabling familiar patterns from the Selenium module."},
       {q:"On Android, Appium commands are ultimately executed via...", opts:["XCUITest","UiAutomator2","A web browser","Selenium directly"], correct:1, exp:"UiAutomator2 is Android's platform driver for Appium."},
       {q:"Does Appium only automate native apps?", opts:["Yes, exclusively","No — it can also automate mobile web and hybrid apps","No, it can only automate web apps","Appium doesn't automate anything"], correct:1, exp:"Appium's architecture supports native, hybrid, and mobile web automation."}
     ]
@@ -178,8 +178,8 @@ const CHAPTERS = [
         {regex:/\.setApp\s*\(\s*"\/apps\/nimbuscart\.apk"\s*\)/, label:"Sets the app path to \"/apps/nimbuscart.apk\""}
       ]},
     quiz:[
-      {q:"Desired Capabilities are used to...", opts:["Write assertions","Tell the Appium Server exactly which platform, device, and app to target","Take screenshots","Handle exceptions"], correct:1, exp:"Capabilities configure the automation session before it starts."},
-      {q:"A common cause of an Appium session failing to even start is...", opts:["Perfect capabilities every time","Missing or incorrect capabilities, like a wrong app path","Too many assertions","Slow internet"], correct:1, exp:"Capability misconfiguration is a very common early failure point."},
+      {q:"Desired Capabilities are used to...", opts:["Describe the steps and expected results of each test","Name the platform, device and app to use","Take screenshots","Handle exceptions"], correct:1, exp:"Capabilities configure the automation session before it starts."},
+      {q:"A common cause of an Appium session failing to even start is...", opts:["Perfect capabilities every time","A missing or wrong capability","Too many assertions","A locator that matches two elements on the first screen"], correct:1, exp:"Capability misconfiguration is a very common early failure point."},
       {q:"The 'app' capability specifies...", opts:["The test's expected result","The path to the APK/IPA to install and launch","The device's battery level","The Appium server's port"], correct:1, exp:"'app' tells Appium which build to install and test."}
     ]
   },
@@ -200,9 +200,9 @@ const CHAPTERS = [
         {regex:/By\s+\w+\s*=\s*AppiumBy\.accessibilityId\s*\(\s*"login-button"\s*\)/, label:"Locates via AppiumBy.accessibilityId(\"login-button\")"}
       ]},
     quiz:[
-      {q:"Accessibility id is generally preferred as a mobile locator because it's...", opts:["Always the slowest option","Fast, stable, and tied to labels screen readers also use","Only usable on iOS","Deprecated"], correct:1, exp:"Accessibility ids are a fast, stable, dual-purpose locator strategy."},
-      {q:"Why ask developers to add accessibility labels early?", opts:["It has no real benefit","It benefits both automation stability AND real users relying on screen readers","Only automation benefits, never real users","It's purely a developer convenience"], correct:1, exp:"Accessibility labels serve testing and genuine accessibility simultaneously."},
-      {q:"AppiumBy.accessibilityId(...) is the mobile equivalent of which Selenium locator concept?", opts:["By.xpath only","A fast, stable, id-like locator strategy (similar in spirit to By.id)","There's no equivalent","By.className only"], correct:1, exp:"Both prioritize a stable, unique identifying attribute."}
+      {q:"Accessibility id is generally preferred as a mobile locator because it's...", opts:["Always the slowest option","Stable, and also used by screen readers","Only usable on iOS","Created automatically for every element on the screen"], correct:1, exp:"Accessibility ids are a fast, stable, dual-purpose locator strategy."},
+      {q:"Why ask developers to add accessibility labels early?", opts:["App stores reject apps in which a label is missing from a button","Tests and screen reader users both benefit","Only automation benefits, never real users","It's purely a developer convenience"], correct:1, exp:"Accessibility labels serve testing and genuine accessibility simultaneously."},
+      {q:"AppiumBy.accessibilityId(...) is the mobile equivalent of which Selenium locator concept?", opts:["A locator that finds an element by its place on the screen","A stable, id-like locator","There's no equivalent","By.className only"], correct:1, exp:"Both prioritize a stable, unique identifying attribute."}
     ]
   },
   {
@@ -229,9 +229,9 @@ const CHAPTERS = [
       hint:"Tap the product photo, use the Swipe Right control after clicking the swipe card, scroll the screen down, then use the Long Press control on the review."
     },
     quiz:[
-      {q:"A swipe gesture is commonly used for...", opts:["Only zooming","Directional drags, like moving through a photo carousel","Only long-press menus","Only scrolling vertically"], correct:1, exp:"Swipes are directional drags, common in carousels and dismiss actions."},
-      {q:"Why test the same gesture across different screen densities?", opts:["It's unnecessary","A swipe threshold tuned for one screen size can behave inconsistently on another", "All screens behave identically","Gestures never vary by device"], correct:1, exp:"Gesture thresholds can be sensitive to screen size/density differences."},
-      {q:"A long press commonly reveals...", opts:["A crash","A context menu with additional options","A zoom action","Nothing, ever"], correct:1, exp:"Long press is the conventional gesture for contextual options."}
+      {q:"A swipe gesture is commonly used for...", opts:["Opening a menu with more options for an item","Moving through a photo carousel","Only long-press menus","Only scrolling vertically"], correct:1, exp:"Swipes are directional drags, common in carousels and dismiss actions."},
+      {q:"Why test the same gesture across different screen densities?", opts:["High-density screens ignore any gesture that is made with a single finger","A swipe distance can suit one screen and fail on another", "All screens behave identically","Gestures never vary by device"], correct:1, exp:"Gesture thresholds can be sensitive to screen size/density differences."},
+      {q:"A long press commonly reveals...", opts:["A larger view of the page","A context menu","A zoom action","Nothing, ever"], correct:1, exp:"Long press is the conventional gesture for contextual options."}
     ]
   },
   {
@@ -257,7 +257,7 @@ const CHAPTERS = [
     quiz:[
       {q:"A well-designed permission request should be...", opts:["Requested immediately on app launch, regardless of context","Requested contextually, right when actually needed, with a clear reason","Never requested at all","Requested repeatedly until granted"], correct:1, exp:"Contextual requests with clear reasoning are the accepted best practice."},
       {q:"If a user denies a permission, the app should...", opts:["Crash immediately","Still function reasonably, offering an alternative where possible","Become permanently unusable","Silently ignore the denial with no fallback"], correct:1, exp:"Graceful degradation is essential for denied-permission handling."},
-      {q:"Why is the 'permission denied' path often under-tested?", opts:["It's not actually important","Teams tend to focus on the happy 'granted' path and skip the denial path","Denial is impossible to test","Users never deny permissions"], correct:1, exp:"This is a common, worth-avoiding testing gap."}
+      {q:"Why is the 'permission denied' path often under-tested?", opts:["The system asks again on its own until the user accepts the permission","Teams focus on the path where access is granted","Denial is impossible to test","Users never deny permissions"], correct:1, exp:"This is a common, worth-avoiding testing gap."}
     ]
   },
   {
@@ -280,7 +280,7 @@ const CHAPTERS = [
       hint:"Type something into the address field first (this records the 'typed-address' action), then use the Rotate control."
     },
     quiz:[
-      {q:"Rotating an Android device can trigger...", opts:["Nothing significant, ever","A full activity recreation, which can lose in-progress state if not handled correctly","Automatic app updates","A permission request"], correct:1, exp:"Activity recreation on rotation is a real, common Android behavior pattern."},
+      {q:"Rotating an Android device can trigger...", opts:["Nothing significant, ever","The screen being rebuilt, which can lose data","Automatic app updates","The app being closed and removed from the list of recent apps"], correct:1, exp:"Activity recreation on rotation is a real, common Android behavior pattern."},
       {q:"Why test rotation specifically on a mid-form screen, not just a static confirmation screen?", opts:["It doesn't matter where you test it","State loss is only observable where there's actual in-progress data to lose","Confirmation screens are more important","Rotation only affects confirmation screens"], correct:1, exp:"You need actual state present to verify whether it survives rotation."},
       {q:"Losing a user's typed shipping address after rotation would be...", opts:["Expected, normal behavior","A real, reportable bug","Impossible to happen","Only a cosmetic issue"], correct:1, exp:"Silent data loss on rotation is a genuine, user-impacting defect."}
     ]
@@ -302,9 +302,9 @@ const CHAPTERS = [
         {label:"No — every OS version ever released must be tested equally", correct:false, feedback:"Incorrect — this is impractical; coverage should still be risk-based and prioritized, not exhaustive by default."}
       ]},
     quiz:[
-      {q:"Different OS versions can meaningfully change...", opts:["Nothing relevant to testing","Permission dialogs, notification behavior, and available APIs","Only the app's icon","Only marketing materials"], correct:1, exp:"OS version differences can have real, testable behavioral impact."},
-      {q:"How should OS version testing coverage be prioritized?", opts:["Randomly","Based on real usage analytics of which versions actual users are on","Only the newest version, always","Only the oldest version, always"], correct:1, exp:"Risk-based, analytics-informed prioritization is the professional approach."},
-      {q:"Testing only on the developer's own personal device risks...", opts:["No risk at all","Missing real, meaningfully different behavior on other OS versions in active use","Faster releases with no downside","Nothing — one device is always sufficient"], correct:1, exp:"A single device/version doesn't represent the real, diverse user base."}
+      {q:"Different OS versions can meaningfully change...", opts:["Nothing relevant to testing","Permission dialogs and available APIs","The programming language the app was written in","Only marketing materials"], correct:1, exp:"OS version differences can have real, testable behavioral impact."},
+      {q:"How should OS version testing coverage be prioritized?", opts:["By the newest three versions of each system","By the versions your users have","Only the newest version, always","Only the oldest version, always"], correct:1, exp:"Risk-based, analytics-informed prioritization is the professional approach."},
+      {q:"Testing only on the developer's own personal device risks...", opts:["Getting slower results than an emulator would give you","Missing failures on versions users have","Faster releases with no downside","Nothing — one device is always sufficient"], correct:1, exp:"A single device/version doesn't represent the real, diverse user base."}
     ]
   },
   {
@@ -329,7 +329,7 @@ const CHAPTERS = [
     },
     quiz:[
       {q:"A good offline experience should...", opts:["Hang indefinitely with no explanation","Clearly tell the user what happened and what to do next","Crash immediately","Silently retry forever with no feedback"], correct:1, exp:"Clear, actionable messaging is the standard for offline handling."},
-      {q:"Why simulate slow network conditions, not just full offline?", opts:["It's unnecessary — offline testing covers everything","Slow, unreliable connections are a distinct, common real-world condition worth testing separately","Slow networks never happen in practice","Slow network testing is identical to offline testing"], correct:1, exp:"Degraded-but-connected is a genuinely different, common scenario."},
+      {q:"Why simulate slow network conditions, not just full offline?", opts:["It's unnecessary — offline testing covers everything","Slow connections cause problems of their own","Being offline cannot be simulated on a real phone, only on an emulator","Slow network testing is identical to offline testing"], correct:1, exp:"Degraded-but-connected is a genuinely different, common scenario."},
       {q:"An infinite loading spinner with no error message during a connection failure is...", opts:["Ideal behavior","A poor user experience worth flagging as a bug","Impossible to happen","Only a minor cosmetic issue"], correct:1, exp:"Silent, indefinite hangs are a real, reportable UX failure."}
     ]
   },
@@ -353,8 +353,8 @@ const CHAPTERS = [
       hint:"Use the GPS control to simulate a location change."
     },
     quiz:[
-      {q:"Simulating GPS location changes (instead of physically traveling) is useful because it's...", opts:["Less accurate and not worth doing","Faster, repeatable, and better covers edge cases like zone boundaries","Impossible to do reliably","Only usable on iOS"], correct:1, exp:"Simulated location changes make edge-case testing practical."},
-      {q:"Why explicitly test the FIRST-TIME camera permission flow, not just repeat usage?", opts:["It's the same as repeat usage, no need to test separately","The fresh permission prompt behavior is a distinct, easily-missed path if only pre-granted states are tested","First-time flows never have bugs","Camera permission is requested only once ever, app-wide"], correct:1, exp:"Fresh permission flows are a commonly overlooked distinct test case."},
+      {q:"Simulating GPS location changes (instead of physically traveling) is useful because it's...", opts:["Less accurate and not worth doing","Fast, repeatable and good for edge cases","Impossible to do reliably","More accurate than the signal that a real phone receives"], correct:1, exp:"Simulated location changes make edge-case testing practical."},
+      {q:"Why explicitly test the FIRST-TIME camera permission flow, not just repeat usage?", opts:["It's the same as repeat usage, no need to test separately","The permission prompt appears only on that path","The camera takes longer to start the first time it is used in an app","Camera permission is requested only once ever, app-wide"], correct:1, exp:"Fresh permission flows are a commonly overlooked distinct test case."},
       {q:"A delivery-zone boundary location is a good test case because...", opts:["Boundaries are never actually tested in practice","Edge cases like boundaries are exactly where zone-check logic bugs tend to hide","Boundaries are always handled correctly by default","It's identical to testing the zone's center"], correct:1, exp:"Boundary conditions are classic, high-value edge cases."}
     ]
   },
@@ -380,7 +380,7 @@ const CHAPTERS = [
     },
     quiz:[
       {q:"A failed biometric scan should result in...", opts:["The user being permanently locked out","A clean fallback to password login","An immediate app crash","No feedback of any kind"], correct:1, exp:"Graceful fallback is essential — never leave the user stuck."},
-      {q:"Why is the biometric fallback path often under-tested?", opts:["It's actually always well-tested","Teams tend to focus on the 'magic' success case and skip deliberate failure testing","Fallback paths don't really exist","Biometric login never fails"], correct:1, exp:"This mirrors the general pattern of happy-path bias in testing."},
+      {q:"Why is the biometric fallback path often under-tested?", opts:["It's actually always well-tested","Teams test success and forget failure","Fallback paths don't really exist","The fallback opens only on phones that have no fingerprint reader"], correct:1, exp:"This mirrors the general pattern of happy-path bias in testing."},
       {q:"Testing biometric authentication should cover...", opts:["Only the success path","Both the success path and the failure/fallback path","Neither path — biometrics can't be tested","Only password login, ignoring biometrics"], correct:1, exp:"Both paths need deliberate, explicit verification."}
     ]
   },
@@ -421,7 +421,7 @@ const CHAPTERS = [
       hint:"Use the Battery control to lower the simulated battery to a critical level."
     },
     quiz:[
-      {q:"Why is battery consumption a real quality concern for mobile QA?", opts:["It isn't a real concern","Users directly feel excessive drain, and it's a common reason apps get uninstalled","Battery has nothing to do with app quality","Only developers care about battery"], correct:1, exp:"Battery drain is directly, personally felt by users."},
+      {q:"Why is battery consumption a real quality concern for mobile QA?", opts:["The system blocks updates for apps that use too much battery","Users notice the drain and uninstall the app","Battery has nothing to do with app quality","Only developers care about battery"], correct:1, exp:"Battery drain is directly, personally felt by users."},
       {q:"A common cause of excessive battery drain is...", opts:["Efficient, minimal background activity","Unnecessary background GPS polling or overly frequent network calls","Using accessibility ids","Testing on real devices"], correct:1, exp:"Unneeded background work is a classic battery-drain culprit."},
       {q:"How should a well-designed app behave as battery gets critically low?", opts:["Ignore battery state entirely","Reduce background activity gracefully as battery becomes critical","Immediately crash","Drain the battery faster to finish tasks sooner"], correct:1, exp:"Graceful degradation under low battery is the expected, testable behavior."}
     ]
@@ -444,19 +444,19 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"A mobile crash log/stack trace primarily helps you...", opts:["Ignore the crash","Identify the actual exception and where in the code it occurred","Automatically fix the bug","Replace the need for reproduction steps"], correct:1, exp:"Stack traces pinpoint the technical cause of a crash."},
-      {q:"Why try reproducing a crash on a second device?", opts:["It's not useful","It reveals whether the crash is universal or device-specific, which changes prioritization","Second devices never help","It replaces the need for a crash log"], correct:1, exp:"Universal vs device-specific crashes carry different risk and priority."},
-      {q:"A vague report like 'app crashed during checkout' with no device details is...", opts:["Perfectly actionable as-is","Far less useful than a report with exact device, OS version, and reproduction steps","The ideal way to report any crash","Impossible to improve"], correct:1, exp:"Specific, reproducible detail is what makes a crash report actionable."}
+      {q:"Why try reproducing a crash on a second device?", opts:["It gives the developer a second log, which is needed to fix a crash","It shows if the crash depends on the device","Second devices never help","It replaces the need for a crash log"], correct:1, exp:"Universal vs device-specific crashes carry different risk and priority."},
+      {q:"A vague report like 'app crashed during checkout' with no device details is...", opts:["Perfectly actionable as-is","Hard to act on","The ideal way to report any crash","Good enough if the severity is set to Critical"], correct:1, exp:"Specific, reproducible detail is what makes a crash report actionable."}
     ]
   },
   {
     id:"c20", num:20, title:"Appium Automation Mission — Automate Mobile Login", eyebrow:"Sector: Appium",
     badge:"Mobile Automation Engineer",
     story:"The Handler: <b>\u201cLast stop before your final assessment. Automate a real mobile login flow, start to finish.\u201d</b>",
-    objectives:["Write a complete Appium test method using capabilities and locators","Apply Page Object Model principles to a mobile test, as in Case File 09","Assert a mobile login flow completed successfully"],
-    explainHTML:`<p>A complete Appium login test configures capabilities, locates elements by accessibility id, performs the tap/sendKeys interactions, then asserts success — exactly the same overall shape as the Selenium tests from Case File 09, applied to mobile.</p>`,
-    tip:"The Page Object Model discipline from Case File 09 applies directly to Appium — a MobileLoginPage class keeps mobile locators just as centralized and maintainable as their web equivalents.",
-    mistake:"Writing raw Appium calls scattered directly inside test methods instead of applying the same Page Object Model discipline used for web automation in Case File 09.",
-    example:"A MobileLoginPage.loginAs(email, password) method mirrors exactly the LoginPage pattern built in Case File 09's real automation framework.",
+    objectives:["Write a complete Appium test method using capabilities and locators","Apply Page Object Model principles to a mobile test, as in the Selenium module","Assert a mobile login flow completed successfully"],
+    explainHTML:`<p>A complete Appium login test configures capabilities, locates elements by accessibility id, performs the tap/sendKeys interactions, then asserts success — exactly the same overall shape as the Selenium tests from the Selenium module, applied to mobile.</p>`,
+    tip:"The Page Object Model discipline from the Selenium module applies directly to Appium — a MobileLoginPage class keeps mobile locators just as centralized and maintainable as their web equivalents.",
+    mistake:"Writing raw Appium calls scattered directly inside test methods instead of applying the same Page Object Model discipline used for web automation in the Selenium module.",
+    example:"A MobileLoginPage.loginAs(email, password) method mirrors exactly the LoginPage pattern built in the Selenium module's real automation framework.",
     activity:{ type:"codelab", instructions:"Write a complete Appium login test method, using accessibility id locators and an assertion.",
       task:"Write a @Test method that finds the email field (accessibility id \"email-field\") and password field (accessibility id \"password-field\") via sendKeys, taps the login button (accessibility id \"login-button\"), then asserts the resulting screen title equals \"Products\".",
       starterCode:"@Test\npublic void mobileLoginSucceeds() {\n    // your code here\n}",
@@ -469,9 +469,9 @@ const CHAPTERS = [
         {regex:/Assert\.assertEquals\s*\([\s\S]*?"Products"/, label:"Asserts the resulting screen title equals \"Products\""}
       ]},
     quiz:[
-      {q:"An Appium mobile test's overall shape compared to a Selenium web test is...", opts:["Completely unrelated","Very similar — configure, locate, interact, assert — just applied to mobile","Impossible to compare","Only usable for iOS"], correct:1, exp:"Appium deliberately mirrors Selenium's WebDriver-based approach."},
-      {q:"Applying Page Object Model to Appium tests means...", opts:["Avoiding classes entirely","Centralizing mobile locators and actions into dedicated page classes, just like web POM","Writing raw Appium calls in every test","POM doesn't apply to mobile"], correct:1, exp:"The same maintainability benefits from Case File 09 apply directly to mobile."},
-      {q:"This mission's structure most closely mirrors which Case File 09 concept?", opts:["SQL Lab","The real LoginTest.java Page-Object-based Selenium test","The SQL database schema","Postman collections"], correct:1, exp:"The same login-automation pattern is reapplied here for mobile."}
+      {q:"An Appium mobile test's overall shape compared to a Selenium web test is...", opts:["Completely unrelated","Very similar: locate, interact, assert","Impossible to compare","Different, because every step is based on screen coordinates"], correct:1, exp:"Appium deliberately mirrors Selenium's WebDriver-based approach."},
+      {q:"Applying Page Object Model to Appium tests means...", opts:["Keeping one test class for each screen, with the locators inside","Keeping locators and actions in page classes","Writing raw Appium calls in every test","POM doesn't apply to mobile"], correct:1, exp:"The same maintainability benefits from the Selenium module apply directly to mobile."},
+      {q:"A mobile checkout test repeats the same locators in six files. What do you change first?", opts:["Replace each locator with screen coordinates","Move them into one page object","Copy the newest version of the locators into all six files","Merge the six files into one long test that runs in order"], correct:1, exp:"With a page object, a changed screen means one edit instead of six."}
     ]
   }
 ];
@@ -545,7 +545,7 @@ const BOSS_STAGES = [
 
 return {
   lead: "Your tenth assignment as a QA OPS recruit. Learn Android, iOS, and Appium mobile automation — hands-on, using a real interactive phone simulator.",
-  brief: "by the end of this case file you'll understand mobile app architecture, be able to manually test gestures, permissions, connectivity, and hardware-integration scenarios, and know how Appium extends your Selenium skills from Case File 09 to mobile automation.",
+  brief: "by the end of this module you'll understand mobile app architecture, be able to manually test gestures, permissions, connectivity, and hardware-integration scenarios, and know how Appium extends your Selenium skills from the Selenium module to mobile automation.",
   outcomes: ["20 hands-on chapters, most practiced through a real interactive phone simulator","Appium Code Lab exercises applying Page Object Model to mobile automation","A Final Boss production-readiness assessment across Android, iOS, and automation"],
   chapters: CHAPTERS,
   final: { title: "NimbusCart Mobile — Production Readiness Assessment", stages: BOSS_STAGES,

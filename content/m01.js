@@ -1,10 +1,10 @@
-/* Case File 01. Content only: the engine lives in js/lesson.js and js/widgets.js. */
+/* m01. Content only: the engine lives in js/lesson.js and js/widgets.js. */
 QA.module("m01", function (h) {
 const CHAPTERS = [
   {
     id: "l1", num: 1, title: "What Is Software?",
     eyebrow: "Sector: Basics",
-    story: "The Handler drops a thin folder on the table. <b>\u201cBefore you can test anything, recruit, you need to know exactly what you're testing.\u201d</b> Case File 01 begins with the most basic question in the business.",
+    story: "The Handler drops a thin folder on the table. <b>\u201cBefore you can test anything, recruit, you need to know exactly what you're testing.\u201d</b> This module begins with the most basic question in the business.",
     objectives: [
       "Define software in plain, non-technical language",
       "Tell software apart from hardware",
@@ -37,7 +37,7 @@ const CHAPTERS = [
         exp:"The motherboard, cable, and graphics card are all physical hardware. The banking app is code running on the hardware — that's software." },
       { q:"What's the best plain-language definition of software?", opts:["Any device with a screen","Instructions that tell hardware what to do","The box a program comes in","A brand of computer"], correct:1,
         exp:"Software is instructions (code) — it directs hardware on what to do." },
-      { q:"Which pair correctly matches hardware with the software running on it?", opts:["Keyboard ↔ Keyboard","Phone (hardware) ↔ WhatsApp (software)","RAM ↔ RAM","Mouse ↔ Mouse"], correct:1,
+      { q:"Which pair correctly matches hardware with the software running on it?", opts:["Keyboard ↔ Keyboard","Phone ↔ WhatsApp","Web browser ↔ Operating system","Mouse ↔ Mouse"], correct:1,
         exp:"A phone is the physical device; WhatsApp is the code running on top of it." }
     ]
   },
@@ -71,7 +71,7 @@ const CHAPTERS = [
       ]
     },
     quiz:[
-      { q:"Which best defines quality?", opts:["Having the most features","Being the most expensive","Meeting real needs and expectations reliably","Winning design awards"], correct:2,
+      { q:"Which best defines quality?", opts:["Having the most features","Being the most expensive","Meeting real needs reliably","Passing every test the team wrote before release"], correct:2,
         exp:"Quality is about reliably meeting the needs it was built for — not price or feature count." },
       { q:"True or false: a cheap product can have higher quality than an expensive one.", opts:["True — quality is about fitness for purpose","False — price always determines quality"], correct:0,
         exp:"A cheap product that reliably does its job can absolutely out-perform an expensive one that doesn't." },
@@ -152,7 +152,7 @@ const CHAPTERS = [
       instructions:"This is a mock checkout screen for the fictional store <b>NimbusCart</b>. Click on anything that looks wrong."
     },
     quiz:[
-      { q:"What is a bug, precisely?", opts:["Any line of code","A gap between expected and actual behavior","A crash only","A missing feature"], correct:1, exp:"A bug is any mismatch between what should happen and what actually happens — not just crashes." },
+      { q:"What is a bug, precisely?", opts:["Any line of code","A gap between expected and actual behavior","Any behavior that a user finds confusing or slow","A missing feature"], correct:1, exp:"A bug is any mismatch between what should happen and what actually happens — not just crashes." },
       { q:"Why do bugs happen even with skilled developers?", opts:["Developers are usually careless","Software complexity + human error make bugs inevitable","Bugs are added on purpose","Only junior developers write bugs"], correct:1, exp:"Complexity and normal human error make some bugs unavoidable — that's the whole reason QA exists." },
       { q:"Which of these is a common bug cause?", opts:["A requirement that was never clearly written down","Using a fast internet connection","Having too many testers","Writing comments in code"], correct:0, exp:"Unclear requirements are one of the most common root causes of bugs." }
     ]
@@ -181,7 +181,7 @@ const CHAPTERS = [
     },
     quiz:[
       { q:"What's the difference between testing and debugging?", opts:["They're the same thing","Testing finds issues; debugging fixes them","Debugging finds issues; testing fixes them","Testing is only done by developers"], correct:1, exp:"Testers find and report defects; developers debug — investigate and fix the root cause." },
-      { q:"Testing can prove a system has zero bugs.", opts:["True","False — testing can only show defects exist, never prove their total absence"], correct:1, exp:"This is a foundational testing principle: testing shows presence of defects, not absence." },
+      { q:"Testing can prove a system has zero bugs.", opts:["True","False"], correct:1, exp:"This is a foundational testing principle: testing shows presence of defects, not absence." },
       { q:"Why do engineers load-test a bridge before opening it?", opts:["To guarantee it will never fail","To build strong evidence it's safe for its intended use","Because it's required by tradition","To make the bridge look better"], correct:1, exp:"Testing builds confidence/evidence — it doesn't issue guarantees." }
     ]
   },
@@ -244,9 +244,9 @@ const CHAPTERS = [
       ]
     },
     quiz:[
-      { q:"What does a QA engineer mainly produce, besides pass/fail results?", opts:["Marketing copy","Clear, reproducible bug reports and test coverage","Company financial reports","Hardware designs"], correct:1, exp:"Bug reports and test coverage are core QA deliverables." },
+      { q:"What does a QA engineer mainly produce, besides pass/fail results?", opts:["Working fixes for the defects found during testing","Clear bug reports and test coverage","Company financial reports","Hardware designs"], correct:1, exp:"Bug reports and test coverage are core QA deliverables." },
       { q:"When should QA ideally get involved in a project?", opts:["Only after the code is finished","From the requirements stage onward","Only during the final week","Never — QA is optional"], correct:1, exp:"Early involvement lets QA catch issues while they're cheap to fix." },
-      { q:"True or false: automation replaces the need for human testers entirely.", opts:["True","False — automation handles repetitive checks, humans handle exploratory and judgment-based testing"], correct:1, exp:"Automation is a tool that frees testers for higher-value work, not a full replacement." }
+      { q:"True or false: automation replaces the need for human testers entirely.", opts:["True","False"], correct:1, exp:"Automation is a tool that frees testers for higher-value work, not a full replacement." }
     ]
   },
   {
@@ -279,7 +279,7 @@ const CHAPTERS = [
     },
     quiz:[
       { q:"Which phase comes immediately after Design in the SDLC?", opts:["Deployment","Development","Maintenance","Requirements"], correct:1, exp:"After planning the design, the team writes the actual code — Development." },
-      { q:"QA's involvement in the SDLC is best described as...", opts:["Limited only to the Testing phase","Spread across nearly every phase, from requirements to maintenance","Only happening after deployment","Not part of the SDLC at all"], correct:1, exp:"QA touches requirements review, design risk-flagging, testing, and post-release maintenance." },
+      { q:"QA's involvement in the SDLC is best described as...", opts:["Limited only to the Testing phase","Present in nearly every phase","Only happening after deployment","Concentrated in Testing, with a sign-off after deployment"], correct:1, exp:"QA touches requirements review, design risk-flagging, testing, and post-release maintenance." },
       { q:"What happens in the Maintenance phase?", opts:["Writing the first line of code","Gathering initial requirements","Fixing issues and improving the product after launch","Designing the UI for the first time"], correct:2, exp:"Maintenance is ongoing fixes and improvements after the software is live." }
     ]
   },
@@ -314,7 +314,7 @@ const CHAPTERS = [
     quiz:[
       { q:"Which STLC phase comes right before Test Execution?", opts:["Test Closure","Environment Setup","Requirement Analysis","Test Planning"], correct:1, exp:"The environment must be ready before tests can be executed." },
       { q:"What's the main purpose of the Test Closure phase?", opts:["Writing the first test case","Summarizing results and evaluating coverage after execution", "Setting up test servers","Analyzing requirements for the first time"], correct:1, exp:"Test Closure wraps up the cycle with a summary and lessons learned." },
-      { q:"Where does STLC fit relative to the SDLC?", opts:["It replaces the SDLC entirely","It's a separate, unrelated process","It's the tester-focused process nested mainly within the SDLC's Testing phase","It only happens before the SDLC starts"], correct:2, exp:"STLC is the detailed testing process that lives inside (and around) the SDLC's Testing phase." }
+      { q:"Where does STLC fit relative to the SDLC?", opts:["It starts once the SDLC ends and covers support after release","It's a separate, unrelated process","It sits mainly inside the SDLC's Testing phase","It only happens before the SDLC starts"], correct:2, exp:"STLC is the detailed testing process that lives inside (and around) the SDLC's Testing phase." }
     ]
   },
   {
@@ -353,17 +353,17 @@ const CHAPTERS = [
     quiz:[
       { q:"What's the difference between severity and priority?", opts:["They mean the same thing","Severity = how bad the damage is; priority = how urgently to fix it","Severity is set by QA, priority never matters","Priority is only used by developers"], correct:1, exp:"Severity measures impact; priority measures urgency to fix — they can differ." },
       { q:"What is regression testing?", opts:["Testing a brand-new feature for the first time","Re-testing existing features to confirm a change didn't break them","Deleting old test cases","Testing only on Fridays"], correct:1, exp:"Regression testing protects previously working functionality after changes." },
-      { q:"How does QA differ from QC?", opts:["They're identical","QA is process-focused prevention; QC is product-focused detection","QC happens before QA always","QA only applies to hardware"], correct:1, exp:"QA aims to prevent defects through good process; QC inspects the product to find defects." }
+      { q:"How does QA differ from QC?", opts:["QA tests the product by hand; QC tests it with automated tools","QA prevents defects; QC detects them","QC happens before QA always","QA only applies to hardware"], correct:1, exp:"QA aims to prevent defects through good process; QC inspects the product to find defects." }
     ]
   }
 ];
 
 const BOSS_QUESTIONS = [
   { q:"What best defines software?", opts:["A physical circuit board","Instructions that tell hardware what to do","Any object with a screen","A brand name"], correct:1, exp:"Software is code/instructions directing hardware." },
-  { q:"Quality is best described as...", opts:["The most expensive option","Fitness for purpose / meeting real expectations","Having the most features","Winning design awards"], correct:1, exp:"Quality means reliably meeting real needs, not price or feature count." },
+  { q:"Quality is best described as...", opts:["The most expensive option","Meeting real expectations","Having the most features","Having no known defects on the day of release"], correct:1, exp:"Quality means reliably meeting real needs, not price or feature count." },
   { q:"Which is NOT one of the software quality dimensions covered?", opts:["Usability","Security","Popularity","Portability"], correct:2, exp:"Popularity isn't a recognized quality dimension — usability, security, and portability are." },
   { q:"Why do bugs happen even with skilled teams?", opts:["Developers are careless on purpose","Complexity and normal human error make some bugs inevitable","Bugs are added intentionally","Only beginners cause bugs"], correct:1, exp:"Human error plus real-world complexity make some defects unavoidable." },
-  { q:"Testing can prove a system is 100% bug-free.", opts:["True","False — testing shows the presence of defects, never their total absence"], correct:1, exp:"A founding testing principle: testing builds confidence, not proof of zero bugs." },
+  { q:"Testing can prove a system is 100% bug-free.", opts:["True","False"], correct:1, exp:"A founding testing principle: testing builds confidence, not proof of zero bugs." },
   { q:"A bug is generally cheapest to fix when caught...", opts:["In production, after release","As early as possible — ideally at requirements","During a live marketing campaign","It never matters when"], correct:1, exp:"The earlier a defect is caught, the cheaper it is to fix." },
   { q:"Which is a myth about QA engineers?", opts:["They write reproducible bug reports","They only test at the very end, with zero earlier involvement","They automate repetitive checks","They advocate for the end user"], correct:1, exp:"Good QA is involved from requirements onward — not just at the end." },
   { q:"Put this in SDLC order: which comes first?", opts:["Development","Requirements","Testing","Deployment"], correct:1, exp:"Requirements come first — you must know what to build before designing or coding it." },
@@ -373,7 +373,7 @@ const BOSS_QUESTIONS = [
 
 return {
   lead: "Your first assignment as a QA OPS recruit. No prior technical knowledge required — just pay attention, and think like an investigator.",
-  brief: "by the end of this case file you'll be able to explain what software and software quality are, why bugs happen, what testing actually is, why QA matters to a business, who a QA engineer is day-to-day, the SDLC and STLC at a high level, and the core vocabulary the whole industry uses.",
+  brief: "by the end of this module you'll be able to explain what software and software quality are, why bugs happen, what testing actually is, why QA matters to a business, who a QA engineer is day-to-day, the SDLC and STLC at a high level, and the core vocabulary the whole industry uses.",
   outcomes: ["Learn by doing — every lesson has a hands-on activity, not just reading","Earn XP, level up, and unlock achievement badges as you go","Finish with a Final Case Review boss challenge and a certificate"],
   chapters: CHAPTERS,
   final: { title: "Final case review", questions: BOSS_QUESTIONS,

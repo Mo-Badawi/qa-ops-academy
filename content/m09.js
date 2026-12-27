@@ -1,13 +1,13 @@
-/* Case File 09. Content only: the engine lives in js/lesson.js and js/widgets.js. */
+/* m09. Content only: the engine lives in js/lesson.js and js/widgets.js. */
 QA.module("m09", function (h) {
 const CHAPTERS = [
   {
     id:"c1", num:1, title:"Introduction to Automation Testing", eyebrow:"Sector: Automation Foundations",
     badge:"Automation Recruit",
-    story:"The Handler opens Case File 09 — the biggest yet. <b>\u201cEverything you've tested by hand, recruit, a script can now do for you, every night, while you sleep.\u201d</b>",
+    story:"The Handler opens the Selenium module — the biggest yet. <b>\u201cEverything you've tested by hand, recruit, a script can now do for you, every night, while you sleep.\u201d</b>",
     objectives:["Define automation testing","Understand what automation actually replaces","Recognize automation as a tool, not a universal solution"],
     explainHTML:`<p><strong>Automation testing</strong> uses code to execute test steps and verify results automatically, instead of a human clicking through them by hand. It shines for repetitive, stable, high-value checks run frequently — like a full regression suite before every release.</p>`,
-    tip:"Automation multiplies your existing manual testing skill — it doesn't replace the judgment you built in Case Files 01-08.",
+    tip:"Automation multiplies your existing manual testing skill — it doesn't replace the judgment you built in the earlier modules.",
     mistake:"Believing automation eliminates the need for manual testing entirely — exploratory, usability, and one-off investigation work still need a human.",
     example:"NimbusCart's login flow gets tested by a human once, deeply — then automated so it's re-verified automatically on every single future code change.",
     activity:{ type:"decision", instructions:"Decide the correct framing for automation testing.",
@@ -19,7 +19,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Automation testing is best suited for...", opts:["One-off exploratory investigation","Repetitive, stable checks run frequently","Judging visual design quality","Replacing all human testers"], correct:1, exp:"Automation shines on repeated, stable, high-value regression checks."},
-      {q:"What does automation NOT replace?", opts:["Nothing — it replaces everything","Human judgment for exploratory, usability, and new-feature testing","The need for a computer","HTTP requests"], correct:1, exp:"Human judgment remains essential for exploratory and usability work."},
+      {q:"What does automation NOT replace?", opts:["Nothing — it replaces everything","Human judgment in exploratory testing","The need for a computer","Regression runs before each release of the product"], correct:1, exp:"Human judgment remains essential for exploratory and usability work."},
       {q:"NimbusCart's login flow being automated after being manually tested once means...", opts:["It will never be manually tested again for any reason","It's now automatically re-verified on every future code change","The API no longer needs testing","Manual testing was wasted effort"], correct:1, exp:"Automation extends the value of that initial manual investigation into ongoing, repeated verification."}
     ]
   },
@@ -43,8 +43,8 @@ const CHAPTERS = [
         {label:"Judging whether a new icon 'feels right' visually", bucket:1}
       ]},
     quiz:[
-      {q:"Automation ROI is strongest for tests that are...", opts:["Run once, ever","Stable, repeated often, and high-value to re-verify","Only visual/subjective","Impossible to automate"], correct:1, exp:"Frequent, stable, valuable checks are exactly where automation pays off."},
-      {q:"Why is automating a UI that changes daily a poor investment?", opts:["It isn't — automate everything immediately","The script will constantly break and need rewriting, often faster than it saves time","Daily-changing UIs can't be tested at all","Automation is always a poor investment"], correct:1, exp:"Constant script maintenance can outweigh the time automation saves."},
+      {q:"Automation ROI is strongest for tests that are...", opts:["New, still changing and hard to describe in steps","Stable, valuable and repeated often","Only visual/subjective","Impossible to automate"], correct:1, exp:"Frequent, stable, valuable checks are exactly where automation pays off."},
+      {q:"Why is automating a UI that changes daily a poor investment?", opts:["It isn't — automate everything immediately","The script breaks faster than it saves time","Daily-changing UIs can't be tested at all","The browser caches the old screen, so the test never sees the change"], correct:1, exp:"Constant script maintenance can outweigh the time automation saves."},
       {q:"A one-time data migration check is generally...", opts:["An excellent automation candidate","A poor automation candidate, since it won't be repeated","Impossible to test","Always automated by default"], correct:1, exp:"The scripting investment likely won't be recovered for a one-off check."}
     ]
   },
@@ -67,9 +67,9 @@ const CHAPTERS = [
         {regex:/return\s+/, label:"Uses a return statement"}
       ]},
     quiz:[
-      {q:"A Java method's return type must...", opts:["Never be specified","Match what the method actually returns","Always be void","Always be a String"], correct:1, exp:"Java enforces that the declared and actual return types match."},
-      {q:"String email = \"a@b.com\"; declares...", opts:["A method","A typed variable holding a String value","A class","An import statement"], correct:1, exp:"This is a basic typed variable declaration."},
-      {q:"Why give methods descriptive names like loginAsShopper()?", opts:["It doesn't matter","Readable names make code far easier to understand and maintain later","Java requires descriptive names","Short names are always better"], correct:1, exp:"Clear naming is essential for long-term code maintainability."}
+      {q:"A Java method's return type must...", opts:["Never be specified","Match what the method returns","Match the type of the method's first parameter","Always be a String"], correct:1, exp:"Java enforces that the declared and actual return types match."},
+      {q:"String email = \"a@b.com\"; declares...", opts:["A method","A variable of type String","A constant that cannot be changed later","An import statement"], correct:1, exp:"This is a basic typed variable declaration."},
+      {q:"Why give methods descriptive names like loginAsShopper()?", opts:["The compiler can find unused methods by looking at their names","The code is easier to read and maintain","Java requires descriptive names","Short names are always better"], correct:1, exp:"Clear naming is essential for long-term code maintainability."}
     ]
   },
   {
@@ -89,9 +89,9 @@ const CHAPTERS = [
         {term:"Constructor", def:"A special method that initializes a new object"}
       ]},
     quiz:[
-      {q:"A class is best described as...", opts:["A single value","A blueprint defining fields and methods","A running program","An error message"], correct:1, exp:"Classes are blueprints/types; objects are actual instances."},
-      {q:"new LoginPage(driver) does what?", opts:["Deletes a class","Creates a real object instance of the LoginPage class","Defines a new method","Runs a test"], correct:1, exp:"'new' instantiates an actual object from the class blueprint."},
-      {q:"Page Object Model classes like LoginPage are examples of...", opts:["Variables","Classes representing real objects (instances) used in tests","Return types only","Java keywords"], correct:1, exp:"Each Page Object is a class; each usage in a test creates an object."}
+      {q:"A class is best described as...", opts:["A list of tests that are run one after another","A blueprint of fields and methods","A running program","An error message"], correct:1, exp:"Classes are blueprints/types; objects are actual instances."},
+      {q:"new LoginPage(driver) does what?", opts:["Deletes a class","Creates an object of the LoginPage class","Defines a new method","Opens the login page in a new browser window"], correct:1, exp:"'new' instantiates an actual object from the class blueprint."},
+      {q:"Page Object Model classes like LoginPage are examples of...", opts:["Interfaces that Selenium provides for every web page","Classes whose objects are used in tests","Return types only","Java keywords"], correct:1, exp:"Each Page Object is a class; each usage in a test creates an object."}
     ]
   },
   {
@@ -111,9 +111,9 @@ const CHAPTERS = [
         {front:"BasePage", back:"The shared parent class every Page Object extends, holding common wait/click helpers."}
       ]},
     quiz:[
-      {q:"Inheritance's main benefit is...", opts:["Making code slower","Reusing shared fields/methods across classes, avoiding duplication","Deleting unused classes","Hiding all methods"], correct:1, exp:"Inheritance centralizes shared behavior in one parent class."},
+      {q:"Inheritance's main benefit is...", opts:["Letting two classes change each other's private fields","Sharing code between classes","Deleting unused classes","Hiding all methods"], correct:1, exp:"Inheritance centralizes shared behavior in one parent class."},
       {q:"public class LoginPage extends BasePage means...", opts:["LoginPage replaces BasePage entirely","LoginPage inherits BasePage's fields and methods","BasePage is deleted","LoginPage cannot have its own methods"], correct:1, exp:"extends establishes the inheritance relationship."},
-      {q:"Why avoid duplicating wait/click helpers across every Page Object?", opts:["Duplication is actually preferred","A shared BasePage avoids repeated, inconsistent copies that are harder to maintain","Java forbids duplicated methods","It has no real downside"], correct:1, exp:"Centralizing shared logic in BasePage keeps the framework maintainable."}
+      {q:"Why avoid duplicating wait/click helpers across every Page Object?", opts:["Duplication is actually preferred","One shared copy is easier to maintain","Java forbids duplicated methods","Each copy opens its own browser, which slows down the suite"], correct:1, exp:"Centralizing shared logic in BasePage keeps the framework maintainable."}
     ]
   },
   {
@@ -134,8 +134,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"driver.findElements() (plural) returns what if nothing matches?", opts:["null","An empty List","An exception is always thrown","A single WebElement"], correct:1, exp:"findElements never throws for zero matches — it returns an empty List."},
-      {q:"try/catch is used to...", opts:["Always crash the test immediately","Handle an exception gracefully instead of letting it crash the test","Skip writing tests entirely","Replace all loops"], correct:1, exp:"try/catch lets you respond to expected failure conditions cleanly."},
-      {q:"Why prefer findElements() over findElement() when just checking existence?", opts:["There's no difference","findElement() throws an exception if nothing matches, which findElements() avoids","findElement() is always faster","findElements() only works once"], correct:1, exp:"findElements() returning an empty list is easier to handle than a thrown exception."}
+      {q:"try/catch is used to...", opts:["Always crash the test immediately","Handle an exception without a crash","Skip writing tests entirely","Repeat a step until it passes or the time runs out"], correct:1, exp:"try/catch lets you respond to expected failure conditions cleanly."},
+      {q:"Why prefer findElements() over findElement() when just checking existence?", opts:["It waits longer for the element before it gives up and reports a failure","It returns an empty list instead of throwing","findElement() is always faster","findElements() only works once"], correct:1, exp:"findElements() returning an empty list is easier to handle than a thrown exception."}
     ]
   },
   {
@@ -156,7 +156,7 @@ const CHAPTERS = [
         {label:"testng.xml", detail:"Defines the test suite — which classes run, and how (e.g. parallel)."}
       ]},
     quiz:[
-      {q:"pom.xml is used to...", opts:["Store test data only","Declare dependencies and build configuration for the project","Run the browser directly","Replace Java entirely"], correct:1, exp:"pom.xml is Maven's central project configuration file."},
+      {q:"pom.xml is used to...", opts:["List the test classes in the order they should run","Declare dependencies and build settings","Run the browser directly","Replace Java entirely"], correct:1, exp:"pom.xml is Maven's central project configuration file."},
       {q:"Reusable Page Object classes should live in...", opts:["src/test/java","src/main/java","pom.xml directly","testng.xml"], correct:1, exp:"Reusable framework code belongs in src/main/java, separate from tests."},
       {q:"Why keep src/main and src/test clearly separate?", opts:["It's arbitrary and doesn't matter","It keeps reusable framework code distinct from the tests that use it","Java requires exactly this split for compilation","test code can't use main code otherwise"], correct:1, exp:"This separation is a core, meaningful convention for framework maintainability."}
     ]
@@ -179,9 +179,9 @@ const CHAPTERS = [
         {regex:/driver\.get\s*\(\s*"http:\/\/localhost:3000\/shop\/login\.html"\s*\)/, label:"Navigates with driver.get(\"http://localhost:3000/shop/login.html\")"}
       ]},
     quiz:[
-      {q:"WebDriver is best described as...", opts:["A type of test data","Selenium's interface for controlling a real browser","A Java collection","A Maven plugin"], correct:1, exp:"WebDriver is the core interface for browser automation."},
-      {q:"driver.get(url) does what?", opts:["Deletes the browser","Navigates the browser to the given URL","Takes a screenshot","Closes the browser"], correct:1, exp:"get() loads the specified URL in the browser."},
-      {q:"Why is forgetting driver.quit() a problem?", opts:["It isn't a problem","It leaves orphaned browser processes running, wasting resources","It deletes test results","It's required by Java syntax"], correct:1, exp:"Unclosed browser instances accumulate and waste system resources."}
+      {q:"WebDriver is best described as...", opts:["A type of test data","Selenium's interface for controlling a browser","A Java collection","A browser extension that records what a tester clicks and types"], correct:1, exp:"WebDriver is the core interface for browser automation."},
+      {q:"driver.get(url) does what?", opts:["Deletes the browser","Opens the given URL","Sends a GET request without a browser","Closes the browser"], correct:1, exp:"get() loads the specified URL in the browser."},
+      {q:"Why is forgetting driver.quit() a problem?", opts:["The next test starts with the same login session","Browser processes keep running","It deletes test results","It's required by Java syntax"], correct:1, exp:"Unclosed browser instances accumulate and waste system resources."}
     ]
   },
   {
@@ -203,7 +203,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"The fastest, least brittle locator strategy, when available, is...", opts:["Positional XPath","By.id","Random guessing","By.className only, ignoring ids"], correct:1, exp:"IDs are typically unique and stable, making them the preferred locator."},
-      {q:"XPath is especially useful when you need to...", opts:["Locate purely by a stable id","Locate by visible text or complex relationships CSS can't express","Avoid ever using Selenium","Skip writing locators entirely"], correct:1, exp:"XPath's text() and axis navigation cover cases CSS selectors can't."},
+      {q:"XPath is especially useful when you need to...", opts:["Locate purely by a stable id","Locate by visible text","Locate an element in the shortest possible time","Skip writing locators entirely"], correct:1, exp:"XPath's text() and axis navigation cover cases CSS selectors can't."},
       {q:"Why avoid a locator based on visual position (like 'the 3rd div')?", opts:["Positional locators are always best","It breaks the moment the page layout changes even slightly","Position never changes","CSS can't express position at all"], correct:1, exp:"Positional locators are extremely brittle to layout changes."}
     ]
   },
@@ -227,8 +227,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"sendKeys() is used to...", opts:["Click a button","Type text into a field","Delete an element","Take a screenshot"], correct:1, exp:"sendKeys() simulates typing into a field."},
-      {q:"What happens if you forget .clear() before .sendKeys()?", opts:["Nothing, it's identical","New text is appended to whatever was already in the field","The test always fails","The field is deleted"], correct:1, exp:"Without clearing, sendKeys() appends rather than replaces."},
-      {q:"element.click() is used for...", opts:["Only text fields","Buttons, checkboxes, and radio buttons","Only screenshots","Only dropdowns"], correct:1, exp:"click() works on any clickable element, including checkboxes and radio buttons."}
+      {q:"What happens if you forget .clear() before .sendKeys()?", opts:["Nothing, it's identical","The new text is added to the old text","The test always fails","The new text is ignored until the field loses focus"], correct:1, exp:"Without clearing, sendKeys() appends rather than replaces."},
+      {q:"element.click() is used for...", opts:["Only text fields","Buttons, checkboxes and radio buttons","Only screenshots","Submitting a form by pressing Enter in a field"], correct:1, exp:"click() works on any clickable element, including checkboxes and radio buttons."}
     ]
   },
   {
@@ -250,7 +250,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Java's Select class works on...", opts:["Any clickable element","Only native <select> HTML dropdowns","Only tables","Only checkboxes"], correct:1, exp:"Select specifically wraps real <select> elements."},
-      {q:"If Select throws an error on what looks like a dropdown, it's likely...", opts:["A Selenium bug","A custom JavaScript dropdown, not a real <select>","Always a locator typo","Impossible to happen"], correct:1, exp:"Custom dropdowns need regular click()-based interaction instead of Select."},
+      {q:"If Select throws an error on what looks like a dropdown, it's likely...", opts:["A <select> whose options were loaded after the page","A custom dropdown, not a real <select>","Always a locator typo","Impossible to happen"], correct:1, exp:"Custom dropdowns need regular click()-based interaction instead of Select."},
       {q:"Tables are typically automated by...", opts:["Using the Select class","Locating rows and iterating over the resulting List","A special TableElement type built into Selenium","They can't be automated"], correct:1, exp:"Row-based List iteration is the standard approach for tables."}
     ]
   },
@@ -272,8 +272,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Why can't Selenium find an element inside an iframe by default?", opts:["It always can, no switching needed","Selenium's focus must first switch into that iframe's context","iframes are invisible to HTML entirely","It's a bug in Selenium"], correct:1, exp:"switchTo().frame() is required before interacting with iframe content."},
-      {q:"driver.switchTo().alert().accept() does what?", opts:["Dismisses a browser alert","Accepts (confirms) a native browser alert dialog","Switches to a new tab","Closes the browser"], correct:1, exp:"accept() confirms/accepts the currently displayed native alert."},
-      {q:"Forgetting switchTo().defaultContent() after working in an iframe causes...", opts:["No effect at all","Confusing 'element not found' errors on subsequent main-page steps","The browser to close","An immediate crash"], correct:1, exp:"Selenium's focus stays in the iframe context until explicitly switched back."}
+      {q:"driver.switchTo().alert().accept() does what?", opts:["Dismisses a browser alert","Confirms a native alert","Switches to a new tab","Reads the alert text and leaves the alert open"], correct:1, exp:"accept() confirms/accepts the currently displayed native alert."},
+      {q:"Forgetting switchTo().defaultContent() after working in an iframe causes...", opts:["The iframe being reloaded each time the test looks for an element","'Element not found' errors on the main page","The browser to close","An immediate crash"], correct:1, exp:"Selenium's focus stays in the iframe context until explicitly switched back."}
     ]
   },
   {
@@ -297,7 +297,7 @@ const CHAPTERS = [
         {regex:/Thread\.sleep/, label:"Avoids Thread.sleep() (a fixed, unreliable wait)"}
       ]},
     quiz:[
-      {q:"Why is Thread.sleep() considered bad practice for waiting?", opts:["It's actually the best approach","It's slow on fast pages and still unreliable on slow ones — a fixed duration either way","It's forbidden by Java syntax","It only works once per test"], correct:1, exp:"Fixed sleeps don't adapt to actual page conditions."},
+      {q:"Why is Thread.sleep() considered bad practice for waiting?", opts:["It's actually the best approach","It is too long for fast pages, too short for slow ones","It's forbidden by Java syntax","It stops the browser as well, so the page cannot finish loading in the meantime"], correct:1, exp:"Fixed sleeps don't adapt to actual page conditions."},
       {q:"An explicit WebDriverWait does what?", opts:["Waits a fixed amount of time regardless of conditions","Polls repeatedly until a real condition is true, or times out","Immediately fails every time","Replaces the need for locators"], correct:1, exp:"Explicit waits check the actual condition repeatedly, not a blind timer."},
       {q:"ExpectedConditions.elementToBeClickable checks that an element is...", opts:["Only present in the DOM, nothing else","Visible AND enabled, ready to actually be clicked","Deleted","Inside an iframe"], correct:1, exp:"Clickability requires both visibility and being enabled."}
     ]
@@ -320,8 +320,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Why capture a screenshot at the moment of test failure?", opts:["It's not useful","The page can look completely different by the time you investigate later","Screenshots replace the need for stack traces","It slows down debugging"], correct:1, exp:"Failure-moment evidence is often impossible to reconstruct later."},
-      {q:"A stack trace primarily helps you...", opts:["Ignore the failure","Identify exactly which line and exception caused the failure","Automatically fix the bug","Skip the test permanently"], correct:1, exp:"Stack traces pinpoint the real failure location."},
-      {q:"NoSuchElementException on a previously passing locator most commonly means...", opts:["A random, unexplainable glitch","The element's actual id/locator likely changed in the real page","The internet is down","Selenium itself is broken"], correct:1, exp:"A changed id is the most common, most worth-checking-first cause."}
+      {q:"A stack trace primarily helps you...", opts:["See the state of the page at the moment when the test failed","Find the line and exception behind the failure","Automatically fix the bug","Skip the test permanently"], correct:1, exp:"Stack traces pinpoint the real failure location."},
+      {q:"NoSuchElementException on a previously passing locator most commonly means...", opts:["A random, unexplainable glitch","The element's id or structure has changed","The test ran in a different time zone from the machine it was written on","Selenium itself is broken"], correct:1, exp:"A changed id is the most common, most worth-checking-first cause."}
     ]
   },
   {
@@ -336,9 +336,9 @@ const CHAPTERS = [
     activity:{ type:"order", instructions:"Arrange the data-driven testing workflow in the correct order.",
       items:["Identify the input combinations worth testing","Define a @DataProvider supplying rows of test data","Write ONE parameterized test method using that data","TestNG runs the test once per data row automatically","Review results — each row shows individually in the report"]},
     quiz:[
-      {q:"Data-driven testing's main benefit is...", opts:["Writing more duplicated test methods","Running the same test logic against multiple data sets without duplicating code","Removing the need for assertions","Making tests run slower on purpose"], correct:1, exp:"One parameterized test replaces many near-duplicate ones."},
-      {q:"TestNG's @DataProvider is used to...", opts:["Declare a class","Supply rows of test data to a parameterized test method","Take screenshots","Handle exceptions"], correct:1, exp:"@DataProvider feeds data rows into the annotated test method."},
-      {q:"When is reaching for an external CSV/Excel data source worth the added complexity?", opts:["Always, from the very first test","Once the dataset genuinely grows too large to comfortably maintain in code","Never — always keep data in code","Only for UI tests, never API tests"], correct:1, exp:"Start simple; add external data sources only when genuinely justified by scale."}
+      {q:"Data-driven testing's main benefit is...", opts:["Writing more duplicated test methods","One test method covers many data sets","Tests read their data from the live database of the shop","Making tests run slower on purpose"], correct:1, exp:"One parameterized test replaces many near-duplicate ones."},
+      {q:"TestNG's @DataProvider is used to...", opts:["Create the database tables that a test needs","Supply rows of data to a test method","Take screenshots","Handle exceptions"], correct:1, exp:"@DataProvider feeds data rows into the annotated test method."},
+      {q:"When is reaching for an external CSV/Excel data source worth the added complexity?", opts:["When more than one browser is used to run the same set of tests","When the data is too large to manage in code","Never — always keep data in code","Only for UI tests, never API tests"], correct:1, exp:"Start simple; add external data sources only when genuinely justified by scale."}
     ]
   },
   {
@@ -359,8 +359,8 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"@BeforeMethod runs...", opts:["Once for the whole suite","Before every single test method","Only if the test fails","After the whole class finishes"], correct:1, exp:"@BeforeMethod executes before each individual test method."},
-      {q:"Using @BeforeClass instead of @BeforeMethod for browser setup risks...", opts:["No risk at all","Sharing one browser across many tests, breaking test isolation","Faster, more reliable tests","Nothing — they're identical"], correct:1, exp:"Per-class setup shares state across tests that should be independent."},
-      {q:"Assert.assertEquals(actual, expected) does what?", opts:["Prints a log message only","Verifies the actual value matches the expected one, failing the test if not","Takes a screenshot","Launches a browser"], correct:1, exp:"Assertions are how a test actually verifies correctness."}
+      {q:"Using @BeforeClass instead of @BeforeMethod for browser setup risks...", opts:["Starting a new browser for every assertion in the class","Sharing one browser between tests","Faster, more reliable tests","Nothing — they're identical"], correct:1, exp:"Per-class setup shares state across tests that should be independent."},
+      {q:"Assert.assertEquals(actual, expected) does what?", opts:["Prints a log message only","Fails the test if the two values differ","Writes both values to the report and carries on with the test","Launches a browser"], correct:1, exp:"Assertions are how a test actually verifies correctness."}
     ]
   },
   {
@@ -384,7 +384,7 @@ const CHAPTERS = [
       ]},
     quiz:[
       {q:"Page Object Model's core idea is...", opts:["Writing raw Selenium calls directly in every test","Representing each page as a class, with locators as fields and actions as methods","Avoiding classes entirely","Using only XPath locators"], correct:1, exp:"POM organizes page structure and behavior into dedicated classes."},
-      {q:"Why does loginPage.loginAs(email, password) read better than raw Selenium calls in a test?", opts:["It doesn't — raw calls are always clearer","It reads like a business step, hiding Selenium implementation details inside the method", "It's slower on purpose","POM methods can't take parameters"], correct:1, exp:"POM methods express intent, not low-level mechanics."},
+      {q:"Why does loginPage.loginAs(email, password) read better than raw Selenium calls in a test?", opts:["It doesn't — raw calls are always clearer","It reads like a business step", "It skips the login form, so the test finishes sooner","POM methods can't take parameters"], correct:1, exp:"POM methods express intent, not low-level mechanics."},
       {q:"When the login page's HTML changes, POM means you update...", opts:["Every test method that logs in","Just the one LoginPage class","Nothing, ever","Only pom.xml"], correct:1, exp:"Centralized locators mean a UI change requires exactly one class to be updated."}
     ]
   },
@@ -408,8 +408,8 @@ const CHAPTERS = [
         {label:"Reading whether the run should be headless", bucket:1}
       ]},
     quiz:[
-      {q:"A DriverFactory's core responsibility is...", opts:["Reading config files","Centralizing how WebDriver instances are created and torn down","Writing test assertions","Generating reports"], correct:1, exp:"DriverFactory centralizes driver lifecycle management."},
-      {q:"Why use a ConfigReader instead of hardcoded URLs in every test?", opts:["It makes no real difference","One shared source of truth is easier to update and keeps environments consistent","Hardcoding is always preferred","ConfigReader is required by Java syntax"], correct:1, exp:"Centralized config avoids scattered, inconsistent hardcoded values."},
+      {q:"A DriverFactory's core responsibility is...", opts:["Reading config files","Creating and closing WebDriver instances","Writing test assertions","Choosing which test classes should run in each build"], correct:1, exp:"DriverFactory centralizes driver lifecycle management."},
+      {q:"Why use a ConfigReader instead of hardcoded URLs in every test?", opts:["The address is checked for typing mistakes while compiling","The address is changed in one place","Hardcoding is always preferred","ConfigReader is required by Java syntax"], correct:1, exp:"Centralized config avoids scattered, inconsistent hardcoded values."},
       {q:"The guiding question for good framework design is...", opts:["How many files need to change when something changes?","How many lines of code can we write?","How fast can we finish the project?","How many Page Objects exist?"], correct:0, exp:"Minimizing the blast radius of a change is the core maintainability goal."}
     ]
   },
@@ -430,9 +430,9 @@ const CHAPTERS = [
         {label:"Reduce thread-count to 1, which defeats the purpose of enabling parallel execution at all", correct:false, feedback:"This avoids the immediate problem but abandons the actual goal of parallel execution instead of fixing the real issue."}
       ]},
     quiz:[
-      {q:"Cross-browser testing exists to confirm...", opts:["Only Chrome ever works","The application behaves correctly across different real browsers","Tests run faster","Selenium itself works"], correct:1, exp:"Cross-browser testing catches browser-specific inconsistencies."},
-      {q:"Parallel execution's speed benefit is only safe if...", opts:["Tests share global state freely","Every test is genuinely independent, with no shared mutable state","Only one browser is used","Tests never use WebDriver"], correct:1, exp:"Shared state between parallel tests causes unpredictable interference."},
-      {q:"ThreadLocal<WebDriver> specifically enables...", opts:["Faster page loads","Each parallel thread having its own independent WebDriver instance","Cross-browser testing by itself","Screenshot capture"], correct:1, exp:"ThreadLocal is what makes concurrent, isolated WebDriver instances possible."}
+      {q:"Cross-browser testing exists to confirm...", opts:["Only Chrome ever works","The application works in different browsers","The tests give the same result on every developer's machine","Selenium itself works"], correct:1, exp:"Cross-browser testing catches browser-specific inconsistencies."},
+      {q:"Parallel execution's speed benefit is only safe if...", opts:["Tests share global state freely","Every test is independent","Every test finishes in about the same amount of time","Tests never use WebDriver"], correct:1, exp:"Shared state between parallel tests causes unpredictable interference."},
+      {q:"ThreadLocal<WebDriver> specifically enables...", opts:["All threads take turns with one shared browser window","Each thread has its own WebDriver","Cross-browser testing by itself","Screenshot capture"], correct:1, exp:"ThreadLocal is what makes concurrent, isolated WebDriver instances possible."}
     ]
   },
   {
@@ -452,9 +452,9 @@ const CHAPTERS = [
         {term:"Execution Time", def:"Helps spot tests that have become unexpectedly slow"}
       ]},
     quiz:[
-      {q:"Why isn't raw console output alone a sufficient report?", opts:["It's actually sufficient","It's not sharable or persistent, and disappears once the terminal closes","Console output is always wrong","Reports must be handwritten"], correct:1, exp:"A real report needs to be a persistent, shareable artifact."},
+      {q:"Why isn't raw console output alone a sufficient report?", opts:["It leaves out the names of the tests that have passed","It is lost when the terminal closes","Console output is always wrong","Reports must be handwritten"], correct:1, exp:"A real report needs to be a persistent, shareable artifact."},
       {q:"A good automation report should include...", opts:["Only a single pass/fail number, nothing else","Pass/fail details, timing, and evidence like screenshots for failures","Only the source code","Nothing about failures"], correct:1, exp:"Detail and evidence make a report actually useful for the team."},
-      {q:"Who benefits from a clear, well-structured automation report?", opts:["Only the person who ran the suite","The whole team, including non-technical stakeholders reviewing release readiness","No one — reports are unnecessary","Only Selenium itself"], correct:1, exp:"Good reports communicate results broadly, not just to the runner."}
+      {q:"Who benefits from a clear, well-structured automation report?", opts:["Only the person who ran the suite","The whole team, including non-technical people","No one — reports are unnecessary","The automation engineers, because the report shows stack traces"], correct:1, exp:"Good reports communicate results broadly, not just to the runner."}
     ]
   },
   {
@@ -476,9 +476,9 @@ const CHAPTERS = [
         {regex:/Assert\.assertTrue\s*\([\s\S]*?"products\.html"/, label:"Asserts the resulting URL contains \"products.html\""}
       ]},
     quiz:[
-      {q:"Why is asserting on the resulting URL a reliable way to verify login?", opts:["It isn't reliable at all","A successful login redirects to a specific page, which is a simple, verifiable outcome","URLs never change","It replaces the need for Page Objects"], correct:1, exp:"URL changes are a simple, dependable signal of a completed flow."},
-      {q:"A test with no assertion at all...", opts:["Is still fully valuable","Can 'pass' even when the feature is completely broken, since nothing was actually checked","Automatically fails","Is required by TestNG"], correct:1, exp:"Without assertions, a test verifies nothing, regardless of what actually happened."},
-      {q:"This mission directly mirrors which real file in this module's framework project?", opts:["DriverFactory.java","LoginTest.java","pom.xml","config.properties"], correct:1, exp:"LoginTest.java in the real framework implements exactly this scenario."}
+      {q:"Why is asserting on the resulting URL a reliable way to verify login?", opts:["It isn't reliable at all","A successful login leads to a known page","The URL contains the session token, which proves who is signed in","It replaces the need for Page Objects"], correct:1, exp:"URL changes are a simple, dependable signal of a completed flow."},
+      {q:"A test with no assertion at all...", opts:["Is still fully valuable","Can pass while the feature is broken","Is reported as skipped, so the team knows that it is empty","Is required by TestNG"], correct:1, exp:"Without assertions, a test verifies nothing, regardless of what actually happened."},
+      {q:"Your login test checks the resulting URL. Which extra assertion makes it stronger?", opts:["The login button has the right color before it is clicked","The signed-in user's name is shown","The page title is not empty after the page has loaded","The test took less than ten seconds from start to finish"], correct:1, exp:"A URL can be right while the session is not. The user's name shows that the right account is signed in."}
     ]
   },
   {
@@ -501,9 +501,9 @@ const CHAPTERS = [
         {regex:/Assert\.assertTrue\s*\([\s\S]*?"placed"/, label:"Asserts the checkout confirmation message contains \"placed\""}
       ]},
     quiz:[
-      {q:"Why chain login \u2192 add to cart \u2192 checkout in one realistic test, rather than testing checkout in total isolation?", opts:["It's unnecessary complexity","An artificially isolated setup can hide real integration bugs between these connected steps","Chaining is always slower with no benefit","Checkout can't be tested any other way"], correct:1, exp:"Realistic end-to-end flows catch integration issues isolated tests would miss."},
-      {q:"Why is checkout specifically a high-value automation target?", opts:["It's rarely used","It's a frequently-run, stable, high-value flow — exactly the profile for strong automation ROI","It's impossible to automate reliably","It never changes, so testing it is pointless"], correct:1, exp:"This matches the good-automation-candidate criteria from earlier in the module."},
-      {q:"This mission directly mirrors which real file in this module's framework project?", opts:["ConfigReader.java","CartTest.java","testng.xml only","README.md"], correct:1, exp:"CartTest.java implements exactly this chained add-to-cart-then-checkout flow."}
+      {q:"Why chain login \u2192 add to cart \u2192 checkout in one realistic test, rather than testing checkout in total isolation?", opts:["Each test in a class has to start where the previous one stopped","Bugs often hide between connected steps","Chaining is always slower with no benefit","Checkout can't be tested any other way"], correct:1, exp:"Realistic end-to-end flows catch integration issues isolated tests would miss."},
+      {q:"Why is checkout specifically a high-value automation target?", opts:["It is the only flow that uses more than one page of the shop","It is stable, valuable and run often","It's impossible to automate reliably","It never changes, so testing it is pointless"], correct:1, exp:"This matches the good-automation-candidate criteria from earlier in the module."},
+      {q:"Your cart test passes alone but fails after another test. What is the most likely cause?", opts:["The cart page needs a longer sleep before every click","The cart still holds the other test's items","The assertion compares text, and it should compare numbers","The browser is too old to run two tests one after another"], correct:1, exp:"Tests that share a user also share that user's cart. Give each test its own data, or clean up first."}
     ]
   }
 ];
@@ -594,7 +594,7 @@ const BOSS_STAGES = [
 
 return {
   lead: "Your ninth assignment as a QA OPS recruit. Learn Java, Selenium WebDriver, and professional framework design — Page Object Model, TestNG, and everything in between.",
-  brief: "by the end of this case file you'll understand Java fundamentals for automation, be able to write real Selenium + TestNG code using Page Object Model, and know how a professional, maintainable automation framework is actually structured.",
+  brief: "by the end of this module you'll understand Java fundamentals for automation, be able to write real Selenium + TestNG code using Page Object Model, and know how a professional, maintainable automation framework is actually structured.",
   outcomes: ["22 hands-on chapters, most practiced through a real Java/Selenium Code Lab","A real, downloadable Selenium + TestNG + POM framework automating a real storefront","A Final Boss assessment: design, automate, and report on a full regression suite"],
   chapters: CHAPTERS,
   final: { title: "NimbusCart Regression Suite — Automation QA Engineer Assessment", stages: BOSS_STAGES,
