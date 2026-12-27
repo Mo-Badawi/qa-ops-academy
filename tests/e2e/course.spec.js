@@ -23,10 +23,10 @@ test("all request exercises in the API modules pass as presented, in order", asy
 });
 
 test("exam: answers survive a reload, the result has a breakdown", async ({ page }) => {
-  await go(page, "exam"); await page.getByRole("button", { name: /API and data/ }).click(); await page.locator(".ex-q .opt").first().click(); await page.getByRole("button", { name: "Next" }).click(); await page.waitForTimeout(200); await page.reload();
+  await go(page, "exam"); await page.getByRole("button", { name: /API and data/ }).click(); await page.locator(".ex-q .opt").first().click(); await page.getByRole("button", { name: "Next", exact: true }).click(); await page.waitForTimeout(200); await page.reload();
   await expect(page.locator(".grid .a")).toHaveCount(1); await expect(page.locator(".grid button")).toHaveCount(40);
   await page.evaluate(async () => { const b = Object.fromEntries((await QA.bank()).map((x) => [x[0], x])); QA.S.exam.ids.forEach((id, i) => { if (i < 30) QA.S.exam.ans[id] = b[id][3]; else delete QA.S.exam.ans[id]; }); });
-  await page.getByRole("button", { name: "Hand in" }).click(); await expect(page.locator(".fb")).toContainText("10 not answered"); await page.getByRole("button", { name: "Hand in" }).click();
+  await page.getByRole("button", { name: "Hand in", exact: true }).click(); await expect(page.locator(".fb")).toContainText("10 not answered"); await page.getByRole("button", { name: "Hand in", exact: true }).click();
   await expect(page.locator("#view h1")).toHaveText("Passed: 75%"); await expect(page.locator(".brk li")).toHaveCount(6); await go(page, "passport"); await expect(page.locator(".evid")).toContainText("75%");
 });
 
