@@ -51,7 +51,7 @@ test("progress from the four original projects is imported", async ({ browser })
   await p.goto("/#passport"); await expect(p.locator(".tiles").first()).toContainText("5 / 423"); expect(await p.evaluate(() => [QA.S.xp, !!QA.S.finals.m02, Object.keys(QA.S.done).sort()])).toEqual([200, true, ["a1-internet-basics", "a1-intro", "d1-arrays", "m02-c1", "m02-c2"]]); await c.close();
 });
 test("without internet the practice APIs still answer", async ({ page }) => {
-  await page.route(/typicode|dummyjson/, (r) => r.abort()); await go(page, "a1-http-methods"); await page.locator(".pack-api .console").first().getByRole("button", { name: /Send/ }).click(); await expect(page.locator(".pack-api .console").first()).toContainText("Offline replica answered");
+  await page.route(/typicode|dummyjson/, (r) => r.abort()); await go(page, "a1-http-methods"); await page.locator(".pack-api .console").first().getByRole("button", { name: /Send/ }).click(); await expect(page.locator(".pack-api .console").first()).toContainText("Built-in replica answered");
   expect(await page.evaluate(async () => [(await fetch("https://dummyjson.com/products/999999")).status, (await fetch("https://dummyjson.com/auth/me")).status, (await fetch("https://jsonplaceholder.typicode.com/posts", { method: "POST", body: "{}" })).status])).toEqual([404, 401, 201]);
 });
 

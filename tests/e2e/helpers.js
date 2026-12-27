@@ -9,4 +9,6 @@ const test = base.extend({
   }
 });
 const go = async (page, id) => { await page.goto("/#" + id); await expect(page.locator("#view h1").first()).toBeVisible(); };
-module.exports = { test, expect, go };
+// Safari allows 100 address changes in 10 seconds, so tests that open every page wait when they reach that limit.
+const opener = (page) => page.evaluate(() => { QA.at = async (id) => { for (;;) { try { history.replaceState(null, "", "#" + id); break; } catch (e) { await new Promise((r) => setTimeout(r, 1000)); } } return QA.go(); }; });
+module.exports = { test, expect, go, opener };

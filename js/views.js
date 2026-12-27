@@ -23,8 +23,9 @@
     });
     lines += `<path d="M36 ${MID}H400M1082 ${MID}H1262" style="stroke:var(--l1)"/>`;
     QA.LINES[0].mods.forEach((id, i) => stop(id, [50, 146, 242, 336][i], MID, i % 2)); stop("m14", 1164, MID, 0); stop("m19", 1244, MID, 1);
-    const h = at[here];
-    return `<svg viewBox="0 0 1300 556" role="group" aria-label="${T("Course map", "خريطة الكورس")}"><g class="lines">${lines}</g>${stops}${h ? `<g class="here" transform="translate(${h[0]} ${h[1]})" aria-hidden="true"><circle r="17"/><path d="M0 ${h[2] ? 20 : -20}l-7 ${h[2] ? 7 : -7}h14z"/><rect x="-46" y="${h[2] ? 27 : -49}" width="92" height="22" rx="3"/><text y="${h[2] ? 43 : -33}">${T("You are here", "إنت هون")}</text></g>` : ""}</svg>`;
+    // The tag keeps clear of every name even when a wider fallback font is used. The trunk has more room above it than the rows have.
+    const h = at[here], up = h && h[2], g = up ? 40 : h && h[1] === MID ? 41 : 31, k = up ? 1 : -1;
+    return `<svg viewBox="0 0 1300 556" role="group" aria-label="${T("Course map", "خريطة الكورس")}"><g class="lines">${lines}</g>${stops}${h ? `<g class="here" transform="translate(${h[0]} ${h[1]})" aria-hidden="true"><circle r="17"/><path d="M0 ${k * 20}l-6 ${k * (g - 20)}h12z"/><rect x="-46" y="${up ? g : -g - 19}" width="92" height="19" rx="3"/><text y="${(up ? g : -g - 19) + 14}">${T("You are here", "إنت هون")}</text></g>` : ""}</svg>`;
   }
   const lineList = () => QA.LINES.map((l) => `<section class="ll" style="--lc:var(--l${l.id})"><h3>${esc(T(l.en, l.ar))}</h3><ul>${l.mods.map((id) => { const s = QA.modStat(id), m = QA.M[id]; return `<li class="${s.done === s.total && (s.final || !s.hasFinal) ? "d" : s.done ? "p" : ""}"><a href="#${id}"><b>${esc(QA.mTitle(id))}</b><span>${esc(m.promise)}</span><small>${s.done ? `${s.done} ${T("of", "من")} ${s.total}` : `${s.total} ${T("lessons", "درس")}`}</small></a></li>`; }).join("")}</ul></section>`).join("");
   V.map = (host) => {

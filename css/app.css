@@ -69,7 +69,7 @@ details{margin:0 0 12px}summary{cursor:pointer;padding:8px 0;font-weight:600}
 .lines path{fill:none;stroke-width:9;stroke-linejoin:round}.ln{font-size:14px;font-weight:700}
 .st{text-decoration:none}.st text{font-size:14.5px;font-weight:600;fill:var(--fg);text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:4px}.st .sb{fill:var(--bg);stroke:var(--fg);stroke-width:4}.st .sp{fill:none;stroke-width:6}
 .st:hover text{text-decoration:underline}.st:hover .sb{stroke-width:6}.st:focus-visible{outline:none}.st:focus-visible .sb{stroke:var(--brand);stroke-width:8}
-.here circle{fill:none;stroke:var(--here);stroke-width:6}.here path,.here rect{fill:var(--here);stroke:#16181d;stroke-width:1}.here text{text-anchor:middle;font-size:14px;font-weight:700;fill:#16181d}
+.here circle{fill:none;stroke:var(--here);stroke-width:6}.here path,.here rect{fill:var(--here);stroke:#16181d;stroke-width:1}.here text{text-anchor:middle;font-size:13px;font-weight:700;fill:#16181d}
 .labs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}.labs a,.pick{display:block;height:100%;width:100%;text-align:start;border:2px solid var(--line);border-top:8px solid var(--lc,var(--brand));border-radius:var(--r);padding:18px;color:var(--fg);background:var(--card);text-decoration:none;font:inherit;cursor:pointer}
 .labs a:hover,.pick:hover{border-color:var(--lc,var(--brand))}.labs b,.pick b{display:block;font-size:1.15rem;margin-bottom:4px}.labs span,.pick span{color:var(--fg2);font-size:1rem;line-height:1.5;display:block}
 .picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin:0 0 28px}

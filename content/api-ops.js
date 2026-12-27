@@ -311,8 +311,9 @@ async function sendRequest(id){
       <div class="resp-meta" dir="ltr">
         <span class="status-badge pill ${statusPillClass(res.status)}">${res.status} ${esc(res.statusText||'')}</span>
         <span class="time-badge">⏱ ${ms} ms</span>
-        <span class="time-badge">${esc(new URL(url, location.href).hostname)}</span>${headers['x-qaops-replica']?`<span class="time-badge rep">${T('Offline replica answered','الرد من النسخة المدمجة')}</span>`:''}
+        <span class="time-badge">${esc(new URL(url, location.href).hostname)}</span>${headers['x-qaops-replica']?`<span class="time-badge rep">${T('Built-in replica answered','الرد من النسخة المدمجة')}</span>`:''}
       </div>
+      ${headers['x-qaops-replica']?`<p class="env-note">${T('This server did not answer the page: either there is no connection, or it does not allow requests from web pages (CORS). A built-in copy answered instead. Send the same request from Postman to see the real one.','هالسيرفر ما رد عالصفحة: يا إما ما في اتصال، يا إما ما بيسمح بطلبات من صفحات الويب (CORS). نسخة مدمجة ردت بداله. ابعت نفس الطلب من Postman لتشوف الرد الحقيقي.')}</p>`:''}
       ${bodyHTML}`;
   }catch(err){
     const ms = Math.round(performance.now() - t0);

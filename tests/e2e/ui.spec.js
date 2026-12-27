@@ -1,4 +1,4 @@
-const { test, expect, go } = require("./helpers"), fs = require("fs");
+const { test, expect, go, opener } = require("./helpers"), fs = require("fs");
 const AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8"), PARTS = 4;
 const ids = `["map","practice","review","exam","passport",...QA.LAB_ORDER.map((k)=>"lab-"+k),...QA.order.flatMap((m)=>[m,...QA.lessons(m).map((l)=>l.id),...(QA.M[m].pack?[]:[m+"-final"])])]`;
 
@@ -6,9 +6,9 @@ const ids = `["map","practice","review","exam","passport",...QA.LAB_ORDER.map((k
 for (let part = 0; part < PARTS; part++) for (const [name, theme, width, lang] of [["light desktop", "light", 1280, "en"], ["dark phone, Arabic", "dark", 360, "ar"]]) test.describe(name, () => {
   test.use({ colorScheme: theme, viewport: { width, height: 800 }, state: { lang } });
   test(`accessibility scan of every page, part ${part + 1} of ${PARTS}`, async ({ page }) => {
-    test.setTimeout(240000); await page.goto("/"); await expect(page.locator("#view h1")).toBeVisible(); await page.evaluate(AXE);
+    test.setTimeout(240000); await page.goto("/"); await expect(page.locator("#view h1")).toBeVisible(); await opener(page); await page.evaluate(AXE);
     const found = await page.evaluate(async ([part, parts, list]) => {
-      const out = {}; for (const id of (0, eval)(list).filter((_, i) => i % parts === part)) { history.replaceState(null, "", "#" + id); await QA.go(); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const out = {}; for (const id of (0, eval)(list).filter((_, i) => i % parts === part)) { await QA.at(id); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         const r = await axe.run({ include: [["body"]], exclude: [[".surface"]] }, { resultTypes: ["violations"], runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] }); r.violations.forEach((v) => v.nodes.forEach((n) => (out[v.id] = out[v.id] || []).push(id + ": " + n.target.join(" ")))); }
       return out;
     }, [part, PARTS, ids]);
@@ -19,8 +19,8 @@ for (let part = 0; part < PARTS; part++) for (const [name, theme, width, lang] o
 test.describe("the narrowest phone", () => {
   test.use({ viewport: { width: 320, height: 700 } });
   test("no page scrolls sideways", async ({ page }) => {
-    test.setTimeout(120000); await page.goto("/"); await expect(page.locator("#view h1")).toBeVisible();
-    expect(await page.evaluate(async (list) => { const out = []; for (const id of (0, eval)(list)) { history.replaceState(null, "", "#" + id); await QA.go(); const w = document.documentElement.scrollWidth; if (w > innerWidth) out.push(id + " " + w); } return out; }, ids)).toEqual([]);
+    test.setTimeout(120000); await page.goto("/"); await expect(page.locator("#view h1")).toBeVisible(); await opener(page);
+    expect(await page.evaluate(async (list) => { const out = []; for (const id of (0, eval)(list)) { await QA.at(id); const w = document.documentElement.scrollWidth; if (w > innerWidth) out.push(id + " " + w); } return out; }, ids)).toEqual([]);
   });
 });
 
