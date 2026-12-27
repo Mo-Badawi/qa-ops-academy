@@ -1124,7 +1124,7 @@ quick:'Union-Find with compression and rank is near constant time. Fenwick and s
 
 L({id:'interview-bank',sec:5,t:'Interview question bank',custom:'bank',
 obj:['Practise 60+ problems grouped by structure','Recognise the pattern behind each problem','State an approach and complexity before coding'],
-why:'<p>Use this list after each lesson. Cover the approach, try the problem, then compare.</p>',
+why:'<p>Use this list after each lesson. Cover the approach, try the problem, then compare. Problems with a link open in the <a href="#lab-coding">coding interview lab</a>, where you write the code and hidden tests check it.</p>',
 qa:QANOTE('<p>For each problem also write three edge-case tests before coding: empty input, single element and a large or extreme case.</p>'),
 sum:['Name the pattern first','State complexity before coding','Test edge cases aloud'],
 quick:'Work each problem in this order: clarify, example, brute force, optimise with the right structure, code, test.'});
@@ -1240,7 +1240,7 @@ function customBody(l){
   if(l.custom==='bank'){
     const groups={};BANK.forEach(r=>{(groups[r[0]]=groups[r[0]]||[]).push(r)});
     return sec('Question bank ('+BANK.length+' problems)',Object.entries(groups).map(([g,rows])=>
-      '<h3>'+esc(g)+'</h3>'+T(['Problem','Approach','Time / space'],rows.map(r=>[esc(r[1]),esc(r[2]),esc(r[3])]))).join(''));
+      '<h3>'+esc(g)+'</h3>'+T(['Problem','Approach','Time / space'],rows.map(r=>{const p=QA.PROBLEMS.find(x=>(x[5]||x[1])===r[1]);return [p?'<a href="#lab-coding-'+p[0]+'">'+esc(r[1])+'</a>':esc(r[1]),esc(r[2]),esc(r[3])]}))).join(''));
   }
   if(l.custom==='cheat'){
     return sec('Data structures at a glance',T(['Structure','Access','Search','Insert','Delete','Key idea','Typical uses'],CHEAT.map(r=>r.map(esc))))+

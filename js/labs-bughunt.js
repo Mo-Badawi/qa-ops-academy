@@ -129,5 +129,5 @@
     host.innerHTML = `<div class="tabs" role="group" aria-label="Structure">${K.map(([k, l]) => `<button type="button" class="btn" data-k="${k}">${l}</button>`).join("")}</div><div class="js-m"></div>`;
     const go = (k) => { $$(".tabs button", host).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === k))); p.render($(".js-m", host), k); }; $(".tabs", host).onclick = (e) => { const b = e.target.closest("[data-k]"); if (b) go(b.dataset.k); }; go("array");
   } };
-  QA.LAB_ORDER = ["bughunt", "arena", "playwright", "selectors", "api", "sql", "load", "memory"];
+  QA.LAB_ORDER = ["bughunt", "coding", "arena", "playwright", "selectors", "api", "sql", "load", "memory"];
 })();

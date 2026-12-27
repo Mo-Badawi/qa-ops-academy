@@ -94,6 +94,7 @@
       body.innerHTML = `${enOnly()}<h2 class="gh">${T("You will learn to", "رح تتعلم")}</h2><ul class="goals">${(l.obj || []).map((o) => `<li>${o}</li>`).join("")}</ul><div class="js-p"></div>`; pack.render($(".js-p", body), info.key);
       const mem = QA.MEMORY[info.key];
       if (mem) { const s = document.createElement("section"); s.innerHTML = `<h2>${T("See it in memory", "شوفها بالذاكرة")}</h2><p>${T("Add, remove and look up values, and watch what moves.", "ضيف واحذف وابحث، وشوف شو بيتحرك.")}</p><div class="js-m"></div>`; s.dir = QA.lang() === "ar" ? "rtl" : "ltr"; body.appendChild(s); (await QA.pack("memory")).render($(".js-m", s), mem); }
+      const solve = QA.codingFor(info.key); if (solve) { const s = document.createElement("section"); s.innerHTML = `<h2>${T("Solve it yourself", "حلها بنفسك")}</h2><p>${T("These problems in the coding lab use this lesson.", "هاي المسائل بمختبر البرمجة بتستخدم هالدرس.")}</p><ul dir="ltr" lang="en">${solve}</ul>`; s.dir = QA.lang() === "ar" ? "rtl" : "ltr"; body.appendChild(s); }
       await check(await rowsFor(new RegExp("^" + lid + "-q\\d+$"))); return;
     }
     const mod = await QA.content(m), c = mod.chapters[at], a = c.activity;

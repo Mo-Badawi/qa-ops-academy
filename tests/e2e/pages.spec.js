@@ -5,7 +5,7 @@ for (const lang of ["en", "ar"]) test.describe(lang, () => {
   test("every page renders without overflow or broken text", async ({ page }) => {
     test.setTimeout(240000); await page.goto("/"); await expect(page.locator("h1")).toBeVisible(); await opener(page);
     const problems = await page.evaluate(async () => {
-      const ids = ["map", "practice", "review", "exam", "passport", ...QA.LAB_ORDER.map((k) => "lab-" + k), ...QA.order.flatMap((m) => [m, ...QA.lessons(m).map((l) => l.id), ...(QA.M[m].pack ? [] : [m + "-final"])])], out = [];
+      const ids = ["map", "practice", "review", "exam", "passport", ...QA.LAB_ORDER.map((k) => "lab-" + k), ...QA.PROBLEMS.map((p) => "lab-coding-" + p[0]), ...QA.order.flatMap((m) => [m, ...QA.lessons(m).map((l) => l.id), ...(QA.M[m].pack ? [] : [m + "-final"])])], out = [];
       for (const id of ids) {
         await QA.at(id); const v = document.querySelector("#view"), t = v.innerText;
         if (document.documentElement.scrollWidth > innerWidth) out.push(id + " is wider than the screen"); if (/\[object|&amp;|\$\{|did not load|Unknown exercise/.test(t)) out.push(id + " shows raw code or an error"); if (t.length < 120) out.push(id + " is nearly empty"); if (!v.querySelector("h1")) out.push(id + " has no heading");

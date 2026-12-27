@@ -50,8 +50,9 @@
       name: str(o.name).slice(0, 60), last: str(o.last), lang: o.lang === "ar" ? "ar" : "", theme: /^(light|dark)$/.test(o.theme) ? o.theme : "auto", sound: o.sound !== false, resume: isObj(o.resume) ? { summary: str(o.resume.summary), bullet: str(o.resume.bullet) } : null, labs: {}
     });
     if (l.dojo) r.labs.dojo = map(l.dojo, (v) => str(v) || undefined); if (l.arena) r.labs.arena = { code: map(a.code, (v) => str(v) || undefined), best: map(a.best, num) };
+    if (isObj(l.coding)) r.labs.coding = { code: map(l.coding.code, (v) => str(v) || undefined), cases: map(l.coding.cases, (v) => str(v) || undefined), done: map(l.coding.done, num), edge: map(l.coding.edge, num), peek: map(l.coding.peek, num) };
     if (l.hunt) r.labs.hunt = { total: num(h.total), runs: rows(h.runs, (e) => ({ seed: num(e.seed), lv: str(e.lv), found: num(e.found), n: num(e.n), fp: num(e.fp), call: !!e.call, score: num(e.score), at: date(e.at) })).filter((e) => /^(warm|std|rel)$/.test(e.lv)) };
-    Object.keys(l).forEach((k) => { if (!(k in r.labs) && !/^(hunt|arena|dojo)$/.test(k)) r.labs[k] = map(l[k], (v) => (typeof v === "object" ? undefined : v)); });
+    Object.keys(l).forEach((k) => { if (!(k in r.labs) && !/^(hunt|arena|dojo|coding)$/.test(k)) r.labs[k] = map(l[k], (v) => (typeof v === "object" ? undefined : v)); });
     if (o.imported) r.imported = true; if (o.epoch) r.epoch = num(o.epoch); if (o.reviews) r.reviews = num(o.reviews); r.exam = null;
     if (isObj(x) && Array.isArray(x.ids) && x.ids.length && Number.isFinite(x.end)) r.exam = { id: str(x.id), ids: x.ids.map(str), ans: map(x.ans, num), flag: map(x.flag, () => 1), end: x.end, at: Math.min(x.ids.length - 1, Math.round(num(x.at))), seed: num(x.seed) };
     return r;

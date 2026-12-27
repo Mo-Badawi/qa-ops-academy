@@ -1,7 +1,7 @@
 name: Browsers and real APIs
 # The same tests in Firefox and WebKit (the engine of Safari), and the replica compared with the real practice APIs.
 on:
-  push: { branches: [main], paths: ["js/**", "css/**", "index.html", "sw.js", "tests/**", "playwright.config.js", "content/api-ops.js", ".github/workflows/browsers.yml"] }
+  push: { branches: [main], paths: ["js/**", "css/**", "index.html", "sw.js", "tests/**", "playwright.config.js", "content/api-ops.js", "content/problems.js", ".github/workflows/browsers.yml"] }
   workflow_dispatch:
 permissions: { contents: read }
 jobs:

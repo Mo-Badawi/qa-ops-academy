@@ -480,3 +480,43 @@ m19: [
 {"id":"m19-c20","t":"Final Hiring Prep — Mini Simulation","k":"order","s":"sequence the complete real job application and interview process connect every concept from this module into one coherent process prepare for the final hiring simulation","g":"Applied Practice"}
 ]
 };
+// id, title, level, group, lesson, name in the interview question bank
+QA.PROBLEMS = [
+["fizz-buzz","FizzBuzz",1,"Strings","complexity"],
+["reverse-words","Reverse the words",1,"Strings","strings"],
+["valid-palindrome","Valid palindrome",1,"Strings","strings"],
+["valid-anagram","Valid anagram",1,"Strings","hash-tables"],
+["first-unique","First non-repeating character",1,"Strings","hash-tables","First non-repeating character"],
+["compress","Compress a text",1,"Strings","strings"],
+["longest-unique","Longest part without repeats",2,"Strings","strings","Longest substring without repeats"],
+["group-anagrams","Group anagrams",2,"Strings","hash-tables"],
+["two-sum","Two Sum",1,"Arrays","arrays"],
+["max-profit","Best time to buy and sell",1,"Arrays","arrays","Best time to buy and sell stock"],
+["move-zeroes","Move zeroes",1,"Arrays","arrays"],
+["remove-duplicates","Remove duplicates",1,"Arrays","sets-maps"],
+["missing-number","Missing number",1,"Arrays","arrays"],
+["second-largest","Second largest number",1,"Arrays","arrays"],
+["percentile","Percentile of response times",1,"Arrays","sorting"],
+["max-subarray","Maximum subarray",2,"Arrays","arrays"],
+["product-except-self","Product of all the others",2,"Arrays","arrays","Product of array except self"],
+["merge-intervals","Merge intervals",2,"Arrays","sorting"],
+["longest-consecutive","Longest consecutive sequence",2,"Hash tables","hash-tables"],
+["top-k","Top K frequent items",2,"Hash tables","heaps","Top K frequent elements"],
+["valid-parentheses","Valid parentheses",1,"Stacks","stacks"],
+["min-stack","Min stack",2,"Stacks","stacks"],
+["binary-search","Binary search",1,"Searching","searching"],
+["first-bad-build","First bad build",1,"Searching","searching","First bad version"],
+["reverse-list","Reverse linked list",1,"Linked lists","linked-lists"],
+["merge-lists","Merge two sorted lists",1,"Linked lists","linked-lists"],
+["max-depth","Maximum depth of a tree",1,"Trees","trees","Maximum depth"],
+["level-order","Level order traversal",2,"Trees","trees"],
+["islands","Number of islands",2,"Graphs","graphs"],
+["test-order","Can the suite run?",2,"Graphs","graphs","Course schedule"],
+["climb-stairs","Climbing stairs",1,"Dynamic programming","dp"],
+["coin-change","Coin change",2,"Dynamic programming","dp"],
+["flaky-tests","Find the flaky tests",1,"Testing problems","sets-maps"],
+["compare-versions","Compare version numbers",2,"Testing problems","strings"],
+["deep-equal","Deep equal",2,"Testing problems","recursion"],
+["flatten","Flatten a nested list",2,"Testing problems","recursion"],
+["lru-cache","LRU cache",2,"Design","advanced"]
+];

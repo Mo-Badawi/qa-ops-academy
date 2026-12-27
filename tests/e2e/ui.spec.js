@@ -1,6 +1,6 @@
 const { test, expect, go, opener } = require("./helpers"), fs = require("fs");
 const AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8"), PARTS = 4;
-const ids = `["map","practice","review","exam","passport",...QA.LAB_ORDER.map((k)=>"lab-"+k),...QA.order.flatMap((m)=>[m,...QA.lessons(m).map((l)=>l.id),...(QA.M[m].pack?[]:[m+"-final"])])]`;
+const ids = `["map","practice","review","exam","passport",...QA.LAB_ORDER.map((k)=>"lab-"+k),...QA.PROBLEMS.map((p)=>"lab-coding-"+p[0]),...QA.order.flatMap((m)=>[m,...QA.lessons(m).map((l)=>l.id),...(QA.M[m].pack?[]:[m+"-final"])])]`;
 
 // .surface holds the practice shops. Some of them are inaccessible on purpose, because finding that is the exercise.
 for (let part = 0; part < PARTS; part++) for (const [name, theme, width, lang] of [["light desktop", "light", 1280, "en"], ["dark phone, Arabic", "dark", 360, "ar"]]) test.describe(name, () => {

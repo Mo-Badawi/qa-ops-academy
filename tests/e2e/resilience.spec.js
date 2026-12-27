@@ -2,7 +2,7 @@
 const { test: plain, expect } = require("@playwright/test"), { test, go } = require("./helpers");
 const KEY = "qaops.academy.v1", base = { v: 1, xp: 0, done: {}, sound: false };
 const start = (page, raw) => page.addInitScript(([k, s]) => { if (!sessionStorage.getItem("set")) { sessionStorage.setItem("set", 1); localStorage.setItem(k, s); } }, [KEY, typeof raw === "string" ? raw : JSON.stringify(Object.assign({}, base, raw))]);
-const PAGES = ["map", "practice", "review", "exam", "passport", "m01", "m01-c1", "m01-final", "a1-http-methods", "lab-bughunt", "lab-arena", "lab-selectors"];
+const PAGES = ["map", "practice", "review", "exam", "passport", "m01", "m01-c1", "m01-final", "a1-http-methods", "lab-bughunt", "lab-arena", "lab-selectors", "lab-coding", "lab-coding-two-sum"];
 
 test("a broken address shows the 'No such stop' page", async ({ page }) => { for (const h of ["%", "%E0%A4%A", "nothing-here", "m99", "lab-zzz", "<b>"]) { await page.goto("/#" + h); await expect(page.locator("#view h1")).toHaveText("No such stop"); } });
 
@@ -16,7 +16,7 @@ for (const [name, raw] of [["not JSON", "{oops"], ["a number", "5"], ["a list", 
 
 plain("a progress file from someone else cannot run code in the page", async ({ page }) => {
   let ran = 0; page.on("dialog", (d) => { ran++; d.dismiss(); }); await start(page, {}); await page.goto("/#passport"); const X = "<img src=x onerror=alert(1)>";
-  await page.locator("#imp").fill(JSON.stringify({ v: 1, xp: 5, name: X, last: X, done: { "m01-c1": X, [X]: X }, finals: { m01: { at: X, clean: X, total: X } }, evidence: [{ id: "a", title: X, kind: X, at: X, detail: X }], exams: [{ id: "found", pct: X }], days: { "2026-01-01": X }, labs: { arena: { best: { ship: X }, code: { ship: X } }, hunt: { total: X, runs: [{ lv: X }, { lv: "std", found: X, n: X, seed: X, fp: X }] }, dojo: { 0: X } }, resume: { summary: X, bullet: X }, notes: { "m01-c1": X }, marks: { "m01-c1": X }, exam: { id: X, ids: [X], end: 9e15, ans: {}, flag: {} } }));
+  await page.locator("#imp").fill(JSON.stringify({ v: 1, xp: 5, name: X, last: X, done: { "m01-c1": X, [X]: X }, finals: { m01: { at: X, clean: X, total: X } }, evidence: [{ id: "a", title: X, kind: X, at: X, detail: X }], exams: [{ id: "found", pct: X }], days: { "2026-01-01": X }, labs: { arena: { best: { ship: X }, code: { ship: X } }, hunt: { total: X, runs: [{ lv: X }, { lv: "std", found: X, n: X, seed: X, fp: X }] }, dojo: { 0: X }, coding: { code: { "two-sum": "</textarea>" + X }, cases: { "two-sum": "</textarea>" + X }, done: { "two-sum": X }, peek: X, edge: [X] } }, resume: { summary: X, bullet: X }, notes: { "m01-c1": X }, marks: { "m01-c1": X }, exam: { id: X, ids: [X], end: 9e15, ans: {}, flag: {} } }));
   await page.locator("[data-a=imp]").click(); for (const p of PAGES) { await page.goto("/#" + p); await expect(page.locator("#view h1").first()).toBeVisible(); expect(await page.locator('#view img[src="x"]').count(), p).toBe(0); } expect(ran).toBe(0);
 });
 

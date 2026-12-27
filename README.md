@@ -32,6 +32,7 @@ Then go to http://localhost:8080.
 **Labs**
 
 - **Bug hunt**: every round builds a shop with different defects from a seed. You file reports and make the release call.
+- **Coding interview lab**: 37 problems of the kind that QA and SDET interviews ask. You name the edge cases, write JavaScript, and hidden tests check the answer and the speed.
 - **Mutation arena**: your tests run against 43 broken versions of 7 functions.
 - **Selector dojo**: write a selector that still works after the next release.
 - **Playwright playground**: Playwright-style tests run in the page, against healthy and broken builds.
@@ -74,6 +75,7 @@ What the browser tests cover:
 |---|---|
 | `journey.spec.js` | A robot learner finishes all 423 lessons, every exercise and all 22 finals |
 | `resilience.spec.js` | Damaged or hostile saved data, two tabs, full storage, offline use, broken addresses |
+| `coding.spec.js` | The coding lab: right, wrong, slow and endless solutions |
 | `labs.spec.js`, `course.spec.js` | The labs, exams, review and passport |
 | `ui.spec.js`, `pages.spec.js` | Layout and accessibility of every page, on desktop and phone, light and dark, English and Arabic |
 
@@ -85,6 +87,7 @@ On GitHub the same tests also run in Firefox and WebKit, and `npm run e2e:real` 
 | `js/catalog.js` | Lines, modules and their order |
 | `js/lesson.js`, `js/widgets.js` | Lesson page and exercise types |
 | `js/labs-*.js` | The labs |
+| `content/problems.js` | The problems of the coding lab, with tests, hints and solutions |
 | `js/index.data.js`, `js/bank.data.js` | Generated. Run `npm run build` after you change a lesson |
 | `tests/` | Content checks, and browser tests of every page and lab |
 

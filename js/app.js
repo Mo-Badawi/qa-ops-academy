@@ -16,9 +16,9 @@
   QA.go = async () => {
     let h = location.hash.slice(1) || "map"; const my = ++token; try { h = decodeURIComponent(h); } catch (e) { /* a broken address shows the "No such stop" page */ } theme(); if (stop) { try { stop(); } catch (e) { /* page already gone */ } stop = null; } if (QA.packs && QA.packs.dsa) QA.packs.dsa.stop();
     view.onclick = null; view.className = ""; const box = document.createElement("div"); view.replaceChildren(box);
-    const lab = /^lab-(\w+)$/.exec(h), fin = /^(m\d\d)-final$/.exec(h), top = NAV.some((n) => n[0] === h) ? h : lab ? "practice" : "map"; chrome(top); let r;
+    const lab = /^lab-(\w+?)(?:-([\w-]+))?$/.exec(h), fin = /^(m\d\d)-final$/.exec(h), top = NAV.some((n) => n[0] === h) ? h : lab ? "practice" : "map"; chrome(top); let r;
     try {
-      if (QA.views[h] && NAV.some((n) => n[0] === h)) r = QA.views[h](box); else if (lab) r = QA.views.lab(box, lab[1]); else if (fin && QA.M[fin[1]]) r = QA.viewFinal(box, fin[1]); else if (QA.M[h]) r = QA.views.module(box, h); else if (QA.modOf(h) && QA.findLesson(h)) r = QA.viewLesson(box, h); else r = QA.views.missing(box);
+      if (QA.views[h] && NAV.some((n) => n[0] === h)) r = QA.views[h](box); else if (lab) r = QA.views.lab(box, lab[1], lab[2]); else if (fin && QA.M[fin[1]]) r = QA.viewFinal(box, fin[1]); else if (QA.M[h]) r = QA.views.module(box, h); else if (QA.modOf(h) && QA.findLesson(h)) r = QA.viewLesson(box, h); else r = QA.views.missing(box);
       const x = await r; if (typeof x === "function") { if (my === token) stop = x; else x(); }
     } catch (e) { if (my === token) box.innerHTML = `<h1>${T("This page did not load", "الصفحة ما تحمّلت")}</h1><p class="err">${esc(e.message)}</p><button type="button" class="btn pri" onclick="QA.go()">${T("Try again", "جرّب كمان مرة")}</button>`; console.error(e); }
     const t = $("h1", box); document.title = (t && h !== "map" ? t.textContent + " · " : "") + "QA OPS Academy";
